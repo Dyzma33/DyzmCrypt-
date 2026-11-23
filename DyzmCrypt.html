@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v285 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v286 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v285 · EXECUTION OS</div>
+    <div class="splash-ver">v286 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v285</div>
+      <div class="sb-logo-sub">EXECUTION OS · v286</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -8077,7 +8077,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v285';
+window.DC_VERSION = 'v286';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -11399,6 +11399,7 @@ window.dcTodayTrades = function() {
           <div class="tele-grid-val green" id="rpSessionsHero">0 / 13</div>
           <div class="tele-sess-dots" id="heroSessionDots"></div>
           <div class="db-stiles" id="dbSesTiles"></div>
+          <div class="db-d4" id="dbD4" onclick="navTo('droga', document.querySelector('.sb-item[onclick*=droga]'))"></div>
         </div>
 
         <!-- Current block phase strip — ukryty, zastąpiony przez bloki poniżej -->
@@ -24218,6 +24219,7 @@ function navTo(panelId, btn) {
     setTimeout(slRender, 50);
   }
   if (panelId === 'droga' && typeof window.d4Render === 'function') setTimeout(window.d4Render, 50);   // V285
+  if (panelId === 'start' && typeof window.d4Dash === 'function') setTimeout(window.d4Dash, 80);       // V286
   setTimeout(ghQuickSync, 10);          // V239
   // V203: moduł BIEGANIE — chipy budowane raz, potem sam render
   if (panelId === 'bieganie') {
@@ -37805,81 +37807,211 @@ window.csPairsHtml = csPairsHtml; window.csCompare = csCompare;
 </script>
 <script>
 // ══════════════════════════════════════════════════════════════
-//  V285 · DROGA 364 — 28 dni handlowych (pn–pt, 24.11 → 31.12) × 13 sesji.
-//  Kafelek = jedna sesja. Ocena należy do Ciebie (road364.r[dzień][nr]):
-//    ok   — wejście zgodnie z zasadami
-//    wait — bez wejścia, zgodnie z zasadami (nie było setupu)
-//    bad  — złamana zasada (+ powód: road364.w[dzień-nr])
-//    miss — opuszczona
-//  Bez oceny kafelek bierze stan z Planu Dnia / archiwum:
-//    zagrana → "do oceny" (play), niezagrana przeszła → opuszczona,
-//    teraz → now, przyszła → fut.
+//  V286 · DROGA 364 — rozbudowa: karta sesji (pozycje, Session Log,
+//  poziom, notatka), kreska P&L pod kafelkiem, rytuały dnia (⏰ 6:33,
+//  🕯 medytacja, 🏃 bieg), mapa złamań, raport tygodnia, pasek na Dashboardzie.
+//  Dane własne: road364 = { r: oceny, w: powody, n: notatki sesji, l: lekcje tygodni }
 // ══════════════════════════════════════════════════════════════
 const D4_START = '2026-11-24', D4_END = '2026-12-31', D4_N = 13;
 const D4_DN = ['ND', 'PN', 'WT', 'ŚR', 'CZ', 'PT', 'SB'];
 const D4_WHY = [['emo', 'wejście z emocji'], ['sl', 'przesunięty SL'], ['odr', 'odrabianie'], ['plan', 'ponad plan'], ['inne', 'inne']];
-let d4Sel = null;
+const D4_GOOD = { ok: 1, wait: 1 }, D4_JUDGED = { ok: 1, wait: 1, bad: 1, miss: 1 };
+let d4Sel = null, d4Week = null;
+function d4Esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function d4Iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function d4Days() {
   const out = [], d = new Date(D4_START + 'T12:00:00'), e = new Date(D4_END + 'T12:00:00');
   while (d <= e) { if (d.getDay() > 0 && d.getDay() < 6) out.push(d4Iso(d)); d.setDate(d.getDate() + 1); }
   return out;
 }
-function d4Load() { const x = dcLoad('road364', null); return (x && typeof x === 'object') ? { r: x.r || {}, w: x.w || {} } : { r: {}, w: {} }; }
+function d4Load() { const x = dcLoad('road364', null) || {}; return { r: x.r || {}, w: x.w || {}, n: x.n || {}, l: x.l || {} }; }
+function d4Save(R) { dcSave('road364', R); }
 function d4Today() { return (typeof dcDayStr === 'function') ? dcDayStr() : d4Iso(new Date()); }
-function d4Plan() {
-  try { const P = ssPlan(); return { P: P, S: P.slots.length ? ssStates(P) : [] }; } catch (e) { return { P: null, S: [] }; }
-}
+function d4Plan() { try { const P = ssPlan(); return { P: P, S: P.slots.length ? ssStates(P) : [] }; } catch (e) { return { P: null, S: [] }; } }
 function d4Hm(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
-// stan wszystkich kafelków
+function d4Fmt(iso) { const d = new Date(iso + 'T12:00:00'); return { dn: D4_DN[d.getDay()], dm: d.getDate() + '.' + (d.getMonth() + 1), wd: d.getDay() }; }
+function d4Pnl(v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2).replace('.', ',') + '$'; }
+function d4Col(v) { return v > 1 ? 'var(--green)' : v < -1 ? 'var(--red)' : 'var(--gold)'; }
+// minuta otwarcia pozycji → numer sesji z planu
+function d4TradeMin(t) {
+  if (t && t.openedAt) { const d = new Date(t.openedAt); if (!isNaN(d)) return d.getHours() * 60 + d.getMinutes(); }
+  const m = String((t && t.time) || '').match(/(\d{1,2}):(\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : null;
+}
+function d4SlotOf(min, slots) {
+  if (min == null || !slots.length) return null;
+  let k = 0; for (let i = 0; i < slots.length; i++) if (slots[i].start <= min) k = i;
+  return Math.min(k, D4_N - 1);
+}
+// cały stan: dni × kafelki + pozycje + rytuały
 function d4Grid() {
-  const days = d4Days(), R = d4Load(), today = d4Today(), PL = d4Plan();
+  const days = d4Days(), R = d4Load(), today = d4Today(), PL = d4Plan(), slots = PL.P ? PL.P.slots : [];
   const arch = {}; (dcLoad('archive', []) || []).forEach(function (a) { if (a && a.date) arch[a.date] = a; });
   const curS = (typeof sessions !== 'undefined' && Array.isArray(sessions)) ? sessions : [];
+  const med = dcLoad('medState', null), run = dcLoad('runState', null);
+  const medD = {}, runD = {};
+  ((med && med.sessions) || []).forEach(function (s) { if (s && s.date) medD[s.date] = (medD[s.date] || 0) + 1; });
+  ((run && run.sesje) || []).forEach(function (s) { if (s && s.date) runD[s.date] = (runD[s.date] || 0) + 1; });
+  let dsToday = null; try { dsToday = (typeof dsGet === 'function') ? dsGet() : null; } catch (e) {}
   return days.map(function (iso) {
-    const rated = R.r[iso] || {};
+    const a = arch[iso], rated = R.r[iso] || {};
+    const tr = (iso === today && typeof trades !== 'undefined' && Array.isArray(trades)) ? trades : ((a && a.trades) || []);
+    const byS = {}; tr.forEach(function (t) { const k = d4SlotOf(d4TradeMin(t), slots); if (k == null) return; (byS[k] = byS[k] || []).push(t); });
     const tiles = [];
     for (let k = 0; k < D4_N; k++) {
       let auto;
       if (iso > today) auto = 'fut';
-      else if (iso < today) { const a = arch[iso]; auto = (a && Array.isArray(a.sessions) && a.sessions[k]) ? 'play' : 'miss'; }
+      else if (iso < today) auto = (a && Array.isArray(a.sessions) && a.sessions[k]) ? 'play' : 'miss';
       else {
         const x = PL.S[k];
         if (x) auto = x.st === 'done' || x.st === 'med' ? 'play' : x.st === 'cur' ? 'now' : x.st === 'miss' ? 'miss' : 'fut';
         else auto = curS[k] ? 'play' : 'fut';
       }
-      const r = rated[k];
-      tiles.push({ k: k, auto: auto, st: r || auto, rated: !!r });
+      const ts = byS[k] || [], live = ts.filter(function (t) { return !t.paper; });
+      tiles.push({ k: k, auto: auto, st: rated[k] || auto, rated: !!rated[k], trades: ts,
+        pnl: live.length ? live.reduce(function (s, t) { return s + (parseFloat(t.pnl) || 0); }, 0) : null, paperOnly: ts.length > 0 && !live.length });
     }
-    return { iso: iso, tiles: tiles };
+    const wake = iso === today ? dsToday : (a ? a.dayStart : null);
+    const rit = { wake: wake != null && wake <= 393 + 5, wakeAt: wake, med: !!medD[iso], run: !!runD[iso], past: iso <= today };
+    return { iso: iso, tiles: tiles, rit: rit, act: a && a.activeState };
   });
 }
-function d4Fmt(iso) { const d = new Date(iso + 'T12:00:00'); return { dn: D4_DN[d.getDay()], dm: d.getDate() + '.' + (d.getMonth() + 1) }; }
 function d4Cls(st) { return 'd4-' + st; }
-function d4Render() {
-  const root = document.getElementById('d4Root') || document.getElementById('d364Root'); if (!root) return;
-  const G = d4Grid(), R = d4Load(), today = d4Today(), PL = d4Plan();
-  const all = []; G.forEach(function (d) { d.tiles.forEach(function (t) { all.push(t); }); });
+function d4Stats(tiles) {
   const c = { ok: 0, wait: 0, bad: 0, miss: 0, play: 0, now: 0, fut: 0 };
-  all.forEach(function (t) { c[t.st] = (c[t.st] || 0) + 1; });
-  const good = c.ok + c.wait, judged = c.ok + c.wait + c.bad + c.miss, behind = judged + c.play;
-  const pct = judged ? Math.round(good / judged * 100) : null;
+  tiles.forEach(function (t) { c[t.st] = (c[t.st] || 0) + 1; });
+  c.good = c.ok + c.wait; c.judged = c.good + c.bad + c.miss; c.pct = c.judged ? Math.round(c.good / c.judged * 100) : null;
+  return c;
+}
+function d4Weeks(G) { const W = []; G.forEach(function (d) { if (!W.length || new Date(d.iso + 'T12:00:00').getDay() === 1) W.push([]); W[W.length - 1].push(d); }); return W; }
+
+// ── karta sesji ─────────────────────────────────────────────────
+function d4Card(G, R, PL) {
+  if (!d4Sel) return '<div class="d4-empty">Kliknij kafelek sesji — zobaczysz jej pozycje, wpis z Session Logu, poziom i notatkę, i ją ocenisz.<br>Złote kafelki z przerywaną ramką to sesje zagrane w Planie Dnia, które czekają na ocenę.</div>';
+  const d = G.find(function (x) { return x.iso === d4Sel.iso; }); if (!d) return '';
+  const t = d.tiles[d4Sel.k], f = d4Fmt(d.iso), key = d.iso + '-' + t.k, sl = PL.P && PL.P.slots[t.k];
+  const why = R.w[key] || [];
+  let h = '<div class="d4-q">SESJA ' + (t.k + 1) + (sl ? ' · ' + d4Hm(sl.start) + '–' + d4Hm(sl.end) : '') + '<small>' + f.dn + ' ' + f.dm + (t.rated ? '' : ' · jeszcze bez oceny') + '</small></div>';
+  h += '<div class="d4-ch">' + [['ok', 'WEJŚCIE ZGODNIE'], ['wait', 'BEZ WEJŚCIA · ZGODNIE'], ['bad', 'ZŁAMANA ZASADA'], ['miss', 'OPUSZCZONA']]
+    .map(function (x) { return '<button class="' + (t.rated && t.st === x[0] ? 'on' : '') + '" onclick="d4Rate(\'' + x[0] + '\')"><span class="d4t ' + d4Cls(x[0]) + '"></span>' + x[1] + '</button>'; }).join('') + '</div>';
+  if (t.st === 'bad') h += '<div class="d4-why">co poszło nie tak:<div>' + D4_WHY.map(function (x) { return '<button class="' + (why.indexOf(x[0]) >= 0 ? 'on' : '') + '" onclick="d4Why(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div></div>';
+  if (t.rated) h += '<button class="d4-clr" onclick="d4Rate(null)">↺ usuń ocenę</button>';
+  // pozycje
+  h += '<div class="d4-sec">POZYCJE W TEJ SESJI</div>';
+  if (t.trades.length) h += t.trades.map(function (x) { const v = parseFloat(x.pnl) || 0;
+    return '<div class="d4-tr"><b>' + d4Esc(x.token || '?') + '</b><span>' + d4Esc(x.dir || '') + '</span>' + (x.paper ? '<em>◌ PAPER</em>' : '')
+      + '<span class="lv">' + d4Esc(x.label || '') + (x.att ? ' · #' + x.att : '') + '</span><i style="color:' + d4Col(v) + '">' + d4Pnl(v) + '</i></div>'; }).join('')
+    + (t.pnl != null && t.trades.length > 1 ? '<div class="d4-tr sum"><span>razem</span><i style="color:' + d4Col(t.pnl) + '">' + d4Pnl(t.pnl) + '</i></div>' : '');
+  else h += '<div class="d4-mute">brak pozycji otwartych w tej sesji</div>';
+  // poziom
+  const lvT = t.trades.find(function (x) { return x.label; });
+  const act = lvT ? { label: lvT.label, att: lvT.att } : (d.iso === d4Today() && typeof activeState !== 'undefined' && activeState ? activeState : d.act);
+  h += '<div class="d4-sec">POZIOM</div><div class="d4-lvl">' + (act && act.label ? '<b>' + d4Esc(act.label) + '</b>' + (act.att ? ' · podejście #' + act.att : '') : '<span class="d4-mute">—</span>') + '</div>';
+  // Session Log
+  const sl2 = (typeof slAll === 'function' ? slAll() : []).filter(function (e) { return e && e.date === d.iso && +e.sess === t.k + 1; });
+  h += '<div class="d4-sec">SESSION LOG</div>';
+  if (sl2.length) sl2.forEach(function (e) {
+    const has = typeof slHasShot === 'function' && slHasShot(e.shotId);
+    const pair = (typeof csPairsHtml === 'function') ? csPairsHtml(e, has) : '';
+    const ins = (e.assets || []).map(function (a) { return a && a.instrument; }).filter(Boolean).join(', ');
+    h += '<div class="d4-sl"><div class="d4-slh">wpis #' + d4Esc(e.slid != null ? e.slid : '?') + ' · S' + d4Esc(e.sess) + (ins ? ' · ' + d4Esc(ins) : '') + '</div>'
+      + (e.note ? '<div class="d4-mute">' + d4Esc(e.note) + '</div>' : '')
+      + (pair || (has ? '<img class="d4-shot shot-lazy" data-sid="' + d4Esc(e.shotId) + '" onclick="dcShotOpen(\'' + d4Esc(e.shotId) + '\')">' : ''))
+      + '</div>';
+  });
+  else h += '<div class="d4-mute">brak wpisu z tej sesji</div>';
+  h += '<button class="d4-clr" onclick="navTo(\'sessionlog\', document.querySelector(\'.sb-item[onclick*=sessionlog]\'))">→ otwórz Session Log</button>';
+  // notatka
+  h += '<div class="d4-sec">CO ZROBIŁEM DOBRZE / ŹLE</div><input class="d4-note" id="d4Note" maxlength="200" placeholder="jedna linijka…" value="' + d4Esc(R.n[key] || '') + '" onchange="d4SetNote(this.value)">';
+  return h;
+}
+// ── mapa złamań ─────────────────────────────────────────────────
+function d4Breaks(G, R) {
+  const cnt = {}, hm = {}; let total = 0;
+  G.forEach(function (d) { const wd = d4Fmt(d.iso).wd; d.tiles.forEach(function (t) {
+    if (t.st !== 'bad') return; total++;
+    hm[wd + '-' + t.k] = (hm[wd + '-' + t.k] || 0) + 1;
+    (R.w[d.iso + '-' + t.k] || ['bez powodu']).forEach(function (w) { cnt[w] = (cnt[w] || 0) + 1; });
+  }); });
+  if (!total) return '<div class="d4-mute">Na razie zero złamanych zasad. Tu pojawi się ranking powodów i mapa „kiedy się sypiesz”.</div>';
+  const lab = {}; D4_WHY.forEach(function (x) { lab[x[0]] = x[1]; });
+  const rk = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }), mx = cnt[rk[0]];
+  let h = '<div class="d4-rank">' + rk.map(function (k) { return '<div><span>' + d4Esc(lab[k] || k) + '</span><u><i style="width:' + (cnt[k] / mx * 100) + '%"></i></u><b>' + cnt[k] + '×</b></div>'; }).join('') + '</div>';
+  let hmax = 0, top = null; Object.keys(hm).forEach(function (k) { if (hm[k] > hmax) { hmax = hm[k]; top = k; } });
+  h += '<div class="d4-hm"><span></span>' + Array.from({ length: D4_N }, function (_, k) { return '<em>' + (k + 1) + '</em>'; }).join('');
+  [1, 2, 3, 4, 5].forEach(function (wd) {
+    h += '<span>' + D4_DN[wd] + '</span>' + Array.from({ length: D4_N }, function (_, k) { const v = hm[wd + '-' + k] || 0;
+      return '<i style="--a:' + (v ? (0.25 + 0.75 * v / hmax).toFixed(2) : 0) + '" title="' + D4_DN[wd] + ' · sesja ' + (k + 1) + ': ' + v + '×"></i>'; }).join('');
+  });
+  h += '</div>';
+  const tp = top.split('-');
+  h += '<div class="d4-s">najczęściej: <b style="color:#ff8da0">' + D4_DN[+tp[0]] + ' · sesja ' + (+tp[1] + 1) + ' (' + hmax + '×)</b> · razem ' + total + ' złamań</div>';
+  return h;
+}
+// ── rytuały a zgodność ─────────────────────────────────────────
+function d4Rituals(G) {
+  const rows = [['wake', '⏰ Pobudka 6:33'], ['med', '🕯️ Medytacja'], ['run', '🏃 Bieg / trening']];
+  const html = rows.map(function (r) {
+    const yes = [], no = [];
+    G.forEach(function (d) { const c = d4Stats(d.tiles); if (!c.judged) return; (d.rit[r[0]] ? yes : no).push(c); });
+    const agg = function (a) { const g = a.reduce(function (s, c) { return s + c.good; }, 0), j = a.reduce(function (s, c) { return s + c.judged; }, 0); return j ? Math.round(g / j * 100) : null; };
+    const y = agg(yes), n = agg(no);
+    const diff = (y != null && n != null) ? y - n : null;
+    return '<div class="d4-rit"><span class="nm">' + r[1] + '</span><span>z: <b>' + (y == null ? '—' : y + '%') + '</b> <small>(' + yes.length + ' dni)</small></span><span>bez: <b>' + (n == null ? '—' : n + '%') + '</b> <small>(' + no.length + ' dni)</small></span>'
+      + (diff != null ? '<em style="color:' + (diff >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (diff >= 0 ? '+' : '') + diff + ' pp</em>' : '<em>—</em>') + '</div>';
+  }).join('');
+  return html + '<div class="d4-s">zgodność sesji w dni z rytuałem i bez niego · liczy się po ocenach</div>';
+}
+// ── raport tygodnia ─────────────────────────────────────────────
+function d4Report(W, R, today) {
+  let cur = W.findIndex(function (wk) { return wk.some(function (d) { return d.iso === today; }); });
+  if (cur < 0) cur = today < D4_START ? 0 : W.length - 1;
+  const wi = d4Week == null ? cur : d4Week, wk = W[wi];
+  const ts = []; wk.forEach(function (d) { d.tiles.forEach(function (t) { ts.push(t); }); });
+  const c = d4Stats(ts), last = wk[wk.length - 1].iso, done = today > last || (today === last && new Date().getHours() >= 18);
+  const f0 = d4Fmt(wk[0].iso), f1 = d4Fmt(last);
+  let h = '<div class="d4-wtabs">' + W.map(function (_, i) { return '<button class="' + (i === wi ? 'on' : '') + '" onclick="d4SetWeek(' + i + ')">T' + (i + 1) + '</button>'; }).join('') + '</div>';
+  h += '<div class="d4-q" style="margin-top:10px">TYDZIEŃ ' + (wi + 1) + '<small>' + f0.dm + ' – ' + f1.dm + ' · ' + wk.length * 13 + ' sesji · ' + (done ? 'ZAMKNIĘTY' : wk[0].iso > today ? 'PRZED TOBĄ' : 'W TOKU') + '</small></div>';
+  if (!c.judged && !c.play) return h + '<div class="d4-mute">Brak ocenionych sesji w tym tygodniu.</div>';
+  const dd = wk.map(function (d) { return { d: d, c: d4Stats(d.tiles) }; }).filter(function (x) { return x.c.judged; });
+  const best = dd.slice().sort(function (a, b) { return b.c.pct - a.c.pct || b.c.good - a.c.good; })[0], worst = dd.slice().sort(function (a, b) { return a.c.pct - b.c.pct || b.c.bad - a.c.bad; })[0];
+  let pIn = 0, pOut = 0; const why = {};
+  wk.forEach(function (d) { d.tiles.forEach(function (t) {
+    if (t.pnl != null) { if (D4_GOOD[t.st]) pIn += t.pnl; else if (t.st === 'bad') pOut += t.pnl; }
+    if (t.st === 'bad') (R.w[d.iso + '-' + t.k] || []).forEach(function (w) { why[w] = (why[w] || 0) + 1; });
+  }); });
+  const lab = {}; D4_WHY.forEach(function (x) { lab[x[0]] = x[1]; });
+  const topW = Object.keys(why).sort(function (a, b) { return why[b] - why[a]; })[0];
+  const row = function (k, v) { return '<div class="d4-rr"><span>' + k + '</span><b>' + v + '</b></div>'; };
+  h += row('WYNIK', c.good + ' / ' + wk.length * 13 + (c.pct != null ? ' · ' + c.pct + '%' : ''))
+    + (best ? row('NAJLEPSZY DZIEŃ', d4Fmt(best.d.iso).dn + ' ' + d4Fmt(best.d.iso).dm + ' · ' + best.c.pct + '%') : '')
+    + (worst && worst !== best ? row('NAJSŁABSZY DZIEŃ', d4Fmt(worst.d.iso).dn + ' ' + d4Fmt(worst.d.iso).dm + ' · ' + worst.c.pct + '%') : '')
+    + row('ZŁAMANIA', c.bad + (topW ? ' · głównie: ' + d4Esc(lab[topW] || topW) : ''))
+    + '<div class="d4-rr"><span>P&amp;L W ZASADACH</span><b style="color:' + d4Col(pIn) + '">' + d4Pnl(pIn) + '</b></div>'
+    + '<div class="d4-rr"><span>P&amp;L ZŁAMANE</span><b style="color:' + d4Col(pOut) + '">' + d4Pnl(pOut) + '</b></div>'
+    + (c.play ? row('DO OCENY', c.play) : '');
+  h += '<div class="d4-sec">LEKCJA NA NASTĘPNY TYDZIEŃ</div><textarea class="d4-note" rows="2" maxlength="300" placeholder="jedno zdanie, które zabierasz dalej…" onchange="d4SetLesson(' + wi + ',this.value)">' + d4Esc(R.l[wi] || '') + '</textarea>';
+  return h;
+}
+// ── render ─────────────────────────────────────────────────────
+function d4Render() {
+  const root = document.getElementById('d4Root'); if (!root) return;
+  const focus = document.activeElement && root.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if (focus) return;                       // nie przerywaj pisania notatki
+  const G = d4Grid(), R = d4Load(), today = d4Today(), PL = d4Plan(), W = d4Weeks(G);
+  const all = []; G.forEach(function (d) { d.tiles.forEach(function (t) { all.push(t); }); });
+  const c = d4Stats(all), behind = c.judged + c.play;
   const di = G.findIndex(function (d) { return d.iso === today; });
-  const left = 364 - behind - c.now;
-  // dziś
+  const left = 364 - behind - c.now, daysLeft = G.filter(function (d) { return d.iso > today; }).length;
   let todayHtml;
   if (di >= 0) {
-    const T = G[di].tiles, n = T.filter(function (t) { return t.st !== 'fut' && t.st !== 'now'; }).length;
-    const nowT = T.find(function (t) { return t.st === 'now'; });
-    const tg = T.filter(function (t) { return t.st === 'ok' || t.st === 'wait'; }).length, tb = T.filter(function (t) { return t.st === 'bad'; }).length;
-    const sl = nowT && PL.S[nowT.k] ? PL.S[nowT.k].sl : null;
+    const T = G[di].tiles, n = T.filter(function (t) { return t.st !== 'fut' && t.st !== 'now'; }).length, nowT = T.find(function (t) { return t.st === 'now'; });
+    const tc = d4Stats(T), sl = nowT && PL.P ? PL.P.slots[nowT.k] : null;
     todayHtml = '<div class="v">' + (nowT ? nowT.k + 1 : n) + '<small> / 13</small></div><div class="d4-s">' + (nowT ? 'teraz: sesja ' + (nowT.k + 1) + (sl ? ' · ' + d4Hm(sl.start) : '') : 'teraz poza sesją')
-      + '<br>dziś ' + tg + ' w zasadach · ' + tb + ' złamanych</div>';
+      + '<br>dziś ' + tc.good + ' w zasadach · ' + tc.bad + ' złamanych</div>';
   } else if (today < D4_START) {
     const dd = Math.round((new Date(D4_START + 'T12:00:00') - new Date(today + 'T12:00:00')) / 864e5);
     todayHtml = '<div class="v">' + dd + '<small> ' + (dd === 1 ? 'dzień' : 'dni') + '</small></div><div class="d4-s">do startu<br>pierwsza sesja: wt 24.11</div>';
   } else todayHtml = '<div class="v">—</div><div class="d4-s">dziś nie jest dzień handlowy</div>';
-  const daysLeft = G.filter(function (d) { return d.iso > today; }).length;
   let tag;
   if (di >= 0) { const f = d4Fmt(today); tag = 'DZIEŃ ' + (di + 1) + ' / 28 · ' + f.dn + ' ' + f.dm; }
   else if (today < D4_START) tag = 'START · WT 24.11';
@@ -37887,81 +38019,94 @@ function d4Render() {
   else tag = 'WEEKEND · ' + (28 - daysLeft) + ' / 28 DNI ZA TOBĄ';
   let h = '<div class="d4-top"><span class="d4-tag">' + tag + '</span></div>';
   h += '<div class="d4-hero">'
-    + '<div class="d4-p d4-big"><div class="d4-lb">▸ Sesje zagrane po mojemu</div><div class="n">' + good + '<small> / 364</small></div>'
-    + '<div class="d4-bar"><i style="width:' + (good / 364 * 100).toFixed(1) + '%"></i><u style="left:50%"></u></div>'
+    + '<div class="d4-p d4-big"><div class="d4-lb">▸ Sesje zagrane po mojemu</div><div class="n">' + c.good + '<small> / 364</small></div>'
+    + '<div class="d4-bar"><i style="width:' + (c.good / 364 * 100).toFixed(1) + '%"></i><u style="left:50%"></u></div>'
     + '<div class="d4-s">' + behind + ' sesji za Tobą · ' + c.ok + ' z wejściem · ' + c.wait + ' bez wejścia · połowa drogi = 182</div></div>'
-    + '<div class="d4-p d4-kp" style="--c:var(--cyan)"><div class="d4-lb">▸ Zgodność</div><div class="v">' + (pct == null ? '—' : pct + '<small>%</small>') + '</div><div class="d4-s">sesje w zasadach / sesje ocenione<br>cel: ≥ 90%</div></div>'
+    + '<div class="d4-p d4-kp" style="--c:var(--cyan)"><div class="d4-lb">▸ Zgodność</div><div class="v">' + (c.pct == null ? '—' : c.pct + '<small>%</small>') + '</div><div class="d4-s">sesje w zasadach / sesje ocenione<br>cel: ≥ 90%</div></div>'
     + '<div class="d4-p d4-kp" style="--c:var(--gold)"><div class="d4-lb">▸ Dziś</div>' + todayHtml + '</div>'
-    + '<div class="d4-p d4-kp" style="--c:var(--violet)"><div class="d4-lb">▸ Zostało</div><div class="v">' + left + '<small> sesji</small></div><div class="d4-s">' + daysLeft + ' dni handlowych<br>po dzisiejszym, do 31.12</div></div>'
-    + '</div>';
+    + '<div class="d4-p d4-kp" style="--c:var(--violet)"><div class="d4-lb">▸ Zostało</div><div class="v">' + left + '<small> sesji</small></div><div class="d4-s">' + daysLeft + ' dni handlowych<br>po dzisiejszym, do 31.12</div></div></div>';
   h += '<div class="d4-leg">' + [['ok', 'WEJŚCIE ZGODNIE', c.ok], ['wait', 'BEZ WEJŚCIA · ZGODNIE', c.wait], ['bad', 'ZŁAMANA ZASADA', c.bad], ['miss', 'OPUSZCZONA', c.miss], ['now', 'TERAZ', ''], ['fut', 'PRZED TOBĄ', c.fut]]
     .map(function (x) { return '<span><i class="d4t ' + d4Cls(x[0]) + '"></i>' + x[1] + (x[2] !== '' ? ' <b>' + x[2] + '</b>' : '') + '</span>'; }).join('')
-    + (c.play ? '<span class="warn"><i class="d4t d4-play"></i>DO OCENY <b>' + c.play + '</b></span>' : '') + '</div>';
+    + (c.play ? '<span class="warn"><i class="d4t d4-play"></i>DO OCENY <b>' + c.play + '</b></span>' : '')
+    + '<span class="sub"><s style="background:var(--green)"></s><s style="background:var(--red)"></s>KRESKA = WYNIK POZYCJI</span>'
+    + '<span class="sub">⏰ 6:33 · 🕯️ MEDYTACJA · 🏃 BIEG</span></div>';
   // tablica
-  const W = [], wkBreak = function (iso) { return new Date(iso + 'T12:00:00').getDay() === 1; };
-  G.forEach(function (d, i) { if (!W.length || wkBreak(d.iso)) W.push([]); W[W.length - 1].push(d); });
   let board = '<div class="d4-colh"><span></span><div class="d4-tiles">' + Array.from({ length: D4_N }, function (_, k) { return '<i>' + (k + 1) + '</i>'; }).join('') + '</div><span></span></div>';
   W.forEach(function (wk, wi) {
     const ts = []; wk.forEach(function (d) { d.tiles.forEach(function (t) { ts.push(t); }); });
-    const g = ts.filter(function (t) { return t.st === 'ok' || t.st === 'wait'; }).length, j = ts.filter(function (t) { return ['ok', 'wait', 'bad', 'miss'].indexOf(t.st) >= 0; }).length;
-    const a = d4Fmt(wk[0].iso), b = d4Fmt(wk[wk.length - 1].iso);
-    const em = j ? '<em style="color:' + (g / j >= .9 ? 'var(--green)' : g / j >= .8 ? 'var(--gold)' : 'var(--red)') + '">' + g + ' / ' + wk.length * 13 + ' · ' + Math.round(g / j * 100) + '%</em>' : '<em style="color:var(--dim2)">0 / ' + wk.length * 13 + '</em>';
+    const wc = d4Stats(ts), a = d4Fmt(wk[0].iso), b = d4Fmt(wk[wk.length - 1].iso);
+    const em = wc.judged ? '<em style="color:' + (wc.pct >= 90 ? 'var(--green)' : wc.pct >= 80 ? 'var(--gold)' : 'var(--red)') + '">' + wc.good + ' / ' + wk.length * 13 + ' · ' + wc.pct + '%</em>' : '<em style="color:var(--dim2)">0 / ' + wk.length * 13 + '</em>';
     board += '<div class="d4-wk"><div class="d4-wkh"><b>TYDZIEŃ ' + (wi + 1) + '</b><span>' + a.dm + ' – ' + b.dm + ' · ' + wk.length * 13 + ' sesji</span>' + em + '</div>';
     wk.forEach(function (d) {
-      const f = d4Fmt(d.iso), g2 = d.tiles.filter(function (t) { return t.st === 'ok' || t.st === 'wait'; }).length;
-      const p2 = d.tiles.filter(function (t) { return t.st !== 'fut' && t.st !== 'now'; }).length;
-      board += '<div class="d4-day' + (d.iso === today ? ' today' : '') + '"><span class="dl">' + f.dn + ' <b>' + f.dm + '</b></span><div class="d4-tiles">'
+      const f = d4Fmt(d.iso), dc = d4Stats(d.tiles), p2 = d.tiles.filter(function (t) { return t.st !== 'fut' && t.st !== 'now'; }).length;
+      const clean = dc.judged === 13 && dc.good === 13;
+      const ri = d.rit.past ? '<span class="ri"><i class="' + (d.rit.wake ? 'on' : '') + '" title="pobudka 6:33' + (d.rit.wakeAt != null ? ' · start ' + d4Hm(d.rit.wakeAt) : '') + '">⏰</i><i class="' + (d.rit.med ? 'on' : '') + '" title="medytacja">🕯️</i><i class="' + (d.rit.run ? 'on' : '') + '" title="bieg / trening">🏃</i></span>' : '';
+      board += '<div class="d4-day' + (d.iso === today ? ' today' : '') + '"><span class="dl"><span>' + f.dn + ' <b>' + f.dm + '</b>' + (clean ? ' <b class="cl">✦</b>' : '') + '</span>' + ri + '</span><div class="d4-tiles">'
         + d.tiles.map(function (t) { const s = d4Sel && d4Sel.iso === d.iso && d4Sel.k === t.k;
-          return '<i class="' + d4Cls(t.st) + (s ? ' sel' : '') + '"' + (t.st === 'fut' ? '' : ' onclick="d4Pick(\'' + d.iso + '\',' + t.k + ')"') + ' title="Sesja ' + (t.k + 1) + '"></i>'; }).join('')
-        + '</div><span class="ds">' + (p2 ? g2 + '/' + p2 : '') + '</span></div>';
+          const line = t.trades.length ? '<s style="background:' + (t.paperOnly ? 'transparent;border-top:1px dashed var(--dim2)' : d4Col(t.pnl)) + '"></s>' : '';
+          return '<i class="' + d4Cls(t.st) + (s ? ' sel' : '') + '"' + (t.st === 'fut' ? '' : ' onclick="d4Pick(\'' + d.iso + '\',' + t.k + ')"') + ' title="Sesja ' + (t.k + 1) + (t.pnl != null ? ' · ' + d4Pnl(t.pnl) : '') + '">' + line + '</i>'; }).join('')
+        + '</div><span class="ds">' + (p2 ? dc.good + '/' + p2 : '') + '</span></div>';
     });
     board += '</div>';
   });
-  // ocena
-  let pop;
-  if (d4Sel) {
-    const d = G.find(function (x) { return x.iso === d4Sel.iso; }), t = d && d.tiles[d4Sel.k];
-    const f = d4Fmt(d4Sel.iso), sl = PL.S[d4Sel.k] ? PL.S[d4Sel.k].sl : null, why = R.w[d4Sel.iso + '-' + d4Sel.k] || [];
-    pop = '<div class="d4-q">SESJA ' + (d4Sel.k + 1) + (sl ? ' · ' + d4Hm(sl.start) : '') + '<small>' + f.dn + ' ' + f.dm + (t && !t.rated ? ' · jeszcze bez oceny' : '') + '</small></div>'
-      + '<div class="d4-ch">' + [['ok', 'WEJŚCIE ZGODNIE'], ['wait', 'BEZ WEJŚCIA · ZGODNIE'], ['bad', 'ZŁAMANA ZASADA'], ['miss', 'OPUSZCZONA']]
-        .map(function (x) { return '<button class="' + (t && t.rated && t.st === x[0] ? 'on' : '') + '" onclick="d4Rate(\'' + x[0] + '\')"><span class="d4t ' + d4Cls(x[0]) + '"></span>' + x[1] + '</button>'; }).join('') + '</div>'
-      + (t && t.st === 'bad' ? '<div class="d4-why">co poszło nie tak:<div>' + D4_WHY.map(function (x) { return '<button class="' + (why.indexOf(x[0]) >= 0 ? 'on' : '') + '" onclick="d4Why(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div></div>' : '')
-      + (t && t.rated ? '<button class="d4-clr" onclick="d4Rate(null)">↺ usuń ocenę</button>' : '');
-  } else pop = '<div class="d4-empty">Kliknij kafelek sesji, żeby ją ocenić.<br>Złote kafelki z przerywaną ramką to sesje zagrane w Planie Dnia, które czekają na Twoją ocenę.</div>';
   // która sesja się sypie
-  const per = Array.from({ length: D4_N }, function (_, k) {
-    let g = 0, j = 0; G.forEach(function (d) { const t = d.tiles[k]; if (['ok', 'wait', 'bad', 'miss'].indexOf(t.st) >= 0) { j++; if (t.st === 'ok' || t.st === 'wait') g++; } });
-    return j ? Math.round(g / j * 100) : null; });
+  const per = Array.from({ length: D4_N }, function (_, k) { let g = 0, j = 0; G.forEach(function (d) { const t = d.tiles[k]; if (D4_JUDGED[t.st]) { j++; if (D4_GOOD[t.st]) g++; } }); return j ? Math.round(g / j * 100) : null; });
   const valid = per.filter(function (v) { return v != null; }), mn = valid.length ? Math.min.apply(null, valid) : null;
   const bars = '<div class="d4-bars">' + per.map(function (v) { return v == null ? '<i class="na" style="height:6%"></i>' : '<i class="' + (v === mn || v < 80 ? 'lo' : '') + '" style="height:' + Math.max(6, v) + '%" title="' + v + '%"></i>'; }).join('') + '</div>'
     + '<div class="d4-bn">' + per.map(function (_, k) { return '<span>' + (k + 1) + '</span>'; }).join('') + '</div>'
     + '<div class="d4-s">' + (mn == null ? 'pojawi się po pierwszych ocenach' : '% sesji w zasadach wg numeru sesji · najsłabsza: <b style="color:#ff8da0">sesja ' + (per.indexOf(mn) + 1) + ' · ' + mn + '%</b>') + '</div>';
   const ms = [[52, 'tydzień 1'], [117, '2 tygodnie'], [182, 'połowa drogi'], [247, '4 tygodnie'], [312, '5 tygodni'], [364, 'META · 31.12']]
-    .map(function (x) { return '<div class="' + (good >= x[0] ? 'on' : '') + '"><i></i><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+    .map(function (x) { return '<div class="' + (c.good >= x[0] ? 'on' : '') + '"><i></i><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
   h += '<div class="d4-main"><div class="d4-p" style="--c:var(--green)"><div class="d4-lb">▸ Tablica · każda kratka to jedna sesja</div>' + board + '</div>'
-    + '<div class="d4-side"><div class="d4-p d4-pop"><div class="d4-lb">▸ Ocena sesji</div>' + pop + '</div>'
+    + '<div class="d4-side"><div class="d4-p d4-pop" id="d4Card"><div class="d4-lb">▸ Karta sesji</div>' + d4Card(G, R, PL) + '</div>'
+    + '<div class="d4-p" style="--c:var(--gold)"><div class="d4-lb">▸ Raport tygodnia</div>' + d4Report(W, R, today) + '</div></div></div>';
+  h += '<div class="d4-grid3">'
+    + '<div class="d4-p" style="--c:var(--red)"><div class="d4-lb">▸ Mapa złamań</div>' + d4Breaks(G, R) + '</div>'
     + '<div class="d4-p" style="--c:var(--red)"><div class="d4-lb">▸ Która sesja dnia się sypie</div>' + bars + '</div>'
-    + '<div class="d4-p" style="--c:var(--gold)"><div class="d4-lb">▸ Kamienie milowe · sesje po mojemu</div><div class="d4-ms">' + ms + '</div></div></div></div>';
+    + '<div class="d4-p" style="--c:var(--cyan)"><div class="d4-lb">▸ Rytuały a zgodność</div>' + d4Rituals(G) + '</div>'
+    + '<div class="d4-p" style="--c:var(--gold)"><div class="d4-lb">▸ Kamienie milowe · sesje po mojemu</div><div class="d4-ms">' + ms + '</div></div></div>';
   root.innerHTML = h;
+  if (typeof dcShotHydrate === 'function') try { dcShotHydrate(root); } catch (e) {}
 }
-function d4Pick(iso, k) { d4Sel = { iso: iso, k: k }; d4Render(); }
+function d4Pick(iso, k) {
+  d4Sel = { iso: iso, k: k }; d4Render();
+  if (window.innerWidth < 900) { const c = document.getElementById('d4Card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
 function d4Rate(st) {
   if (!d4Sel) return;
   const R = d4Load(), day = R.r[d4Sel.iso] = R.r[d4Sel.iso] || {}, key = d4Sel.iso + '-' + d4Sel.k;
   if (st) day[d4Sel.k] = st; else delete day[d4Sel.k];
   if (st !== 'bad') delete R.w[key];
   if (!Object.keys(day).length) delete R.r[d4Sel.iso];
-  dcSave('road364', R); d4Render();
+  d4Save(R); d4Render(); d4Dash();
 }
 function d4Why(w) {
   if (!d4Sel) return;
   const R = d4Load(), key = d4Sel.iso + '-' + d4Sel.k, a = R.w[key] = R.w[key] || [];
   const i = a.indexOf(w); if (i >= 0) a.splice(i, 1); else a.push(w);
   if (!a.length) delete R.w[key];
-  dcSave('road364', R); d4Render();
+  d4Save(R); d4Render();
 }
-window.d4Render = d4Render; window.d4Pick = d4Pick; window.d4Rate = d4Rate; window.d4Why = d4Why;
-setInterval(function () { if (typeof _currentView !== 'undefined' && _currentView === 'droga') d4Render(); }, 30000);
+function d4SetNote(v) { if (!d4Sel) return; const R = d4Load(), key = d4Sel.iso + '-' + d4Sel.k; v = String(v || '').trim(); if (v) R.n[key] = v; else delete R.n[key]; d4Save(R); }
+function d4SetLesson(i, v) { const R = d4Load(); v = String(v || '').trim(); if (v) R.l[i] = v; else delete R.l[i]; d4Save(R); }
+function d4SetWeek(i) { d4Week = i; d4Render(); }
+// ── pasek na Dashboardzie ──────────────────────────────────────
+function d4Dash() {
+  const el = document.getElementById('dbD4'); if (!el) return;
+  const G = d4Grid(), today = d4Today(), all = []; G.forEach(function (d) { d.tiles.forEach(function (t) { all.push(t); }); });
+  const c = d4Stats(all), di = G.findIndex(function (d) { return d.iso === today; });
+  let h = '<div class="db-d4h"><span>DROGA 364</span><b>' + c.good + '<small>/364</small></b>' + (c.pct != null ? '<em>' + c.pct + '%</em>' : '') + '</div>';
+  if (di >= 0) h += '<div class="db-d4t">' + G[di].tiles.map(function (t) { return '<i class="' + d4Cls(t.st) + '"></i>'; }).join('') + '</div>';
+  else h += '<div class="db-d4s">' + (today < D4_START ? 'start · wt 24.11' : today > D4_END ? 'droga zakończona' : 'weekend') + '</div>';
+  if (el.innerHTML !== h) el.innerHTML = h;
+}
+(function () {
+  const _db = window.dbRefresh;
+  if (typeof _db === 'function') window.dbRefresh = dbRefresh = function () { const r = _db.apply(this, arguments); try { d4Dash(); } catch (e) {} return r; };
+  setTimeout(d4Dash, 1500);
+})();
+window.d4Render = d4Render; window.d4Pick = d4Pick; window.d4Rate = d4Rate; window.d4Why = d4Why; window.d4SetNote = d4SetNote; window.d4SetLesson = d4SetLesson; window.d4SetWeek = d4SetWeek; window.d4Dash = d4Dash;
+setInterval(function () { if (typeof _currentView !== 'undefined' && _currentView === 'droga') d4Render(); d4Dash(); }, 30000);
 </script>
 
 </body>
@@ -41835,5 +41980,53 @@ body.dc-phone #panel-start .tele-center-grid{grid-template-columns:repeat(2,minm
 @media (max-width:760px){ .d4-hero{grid-template-columns:1fr 1fr} .d4-big{grid-column:1/-1}
   .d4-day,.d4-colh{grid-template-columns:58px minmax(0,1fr) 32px;gap:5px} .d4-tiles{gap:3px} .d4-tiles i{aspect-ratio:1.15}
   .d4-day .dl{font-size:7.5px;letter-spacing:.5px} .d4-day .ds{font-size:9px} }
+/* ══ V286 · DROGA 364 — rozbudowa ══ */
+.d4-tiles i{position:relative}
+.d4-tiles i s{position:absolute;left:1px;right:1px;bottom:-5px;height:2px;text-decoration:none;box-shadow:0 0 5px currentColor}
+.d4-day{padding:4px 0}
+.d4-day .dl{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.d4-day .dl .cl{color:var(--green);text-shadow:0 0 8px var(--green);font-size:10px}
+.d4-day .ri{display:flex;gap:3px;font-style:normal}
+.d4-day .ri i{font-style:normal;font-size:9px;filter:grayscale(1);opacity:.25}
+.d4-day .ri i.on{filter:none;opacity:1}
+.d4-leg .sub{color:var(--dim2)} .d4-leg .sub s{display:inline-block;width:12px;height:2px;margin-right:-3px}
+.d4-sec{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--gold);margin:14px 0 6px;padding-top:10px;border-top:1px solid var(--d4-line)}
+.d4-mute{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--dim2);line-height:1.5}
+.d4-tr{display:flex;align-items:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.d4-tr b{font-family:'Orbitron',monospace;font-size:10.5px;color:#fff} .d4-tr span{color:var(--dim2)} .d4-tr .lv{color:var(--cyan)}
+.d4-tr em{font-style:normal;font-size:8px;color:var(--dim2);border:1px dashed var(--dim2);padding:0 5px}
+.d4-tr i{margin-left:auto;font-style:normal;font-family:'Orbitron',monospace;font-size:11px}
+.d4-tr.sum{border-bottom:0} .d4-tr.sum span{letter-spacing:2px;font-size:8px}
+.d4-lvl{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim2)} .d4-lvl b{font-family:'Orbitron',monospace;color:var(--gold);font-size:12px}
+.d4-sl{border:1px solid var(--d4-line);background:rgba(5,8,14,.5);padding:8px;margin-bottom:6px}
+.d4-slh{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--cyan);margin-bottom:4px}
+.d4-shot{width:100%;max-height:140px;object-fit:cover;margin-top:6px;border:1px solid rgba(0,200,240,.3);cursor:zoom-in}
+.d4-sl .cs-pair{margin:6px 0 0}
+.d4-note{width:100%;box-sizing:border-box;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text);background:rgba(5,8,14,.7);border:1px solid var(--d4-line);padding:8px;resize:vertical}
+.d4-note:focus{outline:none;border-color:var(--gold)}
+.d4-grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (min-width:1600px){ .d4-grid3{grid-template-columns:repeat(4,minmax(0,1fr))} }
+#panel-droga .d4-day,#panel-droga .d4-colh{grid-template-columns:84px minmax(0,1fr) 46px}
+.d4-rank{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.d4-rank div{display:grid;grid-template-columns:110px 1fr 30px;gap:8px;align-items:center;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text)}
+.d4-rank u{height:6px;background:rgba(118,158,205,.1);position:relative} .d4-rank u i{position:absolute;left:0;top:0;bottom:0;background:var(--red);box-shadow:0 0 6px rgba(255,58,92,.5)}
+.d4-rank b{font-family:'Orbitron',monospace;font-size:10px;color:#ff8da0;text-align:right}
+.d4-hm{display:grid;grid-template-columns:22px repeat(13,minmax(0,1fr));gap:2px;font-family:'Share Tech Mono',monospace;font-size:7px;color:var(--dim2);align-items:center}
+.d4-hm em{font-style:normal;text-align:center} .d4-hm i{display:block;aspect-ratio:1;background:rgba(255,58,92,var(--a));border:1px solid rgba(118,158,205,.12)}
+.d4-rit{display:grid;grid-template-columns:1.3fr 1fr 1fr 44px;gap:6px;align-items:center;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--dim2);padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.d4-rit .nm{color:var(--text)} .d4-rit b{font-family:'Orbitron',monospace;color:#fff;font-size:11px} .d4-rit small{font-size:7.5px}
+.d4-rit em{font-style:normal;font-family:'Orbitron',monospace;font-size:10px;text-align:right}
+.d4-wtabs{display:flex;gap:4px;flex-wrap:wrap}
+.d4-wtabs button{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:1px;padding:5px 9px;color:var(--dim2);background:rgba(5,8,14,.7);border:1px solid var(--d4-line);cursor:pointer}
+.d4-wtabs button.on{color:#fff;border-color:var(--gold);background:rgba(240,180,41,.16)}
+.d4-rr{display:flex;justify-content:space-between;gap:10px;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--dim2);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.d4-rr b{font-family:'Orbitron',monospace;font-size:10.5px;color:#fff;text-align:right}
+/* pasek na Dashboardzie */
+.db-d4{margin-top:10px;padding-top:8px;border-top:1px solid rgba(118,158,205,.14);cursor:pointer}
+.db-d4h{display:flex;align-items:baseline;justify-content:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--gold)}
+.db-d4h b{font-family:'Orbitron',monospace;font-size:12px;color:#fff;letter-spacing:1px} .db-d4h small{font-size:8px;color:var(--dim2)} .db-d4h em{font-style:normal;color:var(--cyan)}
+.db-d4t{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin-top:6px} .db-d4t i{display:block;height:7px;transform:skewX(-14deg);animation:none !important}
+.db-d4s{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--dim2);text-align:center;margin-top:5px;letter-spacing:1.5px}
+@media (max-width:760px){ .d4-grid3{grid-template-columns:1fr} .d4-rank div{grid-template-columns:96px 1fr 28px} #panel-droga .d4-day,#panel-droga .d4-colh{grid-template-columns:58px minmax(0,1fr) 30px} }
 </style>
 
