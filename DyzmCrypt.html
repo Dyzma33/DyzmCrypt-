@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v283 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v285 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v283 · EXECUTION OS</div>
+    <div class="splash-ver">v285 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v283</div>
+      <div class="sb-logo-sub">EXECUTION OS · v285</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -7541,6 +7541,13 @@ body.os-lockdown #workspace::before {
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="5" width="13" height="9.5" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 7.5H14.5" stroke="currentColor" stroke-width="1.2"/><rect x="4" y="1.5" width="8" height="3" rx="1" stroke="currentColor" stroke-width="1.2"/><line x1="6" y1="10" x2="10" y2="10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
         </span>
         <span class="sb-label">Archiwum</span>
+      </div>
+
+      <div class="sb-item" onclick="navTo('droga',this)" data-tooltip="Droga 364" data-tier="secondary" data-rail="1">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="3.4" height="3.4" fill="currentColor"/><rect x="6.3" y="1.5" width="3.4" height="3.4" fill="currentColor"/><rect x="11.1" y="1.5" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="1.5" y="6.3" width="3.4" height="3.4" fill="currentColor"/><rect x="6.3" y="6.3" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="11.1" y="6.3" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="1.5" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="6.3" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="11.1" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/></svg>
+        </span>
+        <span class="sb-label">Droga 364</span>
       </div>
 
       <div class="sb-item" onclick="navTo('analityka',this)" data-tooltip="Analityka" data-tier="secondary">
@@ -8046,7 +8053,7 @@ body.os-lockdown #workspace::before {
 const _SB_URL = 'https://kawkfhvijblbdnlwsese.supabase.co';
 const _SB_KEY = 'sb_publishable_0G0d3H6TuYNyEBdDcCo_QA_w2Mma09p';
 const _SB_SESS = 'dc_sb_session_v2';
-const _DC_KEYS = ['day','trades','sessions','krdCounters','krdLastTrigger','riskState','archive','activeState','levelState','positions','lastAutoArchive','pdbHistory','settings','medState','todayExec','todaySupp','dayReview','tradeShots','sessionlog','sessionShots','runState','d6Choice','d9Choice','planMode','dayStart','slCustomMarks','opzIdSeq','shotIndex','slWeeks'];
+const _DC_KEYS = ['day','trades','sessions','krdCounters','krdLastTrigger','riskState','archive','activeState','levelState','positions','lastAutoArchive','pdbHistory','settings','medState','todayExec','todaySupp','dayReview','tradeShots','sessionlog','sessionShots','runState','d6Choice','d9Choice','planMode','dayStart','slCustomMarks','opzIdSeq','shotIndex','slWeeks','road364'];
 
 // ══ V128: KANONICZNA GRANICA DNIA ══
 // toISOString() zwraca datę UTC — Polska to UTC+1/UTC+2, więc między północą
@@ -8070,7 +8077,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v283';
+window.DC_VERSION = 'v285';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -15392,8 +15399,10 @@ updateExposureBar();
   <!-- SESSION TYPE TABS -->
   <div class="med-tabs">
     <button class="med-tab active-aum" id="medTabAum"    onclick="medSwitchMode('aum')">🔔 AUM · 13</button>
+    <button class="med-tab"            id="medTabAum23"  onclick="medSwitchMode('aum23')">🔔 AUM · 23</button>
     <button class="med-tab"            id="medTabAum33"  onclick="medSwitchMode('aum33')">🔔 AUM · 33</button>
     <button class="med-tab"            id="medTabCandle" onclick="medSwitchMode('candle')">🕯️ Świeca · 13</button>
+    <button class="med-tab"            id="medTabCandle23" onclick="medSwitchMode('candle23')">🕯️ Świeca · 23</button>
     <button class="med-tab"            id="medTabCandle33" onclick="medSwitchMode('candle33')">🕯️ Świeca · 33</button>
     <button class="med-tab"            id="medTabDeep"   onclick="medSwitchMode('deep')">🌊 Głęboka · 26</button>
   </div>
@@ -15538,8 +15547,10 @@ updateExposureBar();
 (function(){
   const MODES = {
     aum:      { label:'· SESJA AUM · 13 MIN ·',    secs:13*60, icon:'🔔', color:'#f0b429', mantra:['AAA','UUU','MMM'], cardClass:'mode-aum' },
+    aum23:    { label:'· SESJA AUM · 23 MIN ·',    secs:23*60, icon:'🔔', color:'#f0b429', mantra:['AAA','UUU','MMM'], cardClass:'mode-aum' },
     aum33:    { label:'· SESJA AUM · 33 MIN ·',    secs:33*60, icon:'🔔', color:'#f0b429', mantra:['AAA','UUU','MMM'], cardClass:'mode-aum' },
     candle:   { label:'· SESJA ŚWIECA · 13 MIN ·', secs:13*60, icon:'🕯️', color:'#ff8c42', mantra:['ODDECH','OGIEŃ','SPOKÓJ'], cardClass:'mode-candle' },
+    candle23: { label:'· SESJA ŚWIECA · 23 MIN ·', secs:23*60, icon:'🕯️', color:'#ff8c42', mantra:['ODDECH','OGIEŃ','SPOKÓJ'], cardClass:'mode-candle' },
     candle33: { label:'· SESJA ŚWIECA · 33 MIN ·', secs:33*60, icon:'🕯️', color:'#ff8c42', mantra:['ODDECH','OGIEŃ','SPOKÓJ'], cardClass:'mode-candle' },
     deep:     { label:'· GŁĘBOKA · 26 MIN ·',      secs:13*60, icon:'🔔', color:'#9b6dff', mantra:['AAA','UUU','MMM'], cardClass:'mode-deep',
                 phases:[
@@ -15665,7 +15676,7 @@ updateExposureBar();
     // (2) TRYBY + delta nastroju
     const moEl = document.getElementById('med2Modes');
     if (moEl) {
-      const names = { aum: 'AUM · 13', aum33: 'AUM · 33', candle: 'Świeca · 13', candle33: 'Świeca · 33', deep: 'Głęboka · 26' };
+      const names = { aum: 'AUM · 13', aum23: 'AUM · 23', aum33: 'AUM · 33', candle: 'Świeca · 13', candle23: 'Świeca · 23', candle33: 'Świeca · 33', deep: 'Głęboka · 26' };
       const g = {};
       sess.forEach(function(s) {
         const k = s.mode || '?';
@@ -15815,7 +15826,7 @@ updateExposureBar();
     secsLeft = (currentMode === 'deep' && cfg.phases) ? MODES.deep.phases[0].secs : cfg.secs;
     // Reset card color
     const card = document.getElementById('medTimerCard');
-    if(card) card.className = 'med-timer-card mode-' + (['aum33'].includes(currentMode)?'aum':['candle33'].includes(currentMode)?'candle':currentMode);
+    if(card) card.className = 'med-timer-card mode-' + (['aum23','aum33'].includes(currentMode)?'aum':['candle23','candle33'].includes(currentMode)?'candle':currentMode);
     renderAll();
     updateRing();
     const btn = document.getElementById('medStartBtn');
@@ -15890,7 +15901,7 @@ updateExposureBar();
     secsLeft = (currentMode === 'deep' && cfg.phases) ? cfg.phases[0].secs : cfg.secs;
     // Reset card color
     const card = document.getElementById('medTimerCard');
-    if(card) card.className = 'med-timer-card mode-' + (['aum33'].includes(currentMode)?'aum':['candle33'].includes(currentMode)?'candle':currentMode);
+    if(card) card.className = 'med-timer-card mode-' + (['aum23','aum33'].includes(currentMode)?'aum':['candle23','candle33'].includes(currentMode)?'candle':currentMode);
     const btn = document.getElementById('medStartBtn');
     if(btn){ btn.textContent = '▶ ROZPOCZNIJ'; btn.style.borderColor = cfg.color; btn.style.color = cfg.color; btn.style.background = cfg.color + '1a'; }
     updateRing();
@@ -15903,13 +15914,13 @@ updateExposureBar();
     const cfg = MODES[mode];
     secsLeft = (mode === 'deep' && cfg.phases) ? cfg.phases[0].secs : cfg.secs;
     // update tab buttons
-    [['aum','Aum'],['aum33','Aum33'],['candle','Candle'],['candle33','Candle33'],['deep','Deep']].forEach(([m,id]) => {
+    [['aum','Aum'],['aum23','Aum23'],['aum33','Aum33'],['candle','Candle'],['candle23','Candle23'],['candle33','Candle33'],['deep','Deep']].forEach(([m,id]) => {
       const t = document.getElementById('medTab' + id);
-      if(t){ t.className = 'med-tab'; if(m === mode) t.classList.add('active-' + (m==='aum33'?'aum':m==='candle33'?'candle':m)); }
+      if(t){ t.className = 'med-tab'; if(m === mode) t.classList.add('active-' + (/^aum/.test(m)?'aum':/^candle/.test(m)?'candle':m)); }
     });
     // update card class
     const card = document.getElementById('medTimerCard');
-    const cardMode = mode==='aum33'?'aum':mode==='candle33'?'candle':mode;
+    const cardMode = /^aum/.test(mode)?'aum':/^candle/.test(mode)?'candle':mode;
     if(card) card.className = 'med-timer-card mode-' + cardMode;
     // update label
     const lbl = document.getElementById('medSessionLabel');
@@ -15964,7 +15975,7 @@ updateExposureBar();
       const count=daySessions.length;
       const mins=Math.round(daySessions.reduce((a,s)=>a+(s.secs||0),0)/60);
       const dots=daySessions.map(s=>{
-        const cls=s.mode==='candle'?'mwd-dot-candle':s.mode==='deep'?'mwd-dot-deep':'mwd-dot-aum';
+        const cls=/^candle/.test(s.mode||'')?'mwd-dot-candle':s.mode==='deep'?'mwd-dot-deep':'mwd-dot-aum';
         return `<div class="mwd-dot ${cls}"></div>`;
       }).join('');
       const dateStr=(d.getMonth()+1)+'/'+(d.getDate());
@@ -16011,7 +16022,7 @@ updateExposureBar();
 
   // ── Mode display name helper ──
   function modeLabel(m){
-    return {aum:'AUM 13', aum33:'AUM 33', candle:'Świeca 13', candle33:'Świeca 33', deep:'Głęboka 26'}[m] || m;
+    return {aum:'AUM 13', aum23:'AUM 23', aum33:'AUM 33', candle:'Świeca 13', candle23:'Świeca 23', candle33:'Świeca 33', deep:'Głęboka 26'}[m] || m;
   }
 
   // ── Session log ──
@@ -16035,8 +16046,8 @@ updateExposureBar();
       return;
     }
 
-    const modeIcon={aum:'🔔',aum33:'🔔',candle:'🕯️',candle33:'🕯️',deep:'🌊'};
-    const modeColor={aum:'#f0b429',aum33:'#f0b429',candle:'#ff8c42',candle33:'#ff8c42',deep:'#9b6dff'};
+    const modeIcon={aum:'🔔',aum23:'🔔',aum33:'🔔',candle:'🕯️',candle23:'🕯️',candle33:'🕯️',deep:'🌊'};
+    const modeColor={aum:'#f0b429',aum23:'#f0b429',aum33:'#f0b429',candle:'#ff8c42',candle23:'#ff8c42',candle33:'#ff8c42',deep:'#9b6dff'};
     const moodEmoji=['','😔','😐','🙂','😊','🤩'];
 
     list.innerHTML=sessions.map(({s,i})=>{
@@ -17150,6 +17161,17 @@ body.dc-phone #panel-bieganie .rn-rq{font-size:9px;padding:4px 9px;}
   </div>
 </div>
 
+<!-- V285 · DROGA 364 — 28 dni handlowych × 13 sesji (24.11 → 31.12) -->
+<div class="panel tier-secondary" id="panel-droga">
+  <div class="ph">
+    <div class="ph-icon">▦</div>
+    <div>
+      <div class="ph-title">Droga 364</div>
+      <div class="ph-sub">28 DNI HANDLOWYCH · 13 SESJI DZIENNIE · 24.11 → 31.12</div>
+    </div>
+  </div>
+  <div id="d4Root"></div>
+</div>
 <div class="panel tier-secondary" id="panel-archiwum">
   <style>
     .arc-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
@@ -24195,6 +24217,7 @@ function navTo(panelId, btn) {
   if (panelId === 'sessionlog' && typeof slRender === 'function') {
     setTimeout(slRender, 50);
   }
+  if (panelId === 'droga' && typeof window.d4Render === 'function') setTimeout(window.d4Render, 50);   // V285
   setTimeout(ghQuickSync, 10);          // V239
   // V203: moduł BIEGANIE — chipy budowane raz, potem sam render
   if (panelId === 'bieganie') {
@@ -24257,7 +24280,7 @@ function navTo(panelId, btn) {
     start:'DASHBOARD', plan:'EXECUTION', journal:'DZIENNIK',
     sesje:'SESSIONS', ryzyko:'RISK ENGINE', nadwyzka:'CALCULATOR', sessionlog:'SESSION LOG', bieganie:'BIEGANIE',
     progresja:'PROGRESSION', analiza:'AT TOOLS', ai:'PROTOCOL',
-    insights:'PATTERN MEMORY', medytacja:'MEDITATION', pozycje:'OPEN POSITIONS'
+    insights:'PATTERN MEMORY', medytacja:'MEDITATION', pozycje:'OPEN POSITIONS', droga:'DROGA 364'
   };
   const titleEl = document.getElementById('topbarTitle');
   if (titleEl) titleEl.textContent = titles[panelId] || panelId.toUpperCase();
@@ -37780,6 +37803,167 @@ function csCompare(entryId, n) {
 }
 window.csPairsHtml = csPairsHtml; window.csCompare = csCompare;
 </script>
+<script>
+// ══════════════════════════════════════════════════════════════
+//  V285 · DROGA 364 — 28 dni handlowych (pn–pt, 24.11 → 31.12) × 13 sesji.
+//  Kafelek = jedna sesja. Ocena należy do Ciebie (road364.r[dzień][nr]):
+//    ok   — wejście zgodnie z zasadami
+//    wait — bez wejścia, zgodnie z zasadami (nie było setupu)
+//    bad  — złamana zasada (+ powód: road364.w[dzień-nr])
+//    miss — opuszczona
+//  Bez oceny kafelek bierze stan z Planu Dnia / archiwum:
+//    zagrana → "do oceny" (play), niezagrana przeszła → opuszczona,
+//    teraz → now, przyszła → fut.
+// ══════════════════════════════════════════════════════════════
+const D4_START = '2026-11-24', D4_END = '2026-12-31', D4_N = 13;
+const D4_DN = ['ND', 'PN', 'WT', 'ŚR', 'CZ', 'PT', 'SB'];
+const D4_WHY = [['emo', 'wejście z emocji'], ['sl', 'przesunięty SL'], ['odr', 'odrabianie'], ['plan', 'ponad plan'], ['inne', 'inne']];
+let d4Sel = null;
+function d4Iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function d4Days() {
+  const out = [], d = new Date(D4_START + 'T12:00:00'), e = new Date(D4_END + 'T12:00:00');
+  while (d <= e) { if (d.getDay() > 0 && d.getDay() < 6) out.push(d4Iso(d)); d.setDate(d.getDate() + 1); }
+  return out;
+}
+function d4Load() { const x = dcLoad('road364', null); return (x && typeof x === 'object') ? { r: x.r || {}, w: x.w || {} } : { r: {}, w: {} }; }
+function d4Today() { return (typeof dcDayStr === 'function') ? dcDayStr() : d4Iso(new Date()); }
+function d4Plan() {
+  try { const P = ssPlan(); return { P: P, S: P.slots.length ? ssStates(P) : [] }; } catch (e) { return { P: null, S: [] }; }
+}
+function d4Hm(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+// stan wszystkich kafelków
+function d4Grid() {
+  const days = d4Days(), R = d4Load(), today = d4Today(), PL = d4Plan();
+  const arch = {}; (dcLoad('archive', []) || []).forEach(function (a) { if (a && a.date) arch[a.date] = a; });
+  const curS = (typeof sessions !== 'undefined' && Array.isArray(sessions)) ? sessions : [];
+  return days.map(function (iso) {
+    const rated = R.r[iso] || {};
+    const tiles = [];
+    for (let k = 0; k < D4_N; k++) {
+      let auto;
+      if (iso > today) auto = 'fut';
+      else if (iso < today) { const a = arch[iso]; auto = (a && Array.isArray(a.sessions) && a.sessions[k]) ? 'play' : 'miss'; }
+      else {
+        const x = PL.S[k];
+        if (x) auto = x.st === 'done' || x.st === 'med' ? 'play' : x.st === 'cur' ? 'now' : x.st === 'miss' ? 'miss' : 'fut';
+        else auto = curS[k] ? 'play' : 'fut';
+      }
+      const r = rated[k];
+      tiles.push({ k: k, auto: auto, st: r || auto, rated: !!r });
+    }
+    return { iso: iso, tiles: tiles };
+  });
+}
+function d4Fmt(iso) { const d = new Date(iso + 'T12:00:00'); return { dn: D4_DN[d.getDay()], dm: d.getDate() + '.' + (d.getMonth() + 1) }; }
+function d4Cls(st) { return 'd4-' + st; }
+function d4Render() {
+  const root = document.getElementById('d4Root') || document.getElementById('d364Root'); if (!root) return;
+  const G = d4Grid(), R = d4Load(), today = d4Today(), PL = d4Plan();
+  const all = []; G.forEach(function (d) { d.tiles.forEach(function (t) { all.push(t); }); });
+  const c = { ok: 0, wait: 0, bad: 0, miss: 0, play: 0, now: 0, fut: 0 };
+  all.forEach(function (t) { c[t.st] = (c[t.st] || 0) + 1; });
+  const good = c.ok + c.wait, judged = c.ok + c.wait + c.bad + c.miss, behind = judged + c.play;
+  const pct = judged ? Math.round(good / judged * 100) : null;
+  const di = G.findIndex(function (d) { return d.iso === today; });
+  const left = 364 - behind - c.now;
+  // dziś
+  let todayHtml;
+  if (di >= 0) {
+    const T = G[di].tiles, n = T.filter(function (t) { return t.st !== 'fut' && t.st !== 'now'; }).length;
+    const nowT = T.find(function (t) { return t.st === 'now'; });
+    const tg = T.filter(function (t) { return t.st === 'ok' || t.st === 'wait'; }).length, tb = T.filter(function (t) { return t.st === 'bad'; }).length;
+    const sl = nowT && PL.S[nowT.k] ? PL.S[nowT.k].sl : null;
+    todayHtml = '<div class="v">' + (nowT ? nowT.k + 1 : n) + '<small> / 13</small></div><div class="d4-s">' + (nowT ? 'teraz: sesja ' + (nowT.k + 1) + (sl ? ' · ' + d4Hm(sl.start) : '') : 'teraz poza sesją')
+      + '<br>dziś ' + tg + ' w zasadach · ' + tb + ' złamanych</div>';
+  } else if (today < D4_START) {
+    const dd = Math.round((new Date(D4_START + 'T12:00:00') - new Date(today + 'T12:00:00')) / 864e5);
+    todayHtml = '<div class="v">' + dd + '<small> ' + (dd === 1 ? 'dzień' : 'dni') + '</small></div><div class="d4-s">do startu<br>pierwsza sesja: wt 24.11</div>';
+  } else todayHtml = '<div class="v">—</div><div class="d4-s">dziś nie jest dzień handlowy</div>';
+  const daysLeft = G.filter(function (d) { return d.iso > today; }).length;
+  let tag;
+  if (di >= 0) { const f = d4Fmt(today); tag = 'DZIEŃ ' + (di + 1) + ' / 28 · ' + f.dn + ' ' + f.dm; }
+  else if (today < D4_START) tag = 'START · WT 24.11';
+  else if (today > D4_END) tag = 'DROGA ZAKOŃCZONA';
+  else tag = 'WEEKEND · ' + (28 - daysLeft) + ' / 28 DNI ZA TOBĄ';
+  let h = '<div class="d4-top"><span class="d4-tag">' + tag + '</span></div>';
+  h += '<div class="d4-hero">'
+    + '<div class="d4-p d4-big"><div class="d4-lb">▸ Sesje zagrane po mojemu</div><div class="n">' + good + '<small> / 364</small></div>'
+    + '<div class="d4-bar"><i style="width:' + (good / 364 * 100).toFixed(1) + '%"></i><u style="left:50%"></u></div>'
+    + '<div class="d4-s">' + behind + ' sesji za Tobą · ' + c.ok + ' z wejściem · ' + c.wait + ' bez wejścia · połowa drogi = 182</div></div>'
+    + '<div class="d4-p d4-kp" style="--c:var(--cyan)"><div class="d4-lb">▸ Zgodność</div><div class="v">' + (pct == null ? '—' : pct + '<small>%</small>') + '</div><div class="d4-s">sesje w zasadach / sesje ocenione<br>cel: ≥ 90%</div></div>'
+    + '<div class="d4-p d4-kp" style="--c:var(--gold)"><div class="d4-lb">▸ Dziś</div>' + todayHtml + '</div>'
+    + '<div class="d4-p d4-kp" style="--c:var(--violet)"><div class="d4-lb">▸ Zostało</div><div class="v">' + left + '<small> sesji</small></div><div class="d4-s">' + daysLeft + ' dni handlowych<br>po dzisiejszym, do 31.12</div></div>'
+    + '</div>';
+  h += '<div class="d4-leg">' + [['ok', 'WEJŚCIE ZGODNIE', c.ok], ['wait', 'BEZ WEJŚCIA · ZGODNIE', c.wait], ['bad', 'ZŁAMANA ZASADA', c.bad], ['miss', 'OPUSZCZONA', c.miss], ['now', 'TERAZ', ''], ['fut', 'PRZED TOBĄ', c.fut]]
+    .map(function (x) { return '<span><i class="d4t ' + d4Cls(x[0]) + '"></i>' + x[1] + (x[2] !== '' ? ' <b>' + x[2] + '</b>' : '') + '</span>'; }).join('')
+    + (c.play ? '<span class="warn"><i class="d4t d4-play"></i>DO OCENY <b>' + c.play + '</b></span>' : '') + '</div>';
+  // tablica
+  const W = [], wkBreak = function (iso) { return new Date(iso + 'T12:00:00').getDay() === 1; };
+  G.forEach(function (d, i) { if (!W.length || wkBreak(d.iso)) W.push([]); W[W.length - 1].push(d); });
+  let board = '<div class="d4-colh"><span></span><div class="d4-tiles">' + Array.from({ length: D4_N }, function (_, k) { return '<i>' + (k + 1) + '</i>'; }).join('') + '</div><span></span></div>';
+  W.forEach(function (wk, wi) {
+    const ts = []; wk.forEach(function (d) { d.tiles.forEach(function (t) { ts.push(t); }); });
+    const g = ts.filter(function (t) { return t.st === 'ok' || t.st === 'wait'; }).length, j = ts.filter(function (t) { return ['ok', 'wait', 'bad', 'miss'].indexOf(t.st) >= 0; }).length;
+    const a = d4Fmt(wk[0].iso), b = d4Fmt(wk[wk.length - 1].iso);
+    const em = j ? '<em style="color:' + (g / j >= .9 ? 'var(--green)' : g / j >= .8 ? 'var(--gold)' : 'var(--red)') + '">' + g + ' / ' + wk.length * 13 + ' · ' + Math.round(g / j * 100) + '%</em>' : '<em style="color:var(--dim2)">0 / ' + wk.length * 13 + '</em>';
+    board += '<div class="d4-wk"><div class="d4-wkh"><b>TYDZIEŃ ' + (wi + 1) + '</b><span>' + a.dm + ' – ' + b.dm + ' · ' + wk.length * 13 + ' sesji</span>' + em + '</div>';
+    wk.forEach(function (d) {
+      const f = d4Fmt(d.iso), g2 = d.tiles.filter(function (t) { return t.st === 'ok' || t.st === 'wait'; }).length;
+      const p2 = d.tiles.filter(function (t) { return t.st !== 'fut' && t.st !== 'now'; }).length;
+      board += '<div class="d4-day' + (d.iso === today ? ' today' : '') + '"><span class="dl">' + f.dn + ' <b>' + f.dm + '</b></span><div class="d4-tiles">'
+        + d.tiles.map(function (t) { const s = d4Sel && d4Sel.iso === d.iso && d4Sel.k === t.k;
+          return '<i class="' + d4Cls(t.st) + (s ? ' sel' : '') + '"' + (t.st === 'fut' ? '' : ' onclick="d4Pick(\'' + d.iso + '\',' + t.k + ')"') + ' title="Sesja ' + (t.k + 1) + '"></i>'; }).join('')
+        + '</div><span class="ds">' + (p2 ? g2 + '/' + p2 : '') + '</span></div>';
+    });
+    board += '</div>';
+  });
+  // ocena
+  let pop;
+  if (d4Sel) {
+    const d = G.find(function (x) { return x.iso === d4Sel.iso; }), t = d && d.tiles[d4Sel.k];
+    const f = d4Fmt(d4Sel.iso), sl = PL.S[d4Sel.k] ? PL.S[d4Sel.k].sl : null, why = R.w[d4Sel.iso + '-' + d4Sel.k] || [];
+    pop = '<div class="d4-q">SESJA ' + (d4Sel.k + 1) + (sl ? ' · ' + d4Hm(sl.start) : '') + '<small>' + f.dn + ' ' + f.dm + (t && !t.rated ? ' · jeszcze bez oceny' : '') + '</small></div>'
+      + '<div class="d4-ch">' + [['ok', 'WEJŚCIE ZGODNIE'], ['wait', 'BEZ WEJŚCIA · ZGODNIE'], ['bad', 'ZŁAMANA ZASADA'], ['miss', 'OPUSZCZONA']]
+        .map(function (x) { return '<button class="' + (t && t.rated && t.st === x[0] ? 'on' : '') + '" onclick="d4Rate(\'' + x[0] + '\')"><span class="d4t ' + d4Cls(x[0]) + '"></span>' + x[1] + '</button>'; }).join('') + '</div>'
+      + (t && t.st === 'bad' ? '<div class="d4-why">co poszło nie tak:<div>' + D4_WHY.map(function (x) { return '<button class="' + (why.indexOf(x[0]) >= 0 ? 'on' : '') + '" onclick="d4Why(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div></div>' : '')
+      + (t && t.rated ? '<button class="d4-clr" onclick="d4Rate(null)">↺ usuń ocenę</button>' : '');
+  } else pop = '<div class="d4-empty">Kliknij kafelek sesji, żeby ją ocenić.<br>Złote kafelki z przerywaną ramką to sesje zagrane w Planie Dnia, które czekają na Twoją ocenę.</div>';
+  // która sesja się sypie
+  const per = Array.from({ length: D4_N }, function (_, k) {
+    let g = 0, j = 0; G.forEach(function (d) { const t = d.tiles[k]; if (['ok', 'wait', 'bad', 'miss'].indexOf(t.st) >= 0) { j++; if (t.st === 'ok' || t.st === 'wait') g++; } });
+    return j ? Math.round(g / j * 100) : null; });
+  const valid = per.filter(function (v) { return v != null; }), mn = valid.length ? Math.min.apply(null, valid) : null;
+  const bars = '<div class="d4-bars">' + per.map(function (v) { return v == null ? '<i class="na" style="height:6%"></i>' : '<i class="' + (v === mn || v < 80 ? 'lo' : '') + '" style="height:' + Math.max(6, v) + '%" title="' + v + '%"></i>'; }).join('') + '</div>'
+    + '<div class="d4-bn">' + per.map(function (_, k) { return '<span>' + (k + 1) + '</span>'; }).join('') + '</div>'
+    + '<div class="d4-s">' + (mn == null ? 'pojawi się po pierwszych ocenach' : '% sesji w zasadach wg numeru sesji · najsłabsza: <b style="color:#ff8da0">sesja ' + (per.indexOf(mn) + 1) + ' · ' + mn + '%</b>') + '</div>';
+  const ms = [[52, 'tydzień 1'], [117, '2 tygodnie'], [182, 'połowa drogi'], [247, '4 tygodnie'], [312, '5 tygodni'], [364, 'META · 31.12']]
+    .map(function (x) { return '<div class="' + (good >= x[0] ? 'on' : '') + '"><i></i><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+  h += '<div class="d4-main"><div class="d4-p" style="--c:var(--green)"><div class="d4-lb">▸ Tablica · każda kratka to jedna sesja</div>' + board + '</div>'
+    + '<div class="d4-side"><div class="d4-p d4-pop"><div class="d4-lb">▸ Ocena sesji</div>' + pop + '</div>'
+    + '<div class="d4-p" style="--c:var(--red)"><div class="d4-lb">▸ Która sesja dnia się sypie</div>' + bars + '</div>'
+    + '<div class="d4-p" style="--c:var(--gold)"><div class="d4-lb">▸ Kamienie milowe · sesje po mojemu</div><div class="d4-ms">' + ms + '</div></div></div></div>';
+  root.innerHTML = h;
+}
+function d4Pick(iso, k) { d4Sel = { iso: iso, k: k }; d4Render(); }
+function d4Rate(st) {
+  if (!d4Sel) return;
+  const R = d4Load(), day = R.r[d4Sel.iso] = R.r[d4Sel.iso] || {}, key = d4Sel.iso + '-' + d4Sel.k;
+  if (st) day[d4Sel.k] = st; else delete day[d4Sel.k];
+  if (st !== 'bad') delete R.w[key];
+  if (!Object.keys(day).length) delete R.r[d4Sel.iso];
+  dcSave('road364', R); d4Render();
+}
+function d4Why(w) {
+  if (!d4Sel) return;
+  const R = d4Load(), key = d4Sel.iso + '-' + d4Sel.k, a = R.w[key] = R.w[key] || [];
+  const i = a.indexOf(w); if (i >= 0) a.splice(i, 1); else a.push(w);
+  if (!a.length) delete R.w[key];
+  dcSave('road364', R); d4Render();
+}
+window.d4Render = d4Render; window.d4Pick = d4Pick; window.d4Rate = d4Rate; window.d4Why = d4Why;
+setInterval(function () { if (typeof _currentView !== 'undefined' && _currentView === 'droga') d4Render(); }, 30000);
+</script>
+
 </body>
 </html>
 
@@ -41576,5 +41760,80 @@ body.dc-phone #panel-start .tele-center-grid{grid-template-columns:repeat(2,minm
 #panel-progresja .pg-path .pp-node.pp-drop i{box-shadow:0 0 10px var(--c);}
 .pg-card .pg-tg{white-space:nowrap;}
 
+/* ══ V285 · DROGA 364 ══ */
+#panel-droga{--d4-line:rgba(118,158,205,.16);}
+.d4-top{display:flex;justify-content:flex-end;margin:-6px 0 12px}
+.d4-tag{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--gold);border:1px solid var(--gold);padding:5px 10px;box-shadow:0 0 12px rgba(240,180,41,.18)}
+.d4-p{position:relative;border:1px solid var(--d4-line);background:linear-gradient(180deg,rgba(15,24,40,.96),rgba(6,10,17,.98));box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.5);padding:14px;min-width:0}
+.d4-p::after{content:'';position:absolute;top:4px;right:4px;width:12px;height:12px;border-top:2px solid var(--c,var(--gold));border-right:2px solid var(--c,var(--gold));opacity:.75;pointer-events:none}
+.d4-lb{font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:2.5px;color:var(--c,var(--gold));text-transform:uppercase;margin-bottom:10px}
+.d4-hero{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.d4-big{--c:var(--green);border-left:3px solid var(--green);background:radial-gradient(110% 120% at 0% 0%,rgba(0,232,122,.16),transparent 60%),linear-gradient(180deg,rgba(15,30,32,.96),rgba(6,12,16,.98));box-shadow:inset 0 0 28px rgba(0,232,122,.1),0 0 0 1px rgba(0,232,122,.35),0 0 26px rgba(0,232,122,.22),0 10px 26px rgba(0,0,0,.5)}
+.d4-big .n{font-family:'Orbitron',monospace;font-weight:900;font-size:40px;color:#fff;text-shadow:0 0 20px rgba(0,232,122,.5);line-height:1}
+.d4-big .n small{font-size:18px;color:var(--dim2);text-shadow:none}
+.d4-s{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1.2px;color:var(--dim2);margin-top:8px;line-height:1.5}
+.d4-bar{height:6px;background:rgba(118,158,205,.12);margin-top:12px;position:relative}
+.d4-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--green);box-shadow:0 0 10px var(--green)}
+.d4-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:rgba(255,255,255,.4)}
+.d4-kp .v{font-family:'Orbitron',monospace;font-weight:800;font-size:26px;color:#fff}
+.d4-kp .v small{font-size:12px;color:var(--dim2)}
+.d4-leg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.d4-leg span{display:flex;align-items:center;gap:7px;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:1.3px;color:var(--text);border:1px solid var(--d4-line);padding:5px 10px;background:rgba(5,8,14,.6)}
+.d4-leg b{font-family:'Orbitron',monospace;font-size:12px;color:#fff;margin-left:2px}
+.d4-leg .warn{border-color:rgba(240,180,41,.5);color:var(--gold)}
+.d4t{display:inline-block;width:14px;height:14px}
+.d4-ok{background:var(--green);box-shadow:0 0 8px rgba(0,232,122,.55)}
+.d4-wait{background:rgba(0,200,240,.22);border:1.5px solid var(--cyan)}
+.d4-bad{background:var(--red);box-shadow:0 0 8px rgba(255,58,92,.6)}
+.d4-miss{background:rgba(118,158,205,.16);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 2px,transparent 2px 5px)}
+.d4-play{background:rgba(240,180,41,.10);border:1.5px dashed rgba(240,180,41,.75)}
+.d4-fut{background:transparent;border:1px solid rgba(118,158,205,.22)}
+.d4-now{background:transparent;border:2px solid var(--gold);box-shadow:0 0 10px var(--gold),inset 0 0 6px rgba(240,180,41,.5);animation:d4pulse 1.8s ease-in-out infinite}
+@keyframes d4pulse{50%{box-shadow:0 0 16px var(--gold),inset 0 0 10px rgba(240,180,41,.7)}}
+.d4-main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+.d4-wk{margin-bottom:12px}
+.d4-wkh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--d4-line)}
+.d4-wkh b{font-family:'Orbitron',monospace;font-size:11px;letter-spacing:2.5px;color:#fff}
+.d4-wkh span{font-family:'Share Tech Mono',monospace;font-size:8.5px;color:var(--dim2);letter-spacing:1px}
+.d4-wkh em{margin-left:auto;font-style:normal;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px}
+.d4-day,.d4-colh{display:grid;grid-template-columns:72px minmax(0,1fr) 54px;align-items:center;gap:10px;padding:3px 0}
+.d4-day .dl{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1.5px;color:var(--dim2);white-space:nowrap}
+.d4-day .dl b{color:var(--text);font-weight:400}
+.d4-day.today{background:linear-gradient(90deg,rgba(240,180,41,.08),transparent 70%);outline:1px solid rgba(240,180,41,.25);padding:4px 4px 4px 0}
+.d4-day.today .dl{color:var(--gold)}
+.d4-tiles{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
+.d4-tiles i{display:block;aspect-ratio:2.1;transform:skewX(-10deg);cursor:pointer}
+.d4-tiles i.d4-fut{cursor:default}
+.d4-tiles i.sel{outline:2px solid #fff;outline-offset:2px}
+.d4-day .ds{text-align:right;font-family:'Orbitron',monospace;font-size:10px;color:var(--text)}
+.d4-colh .d4-tiles i{aspect-ratio:auto;transform:none;font-style:normal;font-family:'Share Tech Mono',monospace;font-size:7.5px;color:var(--dim2);text-align:center;cursor:default}
+.d4-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.d4-pop{--c:var(--gold);border-color:rgba(240,180,41,.45);box-shadow:0 0 24px rgba(240,180,41,.16),0 10px 26px rgba(0,0,0,.5)}
+.d4-q{font-family:'Orbitron',monospace;font-size:13px;color:#fff;letter-spacing:1.5px;margin-bottom:10px}
+.d4-q small{display:block;font-family:'Share Tech Mono',monospace;font-size:8.5px;color:var(--dim2);letter-spacing:1.5px;margin-top:4px}
+.d4-ch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.d4-ch button,.d4-why button,.d4-clr{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;padding:9px 7px;color:var(--text);background:rgba(5,8,14,.7);border:1px solid var(--d4-line);text-align:left;display:flex;gap:7px;align-items:center;cursor:pointer}
+.d4-ch button .d4t{width:11px;height:11px;flex:0 0 11px;animation:none}
+.d4-ch button.on{border-color:var(--gold);background:rgba(240,180,41,.14);color:#fff}
+.d4-why{margin-top:10px;font-family:'Share Tech Mono',monospace;font-size:8.5px;color:var(--dim2)}
+.d4-why div{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.d4-why button{padding:5px 8px;border-style:dashed;border-color:rgba(255,58,92,.4);color:#ff8da0}
+.d4-why button.on{border-style:solid;border-color:var(--red);background:rgba(255,58,92,.16);color:#fff}
+.d4-clr{margin-top:10px;color:var(--dim2);padding:5px 9px}
+.d4-empty{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--dim2);line-height:1.6}
+.d4-bars{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;align-items:end;height:90px}
+.d4-bars i{display:block;background:var(--green);opacity:.85}
+.d4-bars i.lo{background:var(--red)} .d4-bars i.na{background:rgba(118,158,205,.14)}
+.d4-bn{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin-top:4px;font-family:'Share Tech Mono',monospace;font-size:7.5px;color:var(--dim2);text-align:center}
+.d4-ms{display:flex;flex-direction:column;gap:7px}
+.d4-ms div{display:flex;align-items:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px}
+.d4-ms div i{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid var(--dim2)}
+.d4-ms div.on i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px var(--gold)}
+.d4-ms div b{font-family:'Orbitron',monospace;font-weight:700;color:#fff;width:34px}
+.d4-ms div span{color:var(--dim2)} .d4-ms div.on span{color:var(--text)}
+@media (max-width:900px){ .d4-main{grid-template-columns:1fr} }
+@media (max-width:760px){ .d4-hero{grid-template-columns:1fr 1fr} .d4-big{grid-column:1/-1}
+  .d4-day,.d4-colh{grid-template-columns:58px minmax(0,1fr) 32px;gap:5px} .d4-tiles{gap:3px} .d4-tiles i{aspect-ratio:1.15}
+  .d4-day .dl{font-size:7.5px;letter-spacing:.5px} .d4-day .ds{font-size:9px} }
 </style>
 
