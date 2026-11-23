@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v286 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v288 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v286 · EXECUTION OS</div>
+    <div class="splash-ver">v288 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v286</div>
+      <div class="sb-logo-sub">EXECUTION OS · v288</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -8077,7 +8077,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v286';
+window.DC_VERSION = 'v288';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -41882,16 +41882,25 @@ body.dc-phone #panel-start .tele-center-grid{grid-template-columns:repeat(2,minm
 #panel-progresja .lc.pg-card.state-done{border-color:rgba(0,200,240,.45) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 26px rgba(0,200,240,.10),0 0 0 1px rgba(0,200,240,.18),0 0 22px rgba(0,200,240,.20),0 10px 26px rgba(0,0,0,.55) !important;}
 .pg-card.state-done .pg-rk{text-shadow:0 0 14px rgba(0,200,240,.45);}
-/* ZABLOKOWANY — czerwona plakietka świeci, treść przygaszona (karta nie jest przezroczysta) */
-#panel-progresja .lc.pg-card.state-locked{opacity:1 !important;--c:var(--red) !important;border-left-color:rgba(255,58,92,.7) !important;border-color:rgba(255,58,92,.18) !important;
-  background:radial-gradient(110% 70% at 100% 0%,rgba(255,58,92,.10),transparent 55%),repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 8px,transparent 8px 16px),linear-gradient(180deg,rgba(16,20,32,.96),rgba(7,9,15,.98)) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),inset 0 0 26px rgba(255,58,92,.05),0 10px 26px rgba(0,0,0,.6) !important;}
-#panel-progresja .lc.pg-card.state-locked::before,#panel-progresja .lc.pg-card.state-locked::after{opacity:.45 !important;}
-.pg-card.state-locked .pg-tg{color:rgba(255,120,140,.8);text-shadow:none;}
-.pg-card.state-locked .pg-rk,.pg-card.state-locked .pg-gr,.pg-card.state-locked .pg-pp,.pg-card.state-locked .pg-kc,.pg-card.state-locked .pg-ft{opacity:.5;}
-.pg-card.state-locked .pg-bd{color:#ff8da0;border-color:var(--red);background:rgba(255,58,92,.14);box-shadow:0 0 12px rgba(255,58,92,.5),inset 0 0 8px rgba(255,58,92,.25);text-shadow:0 0 6px rgba(255,58,92,.9);border-radius:10px;padding:3px 9px;}
-#panel-progresja .lc.pg-card.state-locked:hover{opacity:1 !important;}
-#panel-progresja .lc.pg-card.state-locked:hover .pg-rk,#panel-progresja .lc.pg-card.state-locked:hover .pg-gr{opacity:.8;}
+/* V287 · ZABLOKOWANY — jak dawniej: karta ciemna i przygaszona, bez czerwonego tła i pasków;
+   świeci tylko czerwona pigułka 🔒 ZABLOKOWANY */
+#panel-progresja .lc.pg-card.state-locked{opacity:1 !important;--c:rgba(118,158,205,.35) !important;
+  border:1px solid rgba(118,158,205,.12) !important;border-left:3px solid rgba(118,158,205,.22) !important;
+  background:linear-gradient(180deg,rgba(14,20,32,.92),rgba(7,10,16,.96)) !important;
+  box-shadow:0 8px 20px rgba(0,0,0,.45) !important;animation:none !important;}
+#panel-progresja .lc.pg-card.state-locked::before,#panel-progresja .lc.pg-card.state-locked::after{display:none !important;}
+.pg-card.state-locked .pg-tg{color:rgba(160,180,205,.55) !important;text-shadow:none !important;}
+.pg-card.state-locked .pg-rk,.pg-card.state-locked .pg-gr,.pg-card.state-locked .pg-pp,.pg-card.state-locked .pg-kc,.pg-card.state-locked .pg-ft,.pg-card.state-locked .pg-cy{opacity:.42;}
+.pg-card.state-locked .pg-rk{text-shadow:none !important;}
+.pg-card.state-locked .pg-bd{color:#ff8da0 !important;border:1px solid rgba(255,58,92,.75) !important;background:rgba(255,58,92,.12) !important;
+  box-shadow:0 0 10px rgba(255,58,92,.45) !important;text-shadow:0 0 6px rgba(255,58,92,.8) !important;border-radius:12px !important;padding:3px 10px !important;}
+/* V288 · pigułki stanu delikatnie pulsują: 🔒 ZABLOKOWANY na czerwono, ● AKTYWNY na zielono */
+@keyframes pgLockPulse{0%,100%{box-shadow:0 0 6px rgba(255,58,92,.35);opacity:.8}50%{box-shadow:0 0 16px rgba(255,58,92,.8),inset 0 0 8px rgba(255,58,92,.3);opacity:1}}
+@keyframes pgActPulse{0%,100%{box-shadow:0 0 6px rgba(0,232,122,.35)}50%{box-shadow:0 0 16px rgba(0,232,122,.8),inset 0 0 8px rgba(0,232,122,.3)}}
+.pg-card.state-locked .pg-bd{animation:pgLockPulse 2.4s ease-in-out infinite !important;}
+.pg-card.state-active .pg-bd{animation:pgActPulse 2.4s ease-in-out infinite !important;}
+@media (prefers-reduced-motion:reduce){ .pg-card .pg-bd{animation:none !important;} }
+#panel-progresja .lc.pg-card.state-locked:hover .pg-rk,#panel-progresja .lc.pg-card.state-locked:hover .pg-gr,#panel-progresja .lc.pg-card.state-locked:hover .pg-kc{opacity:.75;}
 /* pasek aktywnego poziomu */
 #panel-progresja .pg-asb:not(.pg-off){background:radial-gradient(80% 120% at 0% 0%,rgba(0,232,122,.18),transparent 60%),linear-gradient(180deg,rgba(14,30,32,.96),rgba(6,12,16,.98)) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 30px rgba(0,232,122,.10),0 0 0 1px rgba(0,232,122,.35),0 0 30px rgba(0,232,122,.22),0 12px 30px rgba(0,0,0,.5) !important;}
