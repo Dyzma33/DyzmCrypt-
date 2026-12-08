@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v288 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v291 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v288 · EXECUTION OS</div>
+    <div class="splash-ver">v291 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v288</div>
+      <div class="sb-logo-sub">EXECUTION OS · v291</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -7543,11 +7543,11 @@ body.os-lockdown #workspace::before {
         <span class="sb-label">Archiwum</span>
       </div>
 
-      <div class="sb-item" onclick="navTo('droga',this)" data-tooltip="Droga 364" data-tier="secondary" data-rail="1">
+      <div class="sb-item" onclick="navTo('droga',this)" data-tooltip="Droga 312" data-tier="secondary" data-rail="1">
         <span class="sb-icon">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="3.4" height="3.4" fill="currentColor"/><rect x="6.3" y="1.5" width="3.4" height="3.4" fill="currentColor"/><rect x="11.1" y="1.5" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="1.5" y="6.3" width="3.4" height="3.4" fill="currentColor"/><rect x="6.3" y="6.3" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="11.1" y="6.3" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="1.5" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="6.3" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="11.1" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/></svg>
         </span>
-        <span class="sb-label">Droga 364</span>
+        <span class="sb-label">Droga 312</span>
       </div>
 
       <div class="sb-item" onclick="navTo('analityka',this)" data-tooltip="Analityka" data-tier="secondary">
@@ -8077,7 +8077,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v288';
+window.DC_VERSION = 'v291';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -17162,13 +17162,13 @@ body.dc-phone #panel-bieganie .rn-rq{font-size:9px;padding:4px 9px;}
   </div>
 </div>
 
-<!-- V285 · DROGA 364 — 28 dni handlowych × 13 sesji (24.11 → 31.12) -->
+<!-- V291 · DROGA 312 — 24 dni × 13 sesji, 7 dni w tygodniu (8.12 → 31.12) -->
 <div class="panel tier-secondary" id="panel-droga">
   <div class="ph">
     <div class="ph-icon">▦</div>
     <div>
-      <div class="ph-title">Droga 364</div>
-      <div class="ph-sub">28 DNI HANDLOWYCH · 13 SESJI DZIENNIE · 24.11 → 31.12</div>
+      <div class="ph-title">Droga 312</div>
+      <div class="ph-sub">24 DNI · 7 DNI W TYGODNIU · 13 SESJI DZIENNIE · 8.12 → 31.12</div>
     </div>
   </div>
   <div id="d4Root"></div>
@@ -24282,7 +24282,7 @@ function navTo(panelId, btn) {
     start:'DASHBOARD', plan:'EXECUTION', journal:'DZIENNIK',
     sesje:'SESSIONS', ryzyko:'RISK ENGINE', nadwyzka:'CALCULATOR', sessionlog:'SESSION LOG', bieganie:'BIEGANIE',
     progresja:'PROGRESSION', analiza:'AT TOOLS', ai:'PROTOCOL',
-    insights:'PATTERN MEMORY', medytacja:'MEDITATION', pozycje:'OPEN POSITIONS', droga:'DROGA 364'
+    insights:'PATTERN MEMORY', medytacja:'MEDITATION', pozycje:'OPEN POSITIONS', droga:'DROGA 312'
   };
   const titleEl = document.getElementById('topbarTitle');
   if (titleEl) titleEl.textContent = titles[panelId] || panelId.toUpperCase();
@@ -37812,8 +37812,9 @@ window.csPairsHtml = csPairsHtml; window.csCompare = csCompare;
 //  🕯 medytacja, 🏃 bieg), mapa złamań, raport tygodnia, pasek na Dashboardzie.
 //  Dane własne: road364 = { r: oceny, w: powody, n: notatki sesji, l: lekcje tygodni }
 // ══════════════════════════════════════════════════════════════
-const D4_START = '2026-11-24', D4_END = '2026-12-31', D4_N = 13;
+const D4_START = '2026-12-08', D4_END = '2026-12-31', D4_N = 13;
 const D4_DN = ['ND', 'PN', 'WT', 'ŚR', 'CZ', 'PT', 'SB'];
+const D4_TOT = 24 * 13;   // V291: 312 sesji (8.12 → 31.12)
 const D4_WHY = [['emo', 'wejście z emocji'], ['sl', 'przesunięty SL'], ['odr', 'odrabianie'], ['plan', 'ponad plan'], ['inne', 'inne']];
 const D4_GOOD = { ok: 1, wait: 1 }, D4_JUDGED = { ok: 1, wait: 1, bad: 1, miss: 1 };
 let d4Sel = null, d4Week = null;
@@ -37821,7 +37822,7 @@ function d4Esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, functi
 function d4Iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function d4Days() {
   const out = [], d = new Date(D4_START + 'T12:00:00'), e = new Date(D4_END + 'T12:00:00');
-  while (d <= e) { if (d.getDay() > 0 && d.getDay() < 6) out.push(d4Iso(d)); d.setDate(d.getDate() + 1); }
+  while (d <= e) { out.push(d4Iso(d)); d.setDate(d.getDate() + 1); }  // V289: 7 dni w tygodniu
   return out;
 }
 function d4Load() { const x = dcLoad('road364', null) || {}; return { r: x.r || {}, w: x.w || {}, n: x.n || {}, l: x.l || {} }; }
@@ -37882,7 +37883,7 @@ function d4Stats(tiles) {
   c.good = c.ok + c.wait; c.judged = c.good + c.bad + c.miss; c.pct = c.judged ? Math.round(c.good / c.judged * 100) : null;
   return c;
 }
-function d4Weeks(G) { const W = []; G.forEach(function (d) { if (!W.length || new Date(d.iso + 'T12:00:00').getDay() === 1) W.push([]); W[W.length - 1].push(d); }); return W; }
+function d4Weeks(G) { const W = []; G.forEach(function (d) { if (!W.length || (new Date(d.iso + 'T12:00:00').getDay() === 1 && !(W.length === 1 && W[0].length === 1))) W.push([]); W[W.length - 1].push(d); }); return W; }
 
 // ── karta sesji ─────────────────────────────────────────────────
 function d4Card(G, R, PL) {
@@ -37938,7 +37939,7 @@ function d4Breaks(G, R) {
   let h = '<div class="d4-rank">' + rk.map(function (k) { return '<div><span>' + d4Esc(lab[k] || k) + '</span><u><i style="width:' + (cnt[k] / mx * 100) + '%"></i></u><b>' + cnt[k] + '×</b></div>'; }).join('') + '</div>';
   let hmax = 0, top = null; Object.keys(hm).forEach(function (k) { if (hm[k] > hmax) { hmax = hm[k]; top = k; } });
   h += '<div class="d4-hm"><span></span>' + Array.from({ length: D4_N }, function (_, k) { return '<em>' + (k + 1) + '</em>'; }).join('');
-  [1, 2, 3, 4, 5].forEach(function (wd) {
+  [1, 2, 3, 4, 5, 6, 0].forEach(function (wd) {
     h += '<span>' + D4_DN[wd] + '</span>' + Array.from({ length: D4_N }, function (_, k) { const v = hm[wd + '-' + k] || 0;
       return '<i style="--a:' + (v ? (0.25 + 0.75 * v / hmax).toFixed(2) : 0) + '" title="' + D4_DN[wd] + ' · sesja ' + (k + 1) + ': ' + v + '×"></i>'; }).join('');
   });
@@ -38001,7 +38002,7 @@ function d4Render() {
   const all = []; G.forEach(function (d) { d.tiles.forEach(function (t) { all.push(t); }); });
   const c = d4Stats(all), behind = c.judged + c.play;
   const di = G.findIndex(function (d) { return d.iso === today; });
-  const left = 364 - behind - c.now, daysLeft = G.filter(function (d) { return d.iso > today; }).length;
+  const left = D4_TOT - behind - c.now, daysLeft = G.filter(function (d) { return d.iso > today; }).length;
   let todayHtml;
   if (di >= 0) {
     const T = G[di].tiles, n = T.filter(function (t) { return t.st !== 'fut' && t.st !== 'now'; }).length, nowT = T.find(function (t) { return t.st === 'now'; });
@@ -38010,21 +38011,21 @@ function d4Render() {
       + '<br>dziś ' + tc.good + ' w zasadach · ' + tc.bad + ' złamanych</div>';
   } else if (today < D4_START) {
     const dd = Math.round((new Date(D4_START + 'T12:00:00') - new Date(today + 'T12:00:00')) / 864e5);
-    todayHtml = '<div class="v">' + dd + '<small> ' + (dd === 1 ? 'dzień' : 'dni') + '</small></div><div class="d4-s">do startu<br>pierwsza sesja: wt 24.11</div>';
+    todayHtml = '<div class="v">' + dd + '<small> ' + (dd === 1 ? 'dzień' : 'dni') + '</small></div><div class="d4-s">do startu<br>pierwsza sesja: wt 8.12</div>';
   } else todayHtml = '<div class="v">—</div><div class="d4-s">dziś nie jest dzień handlowy</div>';
   let tag;
-  if (di >= 0) { const f = d4Fmt(today); tag = 'DZIEŃ ' + (di + 1) + ' / 28 · ' + f.dn + ' ' + f.dm; }
-  else if (today < D4_START) tag = 'START · WT 24.11';
+  if (di >= 0) { const f = d4Fmt(today); tag = 'DZIEŃ ' + (di + 1) + ' / ' + G.length + ' · ' + f.dn + ' ' + f.dm; }
+  else if (today < D4_START) tag = 'START · WT 8.12';
   else if (today > D4_END) tag = 'DROGA ZAKOŃCZONA';
-  else tag = 'WEEKEND · ' + (28 - daysLeft) + ' / 28 DNI ZA TOBĄ';
+  else tag = 'PRZERWA · ' + (G.length - daysLeft) + ' / ' + G.length + ' DNI ZA TOBĄ';
   let h = '<div class="d4-top"><span class="d4-tag">' + tag + '</span></div>';
   h += '<div class="d4-hero">'
-    + '<div class="d4-p d4-big"><div class="d4-lb">▸ Sesje zagrane po mojemu</div><div class="n">' + c.good + '<small> / 364</small></div>'
-    + '<div class="d4-bar"><i style="width:' + (c.good / 364 * 100).toFixed(1) + '%"></i><u style="left:50%"></u></div>'
-    + '<div class="d4-s">' + behind + ' sesji za Tobą · ' + c.ok + ' z wejściem · ' + c.wait + ' bez wejścia · połowa drogi = 182</div></div>'
+    + '<div class="d4-p d4-big"><div class="d4-lb">▸ Sesje zagrane po mojemu</div><div class="n">' + c.good + '<small> / ' + D4_TOT + '</small></div>'
+    + '<div class="d4-bar"><i style="width:' + (c.good / D4_TOT * 100).toFixed(1) + '%"></i><u style="left:50%"></u></div>'
+    + '<div class="d4-s">' + behind + ' sesji za Tobą · ' + c.ok + ' z wejściem · ' + c.wait + ' bez wejścia · połowa drogi = ' + Math.round(D4_TOT / 2) + '</div></div>'
     + '<div class="d4-p d4-kp" style="--c:var(--cyan)"><div class="d4-lb">▸ Zgodność</div><div class="v">' + (c.pct == null ? '—' : c.pct + '<small>%</small>') + '</div><div class="d4-s">sesje w zasadach / sesje ocenione<br>cel: ≥ 90%</div></div>'
     + '<div class="d4-p d4-kp" style="--c:var(--gold)"><div class="d4-lb">▸ Dziś</div>' + todayHtml + '</div>'
-    + '<div class="d4-p d4-kp" style="--c:var(--violet)"><div class="d4-lb">▸ Zostało</div><div class="v">' + left + '<small> sesji</small></div><div class="d4-s">' + daysLeft + ' dni handlowych<br>po dzisiejszym, do 31.12</div></div></div>';
+    + '<div class="d4-p d4-kp" style="--c:var(--violet)"><div class="d4-lb">▸ Zostało</div><div class="v">' + left + '<small> sesji</small></div><div class="d4-s">' + daysLeft + ' dni gry<br>po dzisiejszym, do 31.12</div></div></div>';
   h += '<div class="d4-leg">' + [['ok', 'WEJŚCIE ZGODNIE', c.ok], ['wait', 'BEZ WEJŚCIA · ZGODNIE', c.wait], ['bad', 'ZŁAMANA ZASADA', c.bad], ['miss', 'OPUSZCZONA', c.miss], ['now', 'TERAZ', ''], ['fut', 'PRZED TOBĄ', c.fut]]
     .map(function (x) { return '<span><i class="d4t ' + d4Cls(x[0]) + '"></i>' + x[1] + (x[2] !== '' ? ' <b>' + x[2] + '</b>' : '') + '</span>'; }).join('')
     + (c.play ? '<span class="warn"><i class="d4t d4-play"></i>DO OCENY <b>' + c.play + '</b></span>' : '')
@@ -38041,7 +38042,7 @@ function d4Render() {
       const f = d4Fmt(d.iso), dc = d4Stats(d.tiles), p2 = d.tiles.filter(function (t) { return t.st !== 'fut' && t.st !== 'now'; }).length;
       const clean = dc.judged === 13 && dc.good === 13;
       const ri = d.rit.past ? '<span class="ri"><i class="' + (d.rit.wake ? 'on' : '') + '" title="pobudka 6:33' + (d.rit.wakeAt != null ? ' · start ' + d4Hm(d.rit.wakeAt) : '') + '">⏰</i><i class="' + (d.rit.med ? 'on' : '') + '" title="medytacja">🕯️</i><i class="' + (d.rit.run ? 'on' : '') + '" title="bieg / trening">🏃</i></span>' : '';
-      board += '<div class="d4-day' + (d.iso === today ? ' today' : '') + '"><span class="dl"><span>' + f.dn + ' <b>' + f.dm + '</b>' + (clean ? ' <b class="cl">✦</b>' : '') + '</span>' + ri + '</span><div class="d4-tiles">'
+      board += '<div class="d4-day' + (d.iso === today ? ' today' : '') + (f.wd === 0 || f.wd === 6 ? ' we' : '') + '"><span class="dl"><span>' + f.dn + ' <b>' + f.dm + '</b>' + (clean ? ' <b class="cl">✦</b>' : '') + '</span>' + ri + '</span><div class="d4-tiles">'
         + d.tiles.map(function (t) { const s = d4Sel && d4Sel.iso === d.iso && d4Sel.k === t.k;
           const line = t.trades.length ? '<s style="background:' + (t.paperOnly ? 'transparent;border-top:1px dashed var(--dim2)' : d4Col(t.pnl)) + '"></s>' : '';
           return '<i class="' + d4Cls(t.st) + (s ? ' sel' : '') + '"' + (t.st === 'fut' ? '' : ' onclick="d4Pick(\'' + d.iso + '\',' + t.k + ')"') + ' title="Sesja ' + (t.k + 1) + (t.pnl != null ? ' · ' + d4Pnl(t.pnl) : '') + '">' + line + '</i>'; }).join('')
@@ -38055,7 +38056,7 @@ function d4Render() {
   const bars = '<div class="d4-bars">' + per.map(function (v) { return v == null ? '<i class="na" style="height:6%"></i>' : '<i class="' + (v === mn || v < 80 ? 'lo' : '') + '" style="height:' + Math.max(6, v) + '%" title="' + v + '%"></i>'; }).join('') + '</div>'
     + '<div class="d4-bn">' + per.map(function (_, k) { return '<span>' + (k + 1) + '</span>'; }).join('') + '</div>'
     + '<div class="d4-s">' + (mn == null ? 'pojawi się po pierwszych ocenach' : '% sesji w zasadach wg numeru sesji · najsłabsza: <b style="color:#ff8da0">sesja ' + (per.indexOf(mn) + 1) + ' · ' + mn + '%</b>') + '</div>';
-  const ms = [[52, 'tydzień 1'], [117, '2 tygodnie'], [182, 'połowa drogi'], [247, '4 tygodnie'], [312, '5 tygodni'], [364, 'META · 31.12']]
+  const ms = [[78, 'tydzień 1 · 13.12'], [156, 'połowa drogi'], [169, 'tydzień 2 · 20.12'], [260, 'tydzień 3 · 27.12'], [312, 'META · 31.12']]
     .map(function (x) { return '<div class="' + (c.good >= x[0] ? 'on' : '') + '"><i></i><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
   h += '<div class="d4-main"><div class="d4-p" style="--c:var(--green)"><div class="d4-lb">▸ Tablica · każda kratka to jedna sesja</div>' + board + '</div>'
     + '<div class="d4-side"><div class="d4-p d4-pop" id="d4Card"><div class="d4-lb">▸ Karta sesji</div>' + d4Card(G, R, PL) + '</div>'
@@ -38095,9 +38096,9 @@ function d4Dash() {
   const el = document.getElementById('dbD4'); if (!el) return;
   const G = d4Grid(), today = d4Today(), all = []; G.forEach(function (d) { d.tiles.forEach(function (t) { all.push(t); }); });
   const c = d4Stats(all), di = G.findIndex(function (d) { return d.iso === today; });
-  let h = '<div class="db-d4h"><span>DROGA 364</span><b>' + c.good + '<small>/364</small></b>' + (c.pct != null ? '<em>' + c.pct + '%</em>' : '') + '</div>';
+  let h = '<div class="db-d4h"><span>DROGA 312</span><b>' + c.good + '<small>/' + D4_TOT + '</small></b>' + (c.pct != null ? '<em>' + c.pct + '%</em>' : '') + '</div>';
   if (di >= 0) h += '<div class="db-d4t">' + G[di].tiles.map(function (t) { return '<i class="' + d4Cls(t.st) + '"></i>'; }).join('') + '</div>';
-  else h += '<div class="db-d4s">' + (today < D4_START ? 'start · wt 24.11' : today > D4_END ? 'droga zakończona' : 'weekend') + '</div>';
+  else h += '<div class="db-d4s">' + (today < D4_START ? 'start · wt 8.12' : today > D4_END ? 'droga zakończona' : 'przerwa') + '</div>';
   if (el.innerHTML !== h) el.innerHTML = h;
 }
 (function () {
@@ -42037,5 +42038,11 @@ body.dc-phone #panel-start .tele-center-grid{grid-template-columns:repeat(2,minm
 .db-d4t{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin-top:6px} .db-d4t i{display:block;height:7px;transform:skewX(-14deg);animation:none !important}
 .db-d4s{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--dim2);text-align:center;margin-top:5px;letter-spacing:1.5px}
 @media (max-width:760px){ .d4-grid3{grid-template-columns:1fr} .d4-rank div{grid-template-columns:96px 1fr 28px} #panel-droga .d4-day,#panel-droga .d4-colh{grid-template-columns:58px minmax(0,1fr) 30px} }
+
+/* ══ V289 · DROGA 403 — weekendy oznaczone ══ */
+#panel-droga .d4-day.we .dl{color:var(--violet)}
+#panel-droga .d4-day.we .dl b{color:var(--violet)}
+#panel-droga .d4-day.we .dl>span:first-child::after{content:'WE';margin-left:5px;font-size:7px;letter-spacing:1px;padding:1px 4px;border:1px solid rgba(170,120,255,.45);border-radius:3px;color:var(--violet);vertical-align:1px}
+#panel-droga .d4-day.we{background:linear-gradient(90deg,rgba(170,120,255,.06),transparent 60%);border-radius:4px}
 </style>
 
