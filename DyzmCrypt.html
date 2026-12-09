@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v291 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v292 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v291 · EXECUTION OS</div>
+    <div class="splash-ver">v292 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v291</div>
+      <div class="sb-logo-sub">EXECUTION OS · v292</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -8077,7 +8077,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v291';
+window.DC_VERSION = 'v292';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -33479,7 +33479,11 @@ setInterval(function () { try { swBadge(); } catch (e) {} }, 600000);
 // żeby jeden klucz nie puchł ponad limit synchronizacji.
 // ════════════════════════════════════════════════════════
 const SL_INSTR = ['BTC','ETH','SOL'];
-const SL_TF = ['5m','15m','30m','45m','1h','2h','3h','4h','1D','1W'];
+const SL_TF = ['3m','6m','9m','13m','23m','30m','33m','213m','249m','1h','2h','3h','4h','6h','9h','13h','1D'];   // V292
+// kolejność interwałów: najpierw wg listy, stare (spoza listy, np. 15m, 1W) na końcu wg długości
+function slTfKey(tf) { const i = SL_TF.indexOf(tf); if (i >= 0) return i;
+  const m = String(tf || '').match(/^(\d+)\s*([mhDW])$/); if (!m) return 99999;
+  return 1000 + (+m[1]) * ({ m: 1, h: 60, D: 1440, W: 10080 })[m[2]]; }
 const SL_TYPES = ['Analiza','Backtest','Test na demo','Obserwacja','Nauka'];
 const SL_MARKS = ['Major High','Major Low','Order Block','FVG','Liquidity','Trendline','S/R','Fibo'];
 const SL_SHOT_MAX = 30;
@@ -33849,7 +33853,7 @@ function slAChip(ai, group, val) {
     const fi = a.frames.findIndex(f => f.tf === val);
     if (fi === -1) a.frames.push({ tf: val, marks: [] });
     else a.frames.splice(fi, 1);
-    a.frames.sort((x, y) => SL_TF.indexOf(x.tf) - SL_TF.indexOf(y.tf));
+    a.frames.sort((x, y) => slTfKey(x.tf) - slTfKey(y.tf));
   }
   slSyncFields(); slRenderModal();
 }
@@ -34464,7 +34468,7 @@ function slRenderModal() {
     const instrChips = Array.from(new Set(slUsedInstr().concat(a.instrument ? [a.instrument] : []))).map(v =>
       '<span class="sl-chip gi ' + (a.instrument === v ? 'on' : '') + '" onclick="slAChip(' + ai + ',\'instrument\',\'' + slEsc(v) + '\')">' + slEsc(v) + '</span>').join('');
     const _tfs = frames.map(f => f.tf);
-    const tfChips = SL_TF.map(v =>
+    const tfChips = SL_TF.concat(_tfs.filter(v => SL_TF.indexOf(v) === -1)).map(v =>
       '<span class="sl-chip gt ' + (_tfs.indexOf(v) !== -1 ? 'on' : '') + '" onclick="slAChip(' + ai + ',\'tf\',\'' + v + '\')">' + v + '</span>').join('');
     const frameRows = frames.map((f, fi) => {
       // V159: lista zwijana — pokazujemy wybrane + czołówkę, reszta za "+N więcej"
