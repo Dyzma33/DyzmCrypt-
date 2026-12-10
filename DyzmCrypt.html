@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v293 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v296 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v293 · EXECUTION OS</div>
+    <div class="splash-ver">v296 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v293</div>
+      <div class="sb-logo-sub">EXECUTION OS · v296</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -8077,7 +8077,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v293';
+window.DC_VERSION = 'v296';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -8421,7 +8421,7 @@ async function _sbFetch(path, opts) {
 // (nie w localStorage), wiec po przeladowaniu laduje sie na nowo.
 // ══════════════════════════════════════════════════════════════
 const DC_BUCKET = 'dyzmshots';
-const DC_SHOT_MAX = 300;                 // na rodzaj: 300 sesyjnych + 300 transakcyjnych
+const DC_SHOT_MAX = Infinity;            // V296: bez limitu (wcześniej 300 na rodzaj)
 window._dcShotMem = {};                  // id -> objectURL (tylko pamiec sesji)
 window._dcShotBusy = {};                 // id -> true gdy trwa pobieranie
 
@@ -8527,6 +8527,7 @@ async function dcShotDelete(id) {
 
 // limit 300 na rodzaj — najstarsze lecą i z indeksu, i z kubełka
 function dcShotPrune(kind) {
+  return;   // V296: BEZ LIMITU — żaden screen nie jest kasowany automatycznie (tylko ręcznie)
   const ix = dcShotIndex();
   const mine = Object.keys(ix).filter(function(k){ return ix[k] && ix[k].k === kind; });
   if (mine.length <= DC_SHOT_MAX) return;
@@ -33783,7 +33784,7 @@ function slEditEntry(id) {
     sess: e.sess || 1,
     assets: slAssetsOf(e).map(a => ({
       instrument: a.instrument,
-      frames: slFramesOf(a).map(f => ({ tf: f.tf, marks: (f.marks || []).slice() }))
+      frames: slFramesOf(a).map(f => ({ tf: f.tf, marks: (f.marks || []).slice(), sid: (f.sid && slHasShot(f.sid)) ? f.sid : null }))
     })),
     types: (e.types || []).slice(),
     note: e.note || '',
@@ -34486,7 +34487,7 @@ function slRenderModal() {
         moreBtn = '<span class="sl-chip gm more" onclick="slToggleMarksList(' + ai + ',' + fi + ')">▴ zwiń listę</span>';
       }
       return '<div class="sl-frame">'
-      + '<div class="sl-frame-h"><span class="sl-frame-tf">' + slEsc(f.tf) + '</span>'
+      + '<div class="sl-frame-h"><span class="sl-frame-tf">' + slEsc(f.tf) + '</span>' + tfEditShot(ai, fi, f)
       + '<span class="sl-frame-n">' + (f.marks.length ? f.marks.length + ' znacznik' + (f.marks.length === 1 ? '' : (f.marks.length < 5 ? 'i' : 'ów')) : 'co zrobiłem na tym interwale?') + '</span></div>'
       + '<div class="sl-chips sl-marks">'
       + visible.map(v => '<span class="sl-chip gm ' + (f.marks.indexOf(v) !== -1 ? 'on' : '') + (cmSet[v] ? ' own' : '') + '" onclick="slFChip(' + ai + ',' + fi + ',\'' + slEsc(v) + '\')">' + slEsc(v)
@@ -34588,10 +34589,13 @@ function slSaveEntry() {
   const _list = slAll();
   const _old = editing ? _list.find(x => x && x.id === d._editId) : null;
   const id = editing ? d._editId : Date.now();
+  const _tfPut = [];   // V294: zdjęcia interwałów do wysłania
   const assets = d.assets
-    .map(a => ({ instrument: (a.instrument || a._ci || '').toUpperCase(),
+    .map((a, ai) => ({ instrument: (a.instrument || a._ci || '').toUpperCase(),
                  mode: (a.mode === 'watch' ? 'watch' : 'active'),
-                 frames: slFramesOf(a).map(f => ({ tf: f.tf, marks: f.marks.slice() })) }))
+                 frames: slFramesOf(a).map(f => { const o = { tf: f.tf, marks: f.marks.slice() };
+                   if (f._shot) { o.sid = tfNewSid(id, ai, f.tf); _tfPut.push([o.sid, f._shot]); } else if (f.sid) o.sid = f.sid;
+                   return o; }) }))
     .filter(a => a.instrument);
   // V197: wpis bez instrumentu jest OK — np. sama obserwacja rynku czy nauka
   assets.forEach(a => { if (!a.frames.length) a.frames = [{ tf: '—', marks: [] }]; });
@@ -34614,6 +34618,9 @@ function slSaveEntry() {
     if (ix === -1) _list.unshift(entry); else _list[ix] = entry;
   } else _list.unshift(entry);
   if (!slSave(_list)) return;
+  _tfPut.forEach(function (x) { try { dcShotPut(x[0], 'tf', x[1]); } catch (err) {} });
+  if (_old) { const keep = {}; tfSidsOf(entry).forEach(function (k) { keep[k] = 1; });
+    tfSidsOf(_old).forEach(function (k) { if (!keep[k]) try { dcShotDelete(k); } catch (err) {} }); }
   if (d.shot) slShotSet(id, d.shot);
   else if (editing && !d._shotId) {
     // V236: zdjecie screena = usuniecie z chmury, indeksu i starego klucza
@@ -34815,7 +34822,7 @@ function slRender() {
     stEl.innerHTML = cell(todayN, 'Sesje dziś' + (todayEntN !== todayN ? ' · ' + todayEntN + ' wpis' + (todayEntN === 1 ? '' : (todayEntN < 5 ? 'y' : 'ów')) : ''), 'var(--green)')
       + cell(top, 'Top instrument', 'var(--gold)')
       + cell(Math.floor(mins / 60) + 'h ' + String(mins % 60).padStart(2, '0') + 'm', '≈ czas pracy dziś', 'var(--cyan)')
-      + cell(shotsN + ' / ' + (typeof DC_SHOT_MAX === 'number' ? DC_SHOT_MAX : 300), 'Screenów w chmurze', shotsN > (DC_SHOT_MAX - 20) ? 'var(--gold)' : '#7aa2ff');
+      + cell(shotsN + ' · ∞', 'Screenów w chmurze · bez limitu', '#7aa2ff');
   }
 
   // pasek filtrów (chipy z danych + stałe)
@@ -35001,6 +35008,7 @@ function slRender() {
               : '<span class="sl-tag m">' + slEsc(m) + '</span>').join('')
           + '</div>'))).join('')
       + (e.note ? '<div class="sl-note">' + slEsc(e.note) + '</div>' : '')
+      + tfStrip(e)
       + ((typeof csPairsHtml === 'function' && csPairsHtml(e, hasShot)) || (hasShot ? '<img class="sl-thumb shot-lazy" data-sid="' + slEsc(e.shotId) + '" loading="lazy" onclick="dcShotOpen(\'' + slEsc(e.shotId) + '\')">' : ''))
       + linksHtml
       + '</div>';
@@ -38116,6 +38124,126 @@ window.d4Render = d4Render; window.d4Pick = d4Pick; window.d4Rate = d4Rate; wind
 setInterval(function () { if (typeof _currentView !== 'undefined' && _currentView === 'droga') d4Render(); d4Dash(); }, 30000);
 </script>
 
+
+<script>
+/* ══ V294 · ZDJĘCIA INTERWAŁÓW — każdy interwał może mieć własny screen ══
+   frame.sid = id screena (kind 'tf'); porównanie: ten wpis albo ostatnie
+   zdjęcie każdego interwału dla instrumentu (z wszystkich wpisów). */
+function tfNewSid(id, ai, tf) { return id + '_' + ai + '_' + String(tf).replace(/[^0-9a-zA-Z]/g, '') + '_' + (Date.now() % 1e6); }
+function tfSidsOf(e) { const o = []; slAssetsOf(e || {}).forEach(function (a) { slFramesOf(a).forEach(function (f) { if (f.sid) o.push(String(f.sid)); }); }); return o; }
+function tfEditShot(ai, fi, f) {
+  const src = f._shot ? '<img src="' + f._shot + '" onclick="event.stopPropagation();slLightbox(_slDraft.assets[' + ai + '].frames[' + fi + ']._shot)">'
+    : (f.sid ? '<img class="shot-lazy" data-sid="' + slEsc(f.sid) + '" onclick="event.stopPropagation();dcShotOpen(\'' + slEsc(f.sid) + '\')">' : '');
+  return '<span class="tf-eshot">' + (src
+      ? src + '<span class="tf-eb" onclick="tfPick(' + ai + ',' + fi + ')">📷 zmień</span><span class="tf-eb x" onclick="tfDrop(' + ai + ',' + fi + ')">✕</span>'
+      : '<span class="tf-eb add" onclick="tfPick(' + ai + ',' + fi + ')">📷 zdjęcie ' + slEsc(f.tf) + '</span>') + '</span>';
+}
+function tfPick(ai, fi) {
+  if (typeof slSyncFields === 'function') slSyncFields();
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = function () { const fl = inp.files && inp.files[0]; if (!fl) return;
+    slCompress(fl, function (u) { const f = _slDraft.assets[ai] && _slDraft.assets[ai].frames[fi]; if (!f) return;
+      f._shot = u; slRenderModal(); try { dcShotHydrate(document.getElementById('slModal')); } catch (e) {}
+      if (typeof dcToast === 'function') dcToast('📷 Zdjęcie ' + f.tf + ' dodane', 'toast-green'); }); };
+  inp.click();
+}
+function tfDrop(ai, fi) { const f = _slDraft.assets[ai] && _slDraft.assets[ai].frames[fi]; if (!f) return; f._shot = null; f.sid = null; slRenderModal(); }
+// pasek na karcie wpisu
+function tfShotsOf(e) { const o = []; slAssetsOf(e).forEach(function (a) { slFramesOf(a).forEach(function (f) { if (f.sid && slHasShot(f.sid)) o.push({ ins: a.instrument, tf: f.tf, sid: f.sid, marks: f.marks || [], e: e }); }); }); return o; }
+function tfStrip(e) {
+  const L = tfShotsOf(e); if (!L.length) return '';
+  return '<div class="tf-strip"><div class="tf-sh"><span>📷 INTERWAŁY · ' + L.length + '</span>'
+    + '<b onclick="event.stopPropagation();tfCompare(\'' + e.id + '\')">⊞ PORÓWNAJ</b></div><div class="tf-row">'
+    + L.map(function (x, i) { return '<div class="tf-th" onclick="event.stopPropagation();tfCompare(\'' + e.id + '\',' + i + ')"><img class="shot-lazy" data-sid="' + slEsc(x.sid) + '" loading="lazy"><i>' + slEsc(x.ins) + ' · ' + slEsc(x.tf) + '</i></div>'; }).join('')
+    + '</div></div>';
+}
+// porównanie
+let _tfC = null;
+function tfFindEntry(id) { return slAll().find(function (x) { return x && String(x.id) === String(id); }); }
+function tfLatest(ins) {
+  const by = {};
+  slAll().slice().sort(function (a, b) { return String(b.ts || '').localeCompare(String(a.ts || '')); }).forEach(function (e) {
+    tfShotsOf(e).forEach(function (x) { if (x.ins === ins && !by[x.tf]) by[x.tf] = x; }); });
+  return Object.keys(by).map(function (k) { return by[k]; });
+}
+function tfCompare(id, focus) { const e = tfFindEntry(id); if (!e) return;
+  const L = tfShotsOf(e); _tfC = { id: id, mode: 'e', ins: L.length ? L[0].ins : '', sel: {}, big: null };
+  if (focus != null && L[focus]) _tfC.big = L[focus].sid; tfDraw(); }
+function tfMode(m) { _tfC.mode = m; _tfC.sel = {}; _tfC.big = null; tfDraw(); }
+function tfIns(v) { _tfC.ins = v; _tfC.sel = {}; _tfC.big = null; tfDraw(); }
+function tfTog(sid) { if (_tfC.sel[sid]) delete _tfC.sel[sid]; else _tfC.sel[sid] = 1; tfDraw(); }
+function tfBig(sid) { _tfC.big = _tfC.big === sid ? null : sid; tfDraw(); }
+function tfClose() { const o = document.getElementById('tfOv'); if (o) o.remove(); _tfC = null; }
+function tfDraw() {
+  const e = tfFindEntry(_tfC.id); if (!e) return tfClose();
+  const own = tfShotsOf(e), insAll = Array.from(new Set(own.map(function (x) { return x.ins; })));
+  let L = _tfC.mode === 'e' ? own.filter(function (x) { return !_tfC.ins || x.ins === _tfC.ins || insAll.length < 2; }) : tfLatest(_tfC.ins);
+  L.sort(function (a, b) { return slTfKey(a.tf) - slTfKey(b.tf); });
+  const sel = Object.keys(_tfC.sel), show = sel.length ? L.filter(function (x) { return _tfC.sel[x.sid]; }) : L;
+  let o = document.getElementById('tfOv'); if (!o) { o = document.createElement('div'); o.id = 'tfOv'; document.body.appendChild(o); }
+  const big = _tfC.big && L.find(function (x) { return x.sid === _tfC.big; });
+  const card = function (x) { return '<div class="tf-c' + (big ? '' : '') + '"><div class="tf-ch"><b>' + slEsc(x.tf) + '</b><span>' + slEsc(x.ins) + ' · ' + slEsc(x.e.date || '') + ' · S' + slEsc(x.e.sess || '?') + '</span><u onclick="tfBig(\'' + slEsc(x.sid) + '\')">' + (big ? '⊟' : '⤢') + '</u></div>'
+    + '<img class="shot-lazy" data-sid="' + slEsc(x.sid) + '" onclick="dcShotOpen(\'' + slEsc(x.sid) + '\')">'
+    + (x.marks.length ? '<div class="tf-cm">' + x.marks.map(function (m) { return '<span>' + slEsc(m) + '</span>'; }).join('') + '</div>' : '') + '</div>'; };
+  o.innerHTML = '<div class="tf-box"><div class="tf-top"><div class="tf-t">⊞ PORÓWNANIE INTERWAŁÓW · ' + slEsc(_tfC.ins) + '</div><span class="tf-xx" onclick="tfClose()">✕</span></div>'
+    + '<div class="tf-tabs"><span class="' + (_tfC.mode === 'e' ? 'on' : '') + '" onclick="tfMode(\'e\')">TEN WPIS · S' + slEsc(e.sess || '?') + ' · ' + slEsc(e.date || '') + '</span>'
+    + '<span class="' + (_tfC.mode === 'l' ? 'on' : '') + '" onclick="tfMode(\'l\')">OSTATNIE ' + slEsc(_tfC.ins) + ' · KAŻDY INTERWAŁ</span>'
+    + (insAll.length > 1 ? insAll.map(function (v) { return '<span class="ins ' + (v === _tfC.ins ? 'on' : '') + '" onclick="tfIns(\'' + slEsc(v) + '\')">' + slEsc(v) + '</span>'; }).join('') : '') + '</div>'
+    + '<div class="tf-pick"><em>WYBIERZ DO PORÓWNANIA:</em>' + L.map(function (x) { return '<span class="' + (_tfC.sel[x.sid] ? 'on' : '') + '" onclick="tfTog(\'' + slEsc(x.sid) + '\')">' + slEsc(x.tf) + '</span>'; }).join('')
+    + (sel.length ? '<span class="clr" onclick="_tfC.sel={};tfDraw()">wszystkie</span>' : '') + '</div>'
+    + (big ? '<div class="tf-big">' + card(big) + '</div>'
+           : '<div class="tf-grid n' + Math.min(show.length, 3) + '">' + (show.length ? show.map(card).join('') : '<div class="tf-empty">Brak zdjęć interwałów</div>') + '</div>')
+    + '</div>';
+  o.onclick = function (ev) { if (ev.target === o) tfClose(); };
+  try { dcShotHydrate(o); } catch (err) {}
+}
+window.tfPick = tfPick; window.tfDrop = tfDrop; window.tfCompare = tfCompare; window.tfMode = tfMode; window.tfIns = tfIns;
+window.tfTog = tfTog; window.tfBig = tfBig; window.tfClose = tfClose; window.tfDraw = tfDraw;
+</script>
+<style>
+/* ══ V294 · ZDJĘCIA INTERWAŁÓW ══ */
+.tf-eshot{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.tf-eshot img{height:34px;max-width:70px;object-fit:cover;border-radius:5px;border:1px solid rgba(0,212,255,.45);cursor:zoom-in}
+.tf-eb{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;padding:5px 10px;border-radius:14px;border:1px solid var(--border2);color:var(--dim);cursor:pointer;white-space:nowrap}
+.tf-eb.add{border:1px dashed rgba(0,212,255,.55);color:var(--cyan);background:rgba(0,212,255,.05)}
+.tf-eb.add:hover{background:rgba(0,212,255,.12);box-shadow:0 0 10px rgba(0,212,255,.2)}
+.tf-eb.x{color:var(--red);border-color:rgba(255,58,92,.35);padding:5px 8px}
+.sl-frame-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tf-strip{margin-top:8px;padding:8px;border:1px solid rgba(0,212,255,.18);border-radius:8px;background:rgba(0,212,255,.03)}
+.tf-sh{display:flex;justify-content:space-between;align-items:center;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:1.5px;color:var(--cyan);margin-bottom:6px}
+.tf-sh b{cursor:pointer;padding:3px 9px;border:1px solid rgba(0,212,255,.45);border-radius:12px;font-weight:400}
+.tf-sh b:hover{background:rgba(0,212,255,.12)}
+.tf-row{display:flex;gap:6px;overflow-x:auto}
+.tf-th{position:relative;flex:0 0 auto;width:96px;cursor:pointer}
+.tf-th img{width:96px;height:60px;object-fit:cover;border-radius:5px;border:1px solid var(--border2);display:block}
+.tf-th i{position:absolute;left:3px;bottom:3px;font-style:normal;font-family:'Share Tech Mono',monospace;font-size:8px;padding:1px 5px;border-radius:3px;background:rgba(5,8,10,.85);color:var(--cyan)}
+#tfOv{position:fixed;inset:0;z-index:99990;background:rgba(3,5,8,.92);backdrop-filter:blur(4px);overflow:auto;padding:18px}
+.tf-box{max-width:1500px;margin:0 auto}
+.tf-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tf-t{font-family:'Orbitron',monospace;font-size:12px;letter-spacing:3px;color:var(--cyan)}
+.tf-xx{cursor:pointer;color:var(--dim);font-size:20px;padding:4px 10px}
+.tf-tabs,.tf-pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.tf-tabs span,.tf-pick span{font-family:'Share Tech Mono',monospace;font-size:9.5px;letter-spacing:1px;padding:6px 12px;border-radius:14px;border:1px solid var(--border2);color:var(--dim);cursor:pointer}
+.tf-tabs span.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px rgba(255,200,0,.2)}
+.tf-tabs span.ins.on{border-color:var(--cyan);color:var(--cyan)}
+.tf-pick em{font-style:normal;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:1.5px;color:var(--dim2)}
+.tf-pick span.on{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.1)}
+.tf-pick span.clr{border-style:dashed}
+.tf-grid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tf-grid.n1{grid-template-columns:1fr} .tf-grid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tf-c{border:1px solid rgba(0,212,255,.25);border-radius:8px;background:rgba(8,14,20,.9);overflow:hidden}
+.tf-ch{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--border2)}
+.tf-ch b{font-family:'Orbitron',monospace;font-size:13px;color:var(--cyan);letter-spacing:1px}
+.tf-ch span{font-family:'Share Tech Mono',monospace;font-size:8.5px;color:var(--dim2);letter-spacing:1px}
+.tf-ch u{margin-left:auto;text-decoration:none;cursor:pointer;color:var(--dim);font-size:14px}
+.tf-c img{display:block;width:100%;max-height:72vh;object-fit:contain;background:#05080a;cursor:zoom-in}
+.tf-big .tf-c img{max-height:80vh}
+.tf-cm{display:flex;flex-wrap:wrap;gap:4px;padding:7px 10px}
+.tf-cm span{font-family:'Share Tech Mono',monospace;font-size:8.5px;padding:2px 7px;border-radius:10px;border:1px solid rgba(120,140,255,.4);color:#aab4ff}
+.tf-empty{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim2);padding:30px;text-align:center}
+@media (max-width:900px){ .tf-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .tf-grid,.tf-grid.n2{grid-template-columns:1fr} }
+</style>
 </body>
 </html>
 
