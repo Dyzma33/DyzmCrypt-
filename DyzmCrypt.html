@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v292 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v293 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v292 · EXECUTION OS</div>
+    <div class="splash-ver">v293 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v292</div>
+      <div class="sb-logo-sub">EXECUTION OS · v293</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -7543,11 +7543,11 @@ body.os-lockdown #workspace::before {
         <span class="sb-label">Archiwum</span>
       </div>
 
-      <div class="sb-item" onclick="navTo('droga',this)" data-tooltip="Droga 312" data-tier="secondary" data-rail="1">
+      <div class="sb-item" onclick="navTo('droga',this)" data-tooltip="Droga 280" data-tier="secondary" data-rail="1">
         <span class="sb-icon">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="3.4" height="3.4" fill="currentColor"/><rect x="6.3" y="1.5" width="3.4" height="3.4" fill="currentColor"/><rect x="11.1" y="1.5" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="1.5" y="6.3" width="3.4" height="3.4" fill="currentColor"/><rect x="6.3" y="6.3" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="11.1" y="6.3" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="1.5" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="6.3" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="11.1" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/></svg>
         </span>
-        <span class="sb-label">Droga 312</span>
+        <span class="sb-label">Droga 280</span>
       </div>
 
       <div class="sb-item" onclick="navTo('analityka',this)" data-tooltip="Analityka" data-tier="secondary">
@@ -8077,7 +8077,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v292';
+window.DC_VERSION = 'v293';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -17162,13 +17162,13 @@ body.dc-phone #panel-bieganie .rn-rq{font-size:9px;padding:4px 9px;}
   </div>
 </div>
 
-<!-- V291 · DROGA 312 — 24 dni × 13 sesji, 7 dni w tygodniu (8.12 → 31.12) -->
+<!-- V293 · DROGA 280 — start 10.12 od sesji 7 (14:13): 7 + 21 dni × 13 = 280 -->
 <div class="panel tier-secondary" id="panel-droga">
   <div class="ph">
     <div class="ph-icon">▦</div>
     <div>
-      <div class="ph-title">Droga 312</div>
-      <div class="ph-sub">24 DNI · 7 DNI W TYGODNIU · 13 SESJI DZIENNIE · 8.12 → 31.12</div>
+      <div class="ph-title">Droga 280</div>
+      <div class="ph-sub">START 10.12 · 14:13 (SESJA 7) · 7 DNI W TYGODNIU · 13 SESJI DZIENNIE · → 31.12</div>
     </div>
   </div>
   <div id="d4Root"></div>
@@ -24282,7 +24282,7 @@ function navTo(panelId, btn) {
     start:'DASHBOARD', plan:'EXECUTION', journal:'DZIENNIK',
     sesje:'SESSIONS', ryzyko:'RISK ENGINE', nadwyzka:'CALCULATOR', sessionlog:'SESSION LOG', bieganie:'BIEGANIE',
     progresja:'PROGRESSION', analiza:'AT TOOLS', ai:'PROTOCOL',
-    insights:'PATTERN MEMORY', medytacja:'MEDITATION', pozycje:'OPEN POSITIONS', droga:'DROGA 312'
+    insights:'PATTERN MEMORY', medytacja:'MEDITATION', pozycje:'OPEN POSITIONS', droga:'DROGA 280'
   };
   const titleEl = document.getElementById('topbarTitle');
   if (titleEl) titleEl.textContent = titles[panelId] || panelId.toUpperCase();
@@ -37816,9 +37816,10 @@ window.csPairsHtml = csPairsHtml; window.csCompare = csCompare;
 //  🕯 medytacja, 🏃 bieg), mapa złamań, raport tygodnia, pasek na Dashboardzie.
 //  Dane własne: road364 = { r: oceny, w: powody, n: notatki sesji, l: lekcje tygodni }
 // ══════════════════════════════════════════════════════════════
-const D4_START = '2026-12-08', D4_END = '2026-12-31', D4_N = 13;
+const D4_START = '2026-12-10', D4_START_K = 6, D4_END = '2026-12-31', D4_N = 13;
 const D4_DN = ['ND', 'PN', 'WT', 'ŚR', 'CZ', 'PT', 'SB'];
-const D4_TOT = 24 * 13;   // V291: 312 sesji (8.12 → 31.12)
+const D4_TOT = (13 - D4_START_K) + 21 * 13;   // V293: 280 sesji (10.12 od S7 → 31.12)
+function d4WkN(wk) { let n = 0; wk.forEach(function (d) { d.tiles.forEach(function (t) { if (t.st !== 'off') n++; }); }); return n; }
 const D4_WHY = [['emo', 'wejście z emocji'], ['sl', 'przesunięty SL'], ['odr', 'odrabianie'], ['plan', 'ponad plan'], ['inne', 'inne']];
 const D4_GOOD = { ok: 1, wait: 1 }, D4_JUDGED = { ok: 1, wait: 1, bad: 1, miss: 1 };
 let d4Sel = null, d4Week = null;
@@ -37871,6 +37872,7 @@ function d4Grid() {
         if (x) auto = x.st === 'done' || x.st === 'med' ? 'play' : x.st === 'cur' ? 'now' : x.st === 'miss' ? 'miss' : 'fut';
         else auto = curS[k] ? 'play' : 'fut';
       }
+      if (iso === D4_START && k < D4_START_K) { tiles.push({ k: k, auto: 'off', st: 'off', rated: false, trades: [], pnl: null, paperOnly: false }); continue; }  // V293: przed startem
       const ts = byS[k] || [], live = ts.filter(function (t) { return !t.paper; });
       tiles.push({ k: k, auto: auto, st: rated[k] || auto, rated: !!rated[k], trades: ts,
         pnl: live.length ? live.reduce(function (s, t) { return s + (parseFloat(t.pnl) || 0); }, 0) : null, paperOnly: ts.length > 0 && !live.length });
@@ -37882,7 +37884,7 @@ function d4Grid() {
 }
 function d4Cls(st) { return 'd4-' + st; }
 function d4Stats(tiles) {
-  const c = { ok: 0, wait: 0, bad: 0, miss: 0, play: 0, now: 0, fut: 0 };
+  const c = { ok: 0, wait: 0, bad: 0, miss: 0, play: 0, now: 0, fut: 0, off: 0 };
   tiles.forEach(function (t) { c[t.st] = (c[t.st] || 0) + 1; });
   c.good = c.ok + c.wait; c.judged = c.good + c.bad + c.miss; c.pct = c.judged ? Math.round(c.good / c.judged * 100) : null;
   return c;
@@ -37975,7 +37977,7 @@ function d4Report(W, R, today) {
   const c = d4Stats(ts), last = wk[wk.length - 1].iso, done = today > last || (today === last && new Date().getHours() >= 18);
   const f0 = d4Fmt(wk[0].iso), f1 = d4Fmt(last);
   let h = '<div class="d4-wtabs">' + W.map(function (_, i) { return '<button class="' + (i === wi ? 'on' : '') + '" onclick="d4SetWeek(' + i + ')">T' + (i + 1) + '</button>'; }).join('') + '</div>';
-  h += '<div class="d4-q" style="margin-top:10px">TYDZIEŃ ' + (wi + 1) + '<small>' + f0.dm + ' – ' + f1.dm + ' · ' + wk.length * 13 + ' sesji · ' + (done ? 'ZAMKNIĘTY' : wk[0].iso > today ? 'PRZED TOBĄ' : 'W TOKU') + '</small></div>';
+  h += '<div class="d4-q" style="margin-top:10px">TYDZIEŃ ' + (wi + 1) + '<small>' + f0.dm + ' – ' + f1.dm + ' · ' + d4WkN(wk) + ' sesji · ' + (done ? 'ZAMKNIĘTY' : wk[0].iso > today ? 'PRZED TOBĄ' : 'W TOKU') + '</small></div>';
   if (!c.judged && !c.play) return h + '<div class="d4-mute">Brak ocenionych sesji w tym tygodniu.</div>';
   const dd = wk.map(function (d) { return { d: d, c: d4Stats(d.tiles) }; }).filter(function (x) { return x.c.judged; });
   const best = dd.slice().sort(function (a, b) { return b.c.pct - a.c.pct || b.c.good - a.c.good; })[0], worst = dd.slice().sort(function (a, b) { return a.c.pct - b.c.pct || b.c.bad - a.c.bad; })[0];
@@ -37987,7 +37989,7 @@ function d4Report(W, R, today) {
   const lab = {}; D4_WHY.forEach(function (x) { lab[x[0]] = x[1]; });
   const topW = Object.keys(why).sort(function (a, b) { return why[b] - why[a]; })[0];
   const row = function (k, v) { return '<div class="d4-rr"><span>' + k + '</span><b>' + v + '</b></div>'; };
-  h += row('WYNIK', c.good + ' / ' + wk.length * 13 + (c.pct != null ? ' · ' + c.pct + '%' : ''))
+  h += row('WYNIK', c.good + ' / ' + d4WkN(wk) + (c.pct != null ? ' · ' + c.pct + '%' : ''))
     + (best ? row('NAJLEPSZY DZIEŃ', d4Fmt(best.d.iso).dn + ' ' + d4Fmt(best.d.iso).dm + ' · ' + best.c.pct + '%') : '')
     + (worst && worst !== best ? row('NAJSŁABSZY DZIEŃ', d4Fmt(worst.d.iso).dn + ' ' + d4Fmt(worst.d.iso).dm + ' · ' + worst.c.pct + '%') : '')
     + row('ZŁAMANIA', c.bad + (topW ? ' · głównie: ' + d4Esc(lab[topW] || topW) : ''))
@@ -38009,17 +38011,17 @@ function d4Render() {
   const left = D4_TOT - behind - c.now, daysLeft = G.filter(function (d) { return d.iso > today; }).length;
   let todayHtml;
   if (di >= 0) {
-    const T = G[di].tiles, n = T.filter(function (t) { return t.st !== 'fut' && t.st !== 'now'; }).length, nowT = T.find(function (t) { return t.st === 'now'; });
+    const T = G[di].tiles, n = T.filter(function (t) { return t.st !== 'fut' && t.st !== 'now' && t.st !== 'off'; }).length, nowT = T.find(function (t) { return t.st === 'now'; });
     const tc = d4Stats(T), sl = nowT && PL.P ? PL.P.slots[nowT.k] : null;
     todayHtml = '<div class="v">' + (nowT ? nowT.k + 1 : n) + '<small> / 13</small></div><div class="d4-s">' + (nowT ? 'teraz: sesja ' + (nowT.k + 1) + (sl ? ' · ' + d4Hm(sl.start) : '') : 'teraz poza sesją')
       + '<br>dziś ' + tc.good + ' w zasadach · ' + tc.bad + ' złamanych</div>';
   } else if (today < D4_START) {
     const dd = Math.round((new Date(D4_START + 'T12:00:00') - new Date(today + 'T12:00:00')) / 864e5);
-    todayHtml = '<div class="v">' + dd + '<small> ' + (dd === 1 ? 'dzień' : 'dni') + '</small></div><div class="d4-s">do startu<br>pierwsza sesja: wt 8.12</div>';
+    todayHtml = '<div class="v">' + dd + '<small> ' + (dd === 1 ? 'dzień' : 'dni') + '</small></div><div class="d4-s">do startu<br>pierwsza sesja: cz 10.12 · 14:13</div>';
   } else todayHtml = '<div class="v">—</div><div class="d4-s">dziś nie jest dzień handlowy</div>';
   let tag;
   if (di >= 0) { const f = d4Fmt(today); tag = 'DZIEŃ ' + (di + 1) + ' / ' + G.length + ' · ' + f.dn + ' ' + f.dm; }
-  else if (today < D4_START) tag = 'START · WT 8.12';
+  else if (today < D4_START) tag = 'START · CZ 10.12 · 14:13';
   else if (today > D4_END) tag = 'DROGA ZAKOŃCZONA';
   else tag = 'PRZERWA · ' + (G.length - daysLeft) + ' / ' + G.length + ' DNI ZA TOBĄ';
   let h = '<div class="d4-top"><span class="d4-tag">' + tag + '</span></div>';
@@ -38040,16 +38042,16 @@ function d4Render() {
   W.forEach(function (wk, wi) {
     const ts = []; wk.forEach(function (d) { d.tiles.forEach(function (t) { ts.push(t); }); });
     const wc = d4Stats(ts), a = d4Fmt(wk[0].iso), b = d4Fmt(wk[wk.length - 1].iso);
-    const em = wc.judged ? '<em style="color:' + (wc.pct >= 90 ? 'var(--green)' : wc.pct >= 80 ? 'var(--gold)' : 'var(--red)') + '">' + wc.good + ' / ' + wk.length * 13 + ' · ' + wc.pct + '%</em>' : '<em style="color:var(--dim2)">0 / ' + wk.length * 13 + '</em>';
-    board += '<div class="d4-wk"><div class="d4-wkh"><b>TYDZIEŃ ' + (wi + 1) + '</b><span>' + a.dm + ' – ' + b.dm + ' · ' + wk.length * 13 + ' sesji</span>' + em + '</div>';
+    const em = wc.judged ? '<em style="color:' + (wc.pct >= 90 ? 'var(--green)' : wc.pct >= 80 ? 'var(--gold)' : 'var(--red)') + '">' + wc.good + ' / ' + d4WkN(wk) + ' · ' + wc.pct + '%</em>' : '<em style="color:var(--dim2)">0 / ' + d4WkN(wk) + '</em>';
+    board += '<div class="d4-wk"><div class="d4-wkh"><b>TYDZIEŃ ' + (wi + 1) + '</b><span>' + a.dm + ' – ' + b.dm + ' · ' + d4WkN(wk) + ' sesji</span>' + em + '</div>';
     wk.forEach(function (d) {
-      const f = d4Fmt(d.iso), dc = d4Stats(d.tiles), p2 = d.tiles.filter(function (t) { return t.st !== 'fut' && t.st !== 'now'; }).length;
-      const clean = dc.judged === 13 && dc.good === 13;
+      const f = d4Fmt(d.iso), dc = d4Stats(d.tiles), p2 = d.tiles.filter(function (t) { return t.st !== 'fut' && t.st !== 'now' && t.st !== 'off'; }).length;
+      const clean = dc.judged === 13 - dc.off && dc.good === dc.judged && dc.judged > 0;
       const ri = d.rit.past ? '<span class="ri"><i class="' + (d.rit.wake ? 'on' : '') + '" title="pobudka 6:33' + (d.rit.wakeAt != null ? ' · start ' + d4Hm(d.rit.wakeAt) : '') + '">⏰</i><i class="' + (d.rit.med ? 'on' : '') + '" title="medytacja">🕯️</i><i class="' + (d.rit.run ? 'on' : '') + '" title="bieg / trening">🏃</i></span>' : '';
       board += '<div class="d4-day' + (d.iso === today ? ' today' : '') + (f.wd === 0 || f.wd === 6 ? ' we' : '') + '"><span class="dl"><span>' + f.dn + ' <b>' + f.dm + '</b>' + (clean ? ' <b class="cl">✦</b>' : '') + '</span>' + ri + '</span><div class="d4-tiles">'
         + d.tiles.map(function (t) { const s = d4Sel && d4Sel.iso === d.iso && d4Sel.k === t.k;
           const line = t.trades.length ? '<s style="background:' + (t.paperOnly ? 'transparent;border-top:1px dashed var(--dim2)' : d4Col(t.pnl)) + '"></s>' : '';
-          return '<i class="' + d4Cls(t.st) + (s ? ' sel' : '') + '"' + (t.st === 'fut' ? '' : ' onclick="d4Pick(\'' + d.iso + '\',' + t.k + ')"') + ' title="Sesja ' + (t.k + 1) + (t.pnl != null ? ' · ' + d4Pnl(t.pnl) : '') + '">' + line + '</i>'; }).join('')
+          return '<i class="' + d4Cls(t.st) + (s ? ' sel' : '') + '"' + (t.st === 'fut' || t.st === 'off' ? '' : ' onclick="d4Pick(\'' + d.iso + '\',' + t.k + ')"') + ' title="Sesja ' + (t.k + 1) + (t.pnl != null ? ' · ' + d4Pnl(t.pnl) : '') + '">' + line + '</i>'; }).join('')
         + '</div><span class="ds">' + (p2 ? dc.good + '/' + p2 : '') + '</span></div>';
     });
     board += '</div>';
@@ -38060,7 +38062,7 @@ function d4Render() {
   const bars = '<div class="d4-bars">' + per.map(function (v) { return v == null ? '<i class="na" style="height:6%"></i>' : '<i class="' + (v === mn || v < 80 ? 'lo' : '') + '" style="height:' + Math.max(6, v) + '%" title="' + v + '%"></i>'; }).join('') + '</div>'
     + '<div class="d4-bn">' + per.map(function (_, k) { return '<span>' + (k + 1) + '</span>'; }).join('') + '</div>'
     + '<div class="d4-s">' + (mn == null ? 'pojawi się po pierwszych ocenach' : '% sesji w zasadach wg numeru sesji · najsłabsza: <b style="color:#ff8da0">sesja ' + (per.indexOf(mn) + 1) + ' · ' + mn + '%</b>') + '</div>';
-  const ms = [[78, 'tydzień 1 · 13.12'], [156, 'połowa drogi'], [169, 'tydzień 2 · 20.12'], [260, 'tydzień 3 · 27.12'], [312, 'META · 31.12']]
+  const ms = [[46, 'tydzień 1 · 13.12'], [137, 'tydzień 2 · 20.12'], [140, 'połowa drogi'], [228, 'tydzień 3 · 27.12'], [280, 'META · 31.12']]
     .map(function (x) { return '<div class="' + (c.good >= x[0] ? 'on' : '') + '"><i></i><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
   h += '<div class="d4-main"><div class="d4-p" style="--c:var(--green)"><div class="d4-lb">▸ Tablica · każda kratka to jedna sesja</div>' + board + '</div>'
     + '<div class="d4-side"><div class="d4-p d4-pop" id="d4Card"><div class="d4-lb">▸ Karta sesji</div>' + d4Card(G, R, PL) + '</div>'
@@ -38100,9 +38102,9 @@ function d4Dash() {
   const el = document.getElementById('dbD4'); if (!el) return;
   const G = d4Grid(), today = d4Today(), all = []; G.forEach(function (d) { d.tiles.forEach(function (t) { all.push(t); }); });
   const c = d4Stats(all), di = G.findIndex(function (d) { return d.iso === today; });
-  let h = '<div class="db-d4h"><span>DROGA 312</span><b>' + c.good + '<small>/' + D4_TOT + '</small></b>' + (c.pct != null ? '<em>' + c.pct + '%</em>' : '') + '</div>';
+  let h = '<div class="db-d4h"><span>DROGA 280</span><b>' + c.good + '<small>/' + D4_TOT + '</small></b>' + (c.pct != null ? '<em>' + c.pct + '%</em>' : '') + '</div>';
   if (di >= 0) h += '<div class="db-d4t">' + G[di].tiles.map(function (t) { return '<i class="' + d4Cls(t.st) + '"></i>'; }).join('') + '</div>';
-  else h += '<div class="db-d4s">' + (today < D4_START ? 'start · wt 8.12' : today > D4_END ? 'droga zakończona' : 'przerwa') + '</div>';
+  else h += '<div class="db-d4s">' + (today < D4_START ? 'start · cz 10.12 · 14:13' : today > D4_END ? 'droga zakończona' : 'przerwa') + '</div>';
   if (el.innerHTML !== h) el.innerHTML = h;
 }
 (function () {
@@ -42048,5 +42050,9 @@ body.dc-phone #panel-start .tele-center-grid{grid-template-columns:repeat(2,minm
 #panel-droga .d4-day.we .dl b{color:var(--violet)}
 #panel-droga .d4-day.we .dl>span:first-child::after{content:'WE';margin-left:5px;font-size:7px;letter-spacing:1px;padding:1px 4px;border:1px solid rgba(170,120,255,.45);border-radius:3px;color:var(--violet);vertical-align:1px}
 #panel-droga .d4-day.we{background:linear-gradient(90deg,rgba(170,120,255,.06),transparent 60%);border-radius:4px}
+
+/* V293 · sesje przed startem drogi */
+.db-d4t i.d4-off{opacity:.15;background:transparent !important;border:1px dashed var(--dim2)}
+#panel-droga .d4-tiles i.d4-off{opacity:.18;background:transparent !important;border:1px dashed var(--dim2) !important;box-shadow:none !important;animation:none !important;cursor:default}
 </style>
 
