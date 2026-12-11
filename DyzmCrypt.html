@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v296 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v299 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v296 · EXECUTION OS</div>
+    <div class="splash-ver">v299 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v296</div>
+      <div class="sb-logo-sub">EXECUTION OS · v299</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -8077,7 +8077,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v296';
+window.DC_VERSION = 'v299';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -8480,6 +8480,7 @@ function dcShotPut(id, kind, dataUrl) {
   const q = dcShotQueue();
   q[String(id)] = { k: kind, d: dataUrl };
   dcShotQueueSave(q);
+  try { if (!dcShotQueue()[String(id)] && !_sbTok && typeof dcToast === 'function') dcToast('⚠ Pamięć urządzenia pełna i brak logowania — zaloguj się, żeby screen poszedł do chmury', 'toast-red'); } catch(e) {}
   dcShotUpload(id, kind, dataUrl).then(function(ok) {
     if (ok && typeof dcToast === 'function') dcToast('☁ Screen zapisany w chmurze', 'toast-green');
     if (!ok && typeof dcToast === 'function') dcToast('⏳ Screen w kolejce — wyślę przy synchronizacji', 'toast-gold');
@@ -17782,17 +17783,33 @@ function byParse(labTxt, rawTxt) {
   d.token = tk ? tk[1].toUpperCase().replace('BIC', 'BTC') : null;
   d.dir = /long/i.test(head) ? 'LONG' : (/short/i.test(head) ? 'SHORT' : null);
 
-  for (let i = 0; i < lab.length; i++) {
-    if (/avg.*entry/i.test(lab[i])) {
-      for (let j = i + 1; j < Math.min(i + 3, lab.length); j++) {
-        const n = byNums(lab[j]);
-        if (n.length >= 3) { d.qty = n[0]; d.entry = n[1]; d.exit = n[2]; break; }
+  // V299: wiersz Qty / Entry / Exit — najpierw etykiety, potem przebieg CYFRY.
+  // SOL 11.12: etykiety przeczytały "57.31" jako "SYACY", a CYFRY miały je dobrze
+  // ("8.3 57.31 56.848") — silnik patrzył tylko w etykiety i karta przepadała.
+  const qeeFrom = function (src) {
+    for (let i = 0; i < src.length; i++) {
+      if (!/avg.*entry|entry\s*price|qty/i.test(src[i])) continue;
+      for (let j = i + 1; j < Math.min(i + 3, src.length); j++) {
+        const n = byNums(src[j]);
+        if (n.length >= 3) return n;
       }
-      break;
     }
-  }
+    return null;
+  };
+  const qee = qeeFrom(lab) || qeeFrom(raw);
+  if (qee) { d.qty = qee[0]; d.entry = qee[1]; d.exit = qee[2]; if (!qeeFrom(lab)) d.notes.push('ceny z przebiegu CYFRY'); }
   d.volOpen  = byLabel(lab, 'open trade volume');
   d.volClose = byLabel(lab, 'closed trade volume');
+  if (!Number.isFinite(d.volOpen))  { const v = byLabel(raw, 'open trade volume');   if (Number.isFinite(v)) d.volOpen = v; }
+  if (!Number.isFinite(d.volClose)) { const v = byLabel(raw, 'closed trade volume'); if (Number.isFinite(v)) d.volClose = v; }
+  // ostatnia deska: ilość jest, a cena nie — cena = wolumen / ilość
+  if (Number.isFinite(d.qty) && d.qty > 0) {
+    if (!Number.isFinite(d.entry) && Number.isFinite(d.volOpen))  { d.entry = +(d.volOpen / d.qty).toPrecision(6);  d.notes.push('cena wejścia z wolumenu'); }
+    if (!Number.isFinite(d.exit)  && Number.isFinite(d.volClose)) { d.exit  = +(d.volClose / d.qty).toPrecision(6); d.notes.push('cena wyjścia z wolumenu'); }
+  }
+  if (!Number.isFinite(d.qty))   d.qty = null;
+  if (!Number.isFinite(d.entry)) d.entry = null;
+  if (!Number.isFinite(d.exit))  d.exit = null;
 
   // V243: PROWIZJE — trzy drogi, od najdokładniejszej do najbardziej odpornej.
   // Pojedyncza nazwa etykiety nie wystarcza: OCR robi z „Opening Fee" raz
@@ -33784,7 +33801,7 @@ function slEditEntry(id) {
     sess: e.sess || 1,
     assets: slAssetsOf(e).map(a => ({
       instrument: a.instrument,
-      frames: slFramesOf(a).map(f => ({ tf: f.tf, marks: (f.marks || []).slice(), sid: (f.sid && slHasShot(f.sid)) ? f.sid : null }))
+      frames: slFramesOf(a).map(f => ({ tf: f.tf, marks: (f.marks || []).slice(), cnt: Object.assign({}, f.cnt || {}), sid: (f.sid && (slHasShot(f.sid) || (window._dcShotMem && window._dcShotMem[String(f.sid)]))) ? f.sid : null }))
     })),
     types: (e.types || []).slice(),
     note: e.note || '',
@@ -33869,9 +33886,21 @@ function slFChip(ai, fi, val) {
   const f = slFramesOf(_slDraft.assets[ai])[fi];
   if (!f) return;
   const i = f.marks.indexOf(val);
-  if (i === -1) f.marks.push(val); else f.marks.splice(i, 1);
+  if (i === -1) f.marks.push(val); else { f.marks.splice(i, 1); if (f.cnt) delete f.cnt[val]; }
   slSyncFields(); slRenderModal();
 }
+// V297: ile razy znacznik na interwale (np. 3 × Order Block)
+function slMCnt(f, m) { return (f && f.cnt && f.cnt[m] > 1) ? f.cnt[m] : 1; }
+function slFCnt(ai, fi, val, d) {
+  if (!_slDraft || !_slDraft.assets[ai]) return;
+  const f = slFramesOf(_slDraft.assets[ai])[fi]; if (!f) return;
+  if (f.marks.indexOf(val) === -1) return;
+  const n = slMCnt(f, val) + d;
+  if (n < 1) { slFChip(ai, fi, val); return; }
+  f.cnt = f.cnt || {}; if (n === 1) delete f.cnt[val]; else f.cnt[val] = Math.min(n, 99);
+  slSyncFields(); slRenderModal();
+}
+function slMLabel(f, m) { const n = slMCnt(f, m); return slEsc(m) + (n > 1 ? ' <b class="sl-mx">×' + n + '</b>' : ''); }
 // ══ V191: DODAWANIE WŁASNYCH WARTOŚCI BEZ ENTERA ══
 // Na klawiaturze telefonu nie ma klawisza Enter (jest "Gotowe"/strzałka),
 // a cała logika wisiała na keydown Enter — dlatego np. RENDER nie dawał się
@@ -34491,6 +34520,7 @@ function slRenderModal() {
       + '<span class="sl-frame-n">' + (f.marks.length ? f.marks.length + ' znacznik' + (f.marks.length === 1 ? '' : (f.marks.length < 5 ? 'i' : 'ów')) : 'co zrobiłem na tym interwale?') + '</span></div>'
       + '<div class="sl-chips sl-marks">'
       + visible.map(v => '<span class="sl-chip gm ' + (f.marks.indexOf(v) !== -1 ? 'on' : '') + (cmSet[v] ? ' own' : '') + '" onclick="slFChip(' + ai + ',' + fi + ',\'' + slEsc(v) + '\')">' + slEsc(v)
+          + (f.marks.indexOf(v) !== -1 ? '<span class="sl-cnt"><i onclick="event.stopPropagation();slFCnt(' + ai + ',' + fi + ',\'' + slEsc(v) + '\',-1)">−</i><b>' + slMCnt(f, v) + '</b><i onclick="event.stopPropagation();slFCnt(' + ai + ',' + fi + ',\'' + slEsc(v) + '\',1)">+</i></span>' : '')
           + (cmSet[v] ? '<i class="sl-chip-x" title="usuń z listy na stałe" onclick="event.stopPropagation();slDelCustomMark(\'' + slEsc(v) + '\')">✕</i>' : '')
           + '</span>').join('')
       + moreBtn
@@ -34594,6 +34624,7 @@ function slSaveEntry() {
     .map((a, ai) => ({ instrument: (a.instrument || a._ci || '').toUpperCase(),
                  mode: (a.mode === 'watch' ? 'watch' : 'active'),
                  frames: slFramesOf(a).map(f => { const o = { tf: f.tf, marks: f.marks.slice() };
+                   const _c = {}; f.marks.forEach(function (m) { if (f.cnt && f.cnt[m] > 1) _c[m] = f.cnt[m]; }); if (Object.keys(_c).length) o.cnt = _c;
                    if (f._shot) { o.sid = tfNewSid(id, ai, f.tf); _tfPut.push([o.sid, f._shot]); } else if (f.sid) o.sid = f.sid;
                    return o; }) }))
     .filter(a => a.instrument);
@@ -34618,7 +34649,8 @@ function slSaveEntry() {
     if (ix === -1) _list.unshift(entry); else _list[ix] = entry;
   } else _list.unshift(entry);
   if (!slSave(_list)) return;
-  _tfPut.forEach(function (x) { try { dcShotPut(x[0], 'tf', x[1]); } catch (err) {} });
+  _tfPut.forEach(function (x) { try { dcShotPut(x[0], 'tf', x[1]); } catch (err) { if (typeof dcToast === 'function') dcToast('❌ Zdjęcie ' + x[0] + ' nie zapisane', 'toast-red'); } });
+  if (_tfPut.length) setTimeout(function () { try { slRender(); } catch (err) {} }, 4000);
   if (_old) { const keep = {}; tfSidsOf(entry).forEach(function (k) { keep[k] = 1; });
     tfSidsOf(_old).forEach(function (k) { if (!keep[k]) try { dcShotDelete(k); } catch (err) {} }); }
   if (d.shot) slShotSet(id, d.shot);
@@ -35004,8 +35036,8 @@ function slRender() {
           '<div class="sl-aline' + (slIsWatchOnly(e) ? ' watch' : '') + '"><span class="sl-ai">'
           + slEsc(a.instrument) + '</span><span class="sl-atf">' + slEsc(f.tf) + '</span>'
           + (f.marks || []).map(m => (tPos && tPos.n > 1 && !tBefore[m])
-              ? '<span class="sl-tag m fresh">+ ' + slEsc(m) + '</span>'
-              : '<span class="sl-tag m">' + slEsc(m) + '</span>').join('')
+              ? '<span class="sl-tag m fresh">+ ' + slMLabel(f, m) + '</span>'
+              : '<span class="sl-tag m">' + slMLabel(f, m) + '</span>').join('')
           + '</div>'))).join('')
       + (e.note ? '<div class="sl-note">' + slEsc(e.note) + '</div>' : '')
       + tfStrip(e)
@@ -38139,17 +38171,59 @@ function tfEditShot(ai, fi, f) {
       : '<span class="tf-eb add" onclick="tfPick(' + ai + ',' + fi + ')">📷 zdjęcie ' + slEsc(f.tf) + '</span>') + '</span>';
 }
 function tfPick(ai, fi) {
-  if (typeof slSyncFields === 'function') slSyncFields();
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
-  inp.onchange = function () { const fl = inp.files && inp.files[0]; if (!fl) return;
-    slCompress(fl, function (u) { const f = _slDraft.assets[ai] && _slDraft.assets[ai].frames[fi]; if (!f) return;
-      f._shot = u; slRenderModal(); try { dcShotHydrate(document.getElementById('slModal')); } catch (e) {}
-      if (typeof dcToast === 'function') dcToast('📷 Zdjęcie ' + f.tf + ' dodane', 'toast-green'); }); };
+  // V298: input wpięty w DOM — iPad/Safari potrafi zgubić zdarzenie change dla luźnego <input>
+  if (typeof slSyncFields === 'function') { try { slSyncFields(); } catch (e) {} }
+  let inp = document.getElementById('tfFileInp');
+  if (inp) inp.remove();
+  inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'tfFileInp';
+  inp.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+  document.body.appendChild(inp);
+  window._tfPickTo = { ai: ai, fi: fi };
+  const done = function () {
+    const fl = inp.files && inp.files[0];
+    if (!fl) return;
+    const to = window._tfPickTo || { ai: ai, fi: fi };
+    if (typeof dcToast === 'function') dcToast('📷 Wczytuję zdjęcie…', 'toast-gold');
+    tfCompress(fl, function (u) {
+      const a = _slDraft && _slDraft.assets[to.ai];
+      const f = a && Array.isArray(a.frames) ? a.frames[to.fi] : null;
+      if (!f) { if (typeof dcToast === 'function') dcToast('❌ Interwał zniknął z formularza — wybierz go i spróbuj jeszcze raz', 'toast-red'); return; }
+      f._shot = u; slRenderModal();
+      try { dcShotHydrate(document.getElementById('slModal')); } catch (e) {}
+      if (typeof dcToast === 'function') dcToast('📷 Zdjęcie ' + f.tf + ' dodane — zapisz sesję', 'toast-green');
+      try { inp.remove(); } catch (e) {}
+    });
+  };
+  inp.addEventListener('change', done);
+  inp.addEventListener('input', done, { once: true });
   inp.click();
+}
+// V298: kompresja odporna na duże zdjęcia z iPada (createImageBitmap, fallback na FileReader)
+function tfCompress(file, cb) {
+  const fail = function (why) { if (typeof dcToast === 'function') dcToast('❌ Nie udało się wczytać zdjęcia' + (why ? ' (' + why + ')' : ''), 'toast-red'); };
+  const draw = function (src, w0, h0) {
+    const MAX = 1400; let w = w0, h = h0;
+    if (w > MAX || h > MAX) { const r = Math.min(MAX / w, MAX / h); w = Math.round(w * r); h = Math.round(h * r); }
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.fillStyle = '#05080a'; x.fillRect(0, 0, w, h); x.drawImage(src, 0, 0, w, h);
+    let u = ''; try { u = c.toDataURL('image/jpeg', 0.7); } catch (e) {}
+    if (!u || u.length < 100) return fail('canvas');
+    cb(u);
+  };
+  const viaUrl = function () {
+    let url = null; try { url = URL.createObjectURL(file); } catch (e) {}
+    const img = new Image();
+    img.onload = function () { draw(img, img.naturalWidth || img.width, img.naturalHeight || img.height); if (url) URL.revokeObjectURL(url); };
+    img.onerror = function () { if (url) URL.revokeObjectURL(url); slCompress(file, cb); };
+    if (url) img.src = url; else slCompress(file, cb);
+  };
+  if (window.createImageBitmap) {
+    createImageBitmap(file).then(function (bm) { draw(bm, bm.width, bm.height); }).catch(viaUrl);
+  } else viaUrl();
 }
 function tfDrop(ai, fi) { const f = _slDraft.assets[ai] && _slDraft.assets[ai].frames[fi]; if (!f) return; f._shot = null; f.sid = null; slRenderModal(); }
 // pasek na karcie wpisu
-function tfShotsOf(e) { const o = []; slAssetsOf(e).forEach(function (a) { slFramesOf(a).forEach(function (f) { if (f.sid && slHasShot(f.sid)) o.push({ ins: a.instrument, tf: f.tf, sid: f.sid, marks: f.marks || [], e: e }); }); }); return o; }
+function tfShotsOf(e) { const o = []; slAssetsOf(e).forEach(function (a) { slFramesOf(a).forEach(function (f) { if (f.sid && (slHasShot(f.sid) || (window._dcShotMem && window._dcShotMem[String(f.sid)]))) o.push({ ins: a.instrument, tf: f.tf, sid: f.sid, marks: f.marks || [], f: f, e: e }); }); }); return o; }
 function tfStrip(e) {
   const L = tfShotsOf(e); if (!L.length) return '';
   return '<div class="tf-strip"><div class="tf-sh"><span>📷 INTERWAŁY · ' + L.length + '</span>'
@@ -38184,7 +38258,7 @@ function tfDraw() {
   const big = _tfC.big && L.find(function (x) { return x.sid === _tfC.big; });
   const card = function (x) { return '<div class="tf-c' + (big ? '' : '') + '"><div class="tf-ch"><b>' + slEsc(x.tf) + '</b><span>' + slEsc(x.ins) + ' · ' + slEsc(x.e.date || '') + ' · S' + slEsc(x.e.sess || '?') + '</span><u onclick="tfBig(\'' + slEsc(x.sid) + '\')">' + (big ? '⊟' : '⤢') + '</u></div>'
     + '<img class="shot-lazy" data-sid="' + slEsc(x.sid) + '" onclick="dcShotOpen(\'' + slEsc(x.sid) + '\')">'
-    + (x.marks.length ? '<div class="tf-cm">' + x.marks.map(function (m) { return '<span>' + slEsc(m) + '</span>'; }).join('') + '</div>' : '') + '</div>'; };
+    + (x.marks.length ? '<div class="tf-cm">' + x.marks.map(function (m) { return '<span>' + slMLabel(x.f, m) + '</span>'; }).join('') + '</div>' : '') + '</div>'; };
   o.innerHTML = '<div class="tf-box"><div class="tf-top"><div class="tf-t">⊞ PORÓWNANIE INTERWAŁÓW · ' + slEsc(_tfC.ins) + '</div><span class="tf-xx" onclick="tfClose()">✕</span></div>'
     + '<div class="tf-tabs"><span class="' + (_tfC.mode === 'e' ? 'on' : '') + '" onclick="tfMode(\'e\')">TEN WPIS · S' + slEsc(e.sess || '?') + ' · ' + slEsc(e.date || '') + '</span>'
     + '<span class="' + (_tfC.mode === 'l' ? 'on' : '') + '" onclick="tfMode(\'l\')">OSTATNIE ' + slEsc(_tfC.ins) + ' · KAŻDY INTERWAŁ</span>'
@@ -42182,5 +42256,12 @@ body.dc-phone #panel-start .tele-center-grid{grid-template-columns:repeat(2,minm
 /* V293 · sesje przed startem drogi */
 .db-d4t i.d4-off{opacity:.15;background:transparent !important;border:1px dashed var(--dim2)}
 #panel-droga .d4-tiles i.d4-off{opacity:.18;background:transparent !important;border:1px dashed var(--dim2) !important;box-shadow:none !important;animation:none !important;cursor:default}
+
+/* ══ V297 · LICZNIK ZNACZNIKÓW (np. Order Block ×3) ══ */
+.sl-chip.gm.on .sl-cnt{display:inline-flex;align-items:center;margin-left:8px;border-left:1px solid rgba(160,175,255,.35);padding-left:6px;gap:2px}
+.sl-cnt i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(120,140,255,.14);border:1px solid rgba(160,175,255,.45);color:#cfd6ff;font-size:13px;line-height:1;cursor:pointer}
+.sl-cnt i:active{background:rgba(120,140,255,.35)}
+.sl-cnt b{min-width:16px;text-align:center;font-weight:700;color:#fff;font-size:11px}
+.sl-mx{color:var(--gold);font-weight:700;margin-left:2px}
 </style>
 
