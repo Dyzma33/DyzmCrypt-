@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v299 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v300 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v299 · EXECUTION OS</div>
+    <div class="splash-ver">v300 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v299</div>
+      <div class="sb-logo-sub">EXECUTION OS · v300</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -8077,7 +8077,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v299';
+window.DC_VERSION = 'v300';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -17602,6 +17602,8 @@ body.dc-phone .orm-term .r > i{flex-basis:80px !important;}
 
   <div class="at-gt">HISTORIA DZISIAJ (Z TEGO MODUŁU)</div>
   <div id="opzHistList"></div>
+  <div class="at-gt" style="margin-top:18px;">ILOŚĆ (QTY) · PODSUMOWANIE PER TOKEN</div>
+  <div id="opzQtySum"></div>
 </div>
 
 <!-- ── MODAL: NOWA / EDYCJA POZYCJI ── -->
@@ -17642,6 +17644,14 @@ body.dc-phone .orm-term .r > i{flex-basis:80px !important;}
       <div class="opz-field">
         <div class="opz-field-label">Ryzyko ($)</div>
         <input class="opz-field-input" id="opzRisk" type="number" placeholder="3.33" oninput="opzUpdateRRPreview()">
+      </div>
+    </div>
+
+    <div class="opz-field-row">
+      <div class="opz-field" style="flex:1 1 100%;">
+        <div class="opz-field-label">Ilość (QTY) — ile tokena</div>
+        <input class="opz-field-input" id="opzQty" type="number" inputmode="decimal" placeholder="np. 30" oninput="opzUpdateQtyPreview()">
+        <div class="opz-rr-preview" id="opzQtyPreview">— opcjonalnie: wpisz ilość z Bybita</div>
       </div>
     </div>
 
@@ -18966,7 +18976,7 @@ function opzRenderPositions() {
           <div class="opz-rr-gain" style="width:${100 - riskPct}%"></div>
         </div>
         <div class="opz-grid">
-          <div class="opz-cell"><div class="opz-cell-label">WEJŚCIE</div><div class="opz-cell-val gold">${opzPx(p.entry)}$</div></div>
+          <div class="opz-cell"><div class="opz-cell-label">WEJŚCIE</div><div class="opz-cell-val gold">${opzPx(p.entry)}$</div>${p.qty > 0 ? '<div class="opz-qty">QTY <b>' + opzQtyFmt(p.qty) + '</b>' + (p.risk > 0 ? ' · ' + opzQtyFmt(p.qty / p.risk) + '/1$' : '') + '</div>' : ''}</div>
           <div class="opz-cell"><div class="opz-cell-label">RYZYKO</div><div class="opz-cell-val red">−${risk}$</div></div>
           ${(function(){
             // V198 FIX: kafel pokazywał ZASIĘG setupu (12.73R = 42.39$), a przy
@@ -19015,7 +19025,7 @@ function opzRenderPositions() {
         <div class="opz-hist-item" onclick="opzShowRealization(${t.id})" style="cursor:pointer;" title="Kliknij: plan vs wynik">
           <div>
             <div class="opz-h-pair">${opzEsc(t.token)} · ${opzEsc(t.dir)}</div>
-            <div class="opz-h-meta">${opzEsc(t.time)}${t.opzDuration != null ? ' · ' + opzFormatTimer(t.opzDuration * 60000) + ' na rynku' : ''}</div>
+            <div class="opz-h-meta">${opzEsc(t.time)}${t.opzDuration != null ? ' · ' + opzFormatTimer(t.opzDuration * 60000) + ' na rynku' : ''}${t.qty > 0 ? ' · <span class="opz-qty-h">QTY ' + opzQtyFmt(t.qty) + '</span>' : ''}</div>
           </div>
           <div style="text-align:right;">
             <div class="opz-h-result ${isWinT ? 'win' : 'loss'}">${isWinT ? '+' : ''}${t.pnl.toFixed(2)}$</div>
@@ -19107,6 +19117,7 @@ function opzOpenAddModal() {
     }
   } catch(e) {}
   document.getElementById('opzRisk').value = lvlRisk;
+  { const _q = document.getElementById('opzQty'); if (_q) _q.value = ''; if (typeof opzUpdateQtyPreview === 'function') opzUpdateQtyPreview(); }
   document.getElementById('opzRR').value = '';
   if (typeof tpDraftReset === 'function') { tpDraftReset(); const _rk = document.getElementById('tpRocket'); if (_rk) _rk.checked = false; }
   if (typeof opzSelectMode === 'function') opzSelectMode('live');   // V207: domyślnie LIVE
@@ -19172,6 +19183,7 @@ function opzOpenEditModal(id) {
   document.getElementById('opzToken').value = pos.token;
   document.getElementById('opzEntry').value = pos.entry;
   document.getElementById('opzRisk').value = pos.risk;
+  { const _q = document.getElementById('opzQty'); if (_q) _q.value = (pos.qty != null ? pos.qty : ''); if (typeof opzUpdateQtyPreview === 'function') opzUpdateQtyPreview(); }
   document.getElementById('opzRR').value = pos.rr;
   document.getElementById('opzNote').value = pos.note || '';
   // V107: pokaż realną godzinę otwarcia; zmiana pola przeniesie otwarcie na DZIŚ o nowej godzinie
@@ -19225,7 +19237,9 @@ function opzConfirmAdd() {
   const openedAt = (_ots !== null && _ots <= Date.now() + 60000) ? _ots : Date.now();
   const _newId = opzNextId++;
   opzBumpIdSeq(_newId);                               // V235: numer zuzyty na zawsze
+  const _qv = parseFloat(String((document.getElementById('opzQty') || {}).value || '').replace(',', '.'));
   opzPositions.push({ id: _newId, token, dir: opzSelectedDir, entry, risk, rr, openedAt, note,
+    qty: (_qv > 0 ? _qv : null),                                   // V300: ilość tokena
     paper: opzSelectedMode === 'paper',                            // V207: flaga trybu
 
     // V194: plan wyjścia (nogi) + puste wypełnienia; SL→BE jako osobna decyzja
@@ -19257,6 +19271,7 @@ function opzConfirmEdit(id) {
   opzPositions[idx].token = document.getElementById('opzToken').value.trim().toUpperCase();
   opzPositions[idx].entry = parseFloat(document.getElementById('opzEntry').value);
   opzPositions[idx].risk = parseFloat(document.getElementById('opzRisk').value);
+  { const _qv = parseFloat(String((document.getElementById('opzQty') || {}).value || '').replace(',', '.')); opzPositions[idx].qty = _qv > 0 ? _qv : null; }
   opzPositions[idx].rr = parseFloat(document.getElementById('opzRR').value);
   opzPositions[idx].dir = opzSelectedDir;
   opzPositions[idx].note = document.getElementById('opzNote').value.trim();
@@ -19355,6 +19370,7 @@ function opzConfirmClose() {
       beMoved: !!pos.beMoved, beAfter: (pos.beAfter != null ? pos.beAfter : null),
       expR: (typeof tpExpR === 'function') ? parseFloat(tpExpR(pos).toFixed(3)) : null,
       entry: pos.entry != null ? pos.entry : null,                 // V149: cena wejścia
+      qty: (pos.qty > 0 ? pos.qty : ((typeof _byLast !== 'undefined' && _byLast && _byLast.ok && String(_byLast.token || '').toUpperCase() === String(pos.token || '').toUpperCase() && _byLast.qty > 0) ? _byLast.qty : null)),   // V300
       exit: !isNaN(closePrice) ? closePrice : null,                // V149: cena wyjścia
       date: dcDayStr(), // V119: stempel dnia
       // V111: pełne dane do analizy realizacji planu
@@ -32552,12 +32568,14 @@ arcRenderTrends = function () {
   try { Object.keys(levelState || {}).forEach(function (k) { const s = levelState[k]; if (s && s.state === 'done' && s.completedAt) ends[dcDayStr(new Date(s.completedAt))] = k; }); } catch (e) {}
   let h = '<div class="arch-ch"><span class="t">' + MN[m] + ' ' + y + '</span><span class="arch-sp"></span>'
     + '<span class="arch-nav" onclick="arcCalNav(-1)">◂</span><span class="arch-nav" onclick="arcCalNav(1)">▸</span></div>'
-    + '<div class="arch-cal">' + ['PON', 'WT', 'ŚR', 'CZW', 'PT'].map(function (x) { return '<div class="dh">' + x + '</div>'; }).join('');
+    // V300: weekendy — w grudniu 2026 grasz 7 dni w tygodniu; poza tym SB/ND pojawiają się, gdy w miesiącu jest zapisany dzień weekendowy
+    + (function () { window._arcWE = (y === 2026 && m === 11) || Object.keys(map).some(function (k) { if (k.slice(0, 7) !== y + '-' + arcPad(m + 1)) return false; const q = new Date(k + 'T12:00:00').getDay(); return q === 0 || q === 6; }); return ''; })()
+    + '<div class="arch-cal' + (window._arcWE ? ' we7' : '') + '">' + (window._arcWE ? ['PON', 'WT', 'ŚR', 'CZW', 'PT', 'SB', 'ND'] : ['PON', 'WT', 'ŚR', 'CZW', 'PT']).map(function (x) { return '<div class="dh' + (x === 'SB' || x === 'ND' ? ' we' : '') + '">' + x + '</div>'; }).join('');
   for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-    const wd = d.getDay(); if (wd === 0 || wd === 6) continue;
+    const wd = d.getDay(); if (!window._arcWE && (wd === 0 || wd === 6)) continue;
     const key = dcDayStr(d), rec = map[key], inM = d.getMonth() === m;
     const v = rec ? (rec.stats.totalPnL || 0) : null, has = rec && rec.stats.total > 0;
-    let st = '', cls = 'cd' + (inM ? '' : ' off') + (key === today ? ' today' : '') + (key > today ? ' fut' : '');
+    let st = '', cls = 'cd' + (inM ? '' : ' off') + (key === today ? ' today' : '') + (key > today ? ' fut' : '') + (wd === 0 || wd === 6 ? ' we' : '');
     if (has) { const a = 0.16 + 0.5 * Math.abs(v) / maxAbs; st = 'background:' + (v >= 0 ? 'rgba(0,232,122,' : 'rgba(255,58,92,') + a.toFixed(2) + ');border-color:transparent;'; cls += ' has'; }
     else if (rec) cls += ' work';
     h += '<div class="' + cls + '" style="' + st + '"' + (rec ? ' onclick="arcJump(\'' + key + '\')"' : '') + ' title="' + key + (rec ? ' · ' + arcFmtPl(v) + (arcPaperInfo(rec).n ? ' · PAPER' : '') : '') + '">'
@@ -38318,6 +38336,89 @@ window.tfTog = tfTog; window.tfBig = tfBig; window.tfClose = tfClose; window.tfD
 @media (max-width:900px){ .tf-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:560px){ .tf-grid,.tf-grid.n2{grid-template-columns:1fr} }
 </style>
+
+<script>
+/* ══ V300 · ILOŚĆ (QTY) — zapis przy pozycji, widoczna na karcie, w historii i w podsumowaniu ══ */
+function opzQtyFmt(v) { const n = +v; if (!isFinite(n)) return '—'; const a = Math.abs(n);
+  return n.toLocaleString('pl-PL', { maximumFractionDigits: a >= 100 ? 1 : (a >= 1 ? 3 : 6) }); }
+function opzUpdateQtyPreview() {
+  const el = document.getElementById('opzQtyPreview'); if (!el) return;
+  const q = parseFloat(String((document.getElementById('opzQty') || {}).value || '').replace(',', '.'));
+  const r = parseFloat((document.getElementById('opzRisk') || {}).value);
+  const e = parseFloat((document.getElementById('opzEntry') || {}).value);
+  if (!(q > 0)) { el.textContent = '— opcjonalnie: wpisz ilość z Bybita'; return; }
+  let t = '→ ' + opzQtyFmt(q) + ' szt.';
+  if (e > 0) t += ' · nominał ' + (q * e).toFixed(2) + '$';
+  if (r > 0) t += ' · stop ' + opzPx(r / q) + '$ od wejścia · ' + opzQtyFmt(q / r) + ' szt. na 1$ ryzyka';
+  el.textContent = t;
+}
+// wszystkie zamknięte transakcje LIVE z ilością: dziś + archiwum
+function opzQtyTrades() {
+  const out = [], seen = {};
+  const add = function (t, day) { if (!t || t.paper || !(t.qty > 0)) return; const k = String(t.id) + '|' + (t.token || ''); if (seen[k]) return; seen[k] = 1; out.push({ t: t, day: day || t.date || '' }); };
+  try { (typeof trades !== 'undefined' ? trades : []).forEach(function (t) { add(t, t.date); }); } catch (e) {}
+  try { const A = (typeof dcLoad === 'function' ? dcLoad('archive', []) : []) || []; A.forEach(function (d) { (d.trades || []).forEach(function (t) { add(t, d.date); }); }); } catch (e) {}
+  return out;
+}
+function opzRenderQtySum() {
+  const el = document.getElementById('opzQtySum'); if (!el) return;
+  const L = opzQtyTrades();
+  if (!L.length) { el.innerHTML = '<div class="opz-empty">BRAK TRANSAKCJI Z WPISANĄ ILOŚCIĄ — wpisz QTY przy otwieraniu pozycji</div>'; return; }
+  const by = {};
+  L.forEach(function (x) { const k = String(x.t.token || '?').toUpperCase(); (by[k] = by[k] || []).push(x); });
+  el.innerHTML = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length; }).map(function (k) {
+    const A = by[k].slice().sort(function (a, b) { return String(b.day).localeCompare(String(a.day)) || (b.t.id - a.t.id); });
+    const q = A.map(function (x) { return +x.t.qty; });
+    const avg = q.reduce(function (a, b) { return a + b; }, 0) / q.length;
+    const mn = Math.min.apply(null, q), mx = Math.max.apply(null, q);
+    const per = A.filter(function (x) { return x.t.riskUsd > 0; }).map(function (x) { return x.t.qty / x.t.riskUsd; });
+    const perAvg = per.length ? per.reduce(function (a, b) { return a + b; }, 0) / per.length : null;
+    const pnl = A.reduce(function (a, x) { return a + (+x.t.pnl || 0); }, 0);
+    const spread = mn > 0 ? Math.round((mx / mn - 1) * 100) : 0;
+    return '<div class="opz-qs">'
+      + '<div class="opz-qs-h"><b>' + opzEsc(k) + '</b><span>' + A.length + ' transakcji · wynik <i class="' + (pnl >= 0 ? 'g' : 'r') + '">' + (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + '$</i></span></div>'
+      + '<div class="opz-qs-g">'
+      + '<div><em>ŚREDNIA QTY</em><b>' + opzQtyFmt(avg) + '</b></div>'
+      + '<div><em>MIN – MAX</em><b>' + opzQtyFmt(mn) + ' – ' + opzQtyFmt(mx) + '</b></div>'
+      + '<div><em>ROZRZUT</em><b class="' + (spread > 33 ? 'warn' : '') + '">' + spread + '%</b></div>'
+      + '<div><em>QTY NA 1$ RYZYKA</em><b>' + (perAvg != null ? opzQtyFmt(perAvg) : '—') + '</b></div>'
+      + '</div>'
+      + '<div class="opz-qs-l">' + A.slice(0, 13).map(function (x) { const t = x.t, w = (+t.pnl || 0) >= 0;
+          return '<span class="' + (w ? 'g' : 'r') + '" title="' + opzEsc(x.day + ' ' + (t.time || '')) + '">' + opzEsc(String(x.day).slice(5)) + ' · ' + opzEsc(t.dir || '') + ' · <b>' + opzQtyFmt(t.qty) + '</b>' + (t.riskUsd > 0 ? ' @ ' + (+t.riskUsd).toFixed(2) + '$' : '') + ' → ' + (w ? '+' : '') + (+t.pnl || 0).toFixed(2) + '$</span>'; }).join('') + '</div>'
+      + '</div>';
+  }).join('');
+}
+(function () {
+  const _orig = window.opzRenderPositions || (typeof opzRenderPositions === 'function' ? opzRenderPositions : null);
+  if (!_orig) return;
+  window.opzRenderPositions = opzRenderPositions = function () { const r = _orig.apply(this, arguments); try { opzRenderQtySum(); } catch (e) {} return r; };
+})();
+['opzEntry', 'opzRisk'].forEach(function (id) { const e = document.getElementById(id); if (e) e.addEventListener('input', function () { try { opzUpdateQtyPreview(); } catch (x) {} }); });
+window.opzQtyFmt = opzQtyFmt; window.opzUpdateQtyPreview = opzUpdateQtyPreview; window.opzRenderQtySum = opzRenderQtySum;
+try { opzRenderQtySum(); } catch (e) {}
+</script>
+<style>
+/* ══ V300 · QTY ══ */
+.opz-qty{margin-top:4px;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--dim)}
+.opz-qty b{color:var(--cyan);font-weight:700}
+.opz-qty-h{color:var(--cyan)}
+#opzQtySum .opz-qs{border:1px solid rgba(0,212,255,.2);border-radius:8px;background:rgba(0,212,255,.03);padding:10px 12px;margin-bottom:8px}
+.opz-qs-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.opz-qs-h b{font-family:'Orbitron',monospace;font-size:13px;letter-spacing:2px;color:var(--text,#e8eef5)}
+.opz-qs-h span{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--dim2);letter-spacing:1px}
+.opz-qs-h i,.opz-qs-l span.g b{font-style:normal}
+.opz-qs-h i.g{color:var(--green)} .opz-qs-h i.r{color:var(--red)}
+.opz-qs-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.opz-qs-g div{background:rgba(0,0,0,.25);border:1px solid var(--border2);border-radius:6px;padding:6px 8px}
+.opz-qs-g em{display:block;font-style:normal;font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:1.5px;color:var(--dim2);margin-bottom:3px}
+.opz-qs-g b{font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--cyan)}
+.opz-qs-g b.warn{color:var(--gold)}
+.opz-qs-l{display:flex;flex-wrap:wrap;gap:4px}
+.opz-qs-l span{font-family:'Share Tech Mono',monospace;font-size:8.5px;padding:3px 7px;border-radius:10px;border:1px solid var(--border2);color:var(--dim)}
+.opz-qs-l span.g{border-color:rgba(0,232,122,.35)} .opz-qs-l span.r{border-color:rgba(255,58,92,.35)}
+.opz-qs-l span b{color:#fff}
+@media (max-width:600px){ .opz-qs-g{grid-template-columns:repeat(2,minmax(0,1fr))} }
+</style>
 </body>
 </html>
 
@@ -42263,5 +42364,11 @@ body.dc-phone #panel-start .tele-center-grid{grid-template-columns:repeat(2,minm
 .sl-cnt i:active{background:rgba(120,140,255,.35)}
 .sl-cnt b{min-width:16px;text-align:center;font-weight:700;color:#fff;font-size:11px}
 .sl-mx{color:var(--gold);font-weight:700;margin-left:2px}
+
+/* ══ V300 · ARCHIWUM — kalendarz z sobotą i niedzielą (grudzień 7/7) ══ */
+.arch-cal.we7{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;}
+.arch-cal .dh.we{color:var(--violet,#aa78ff);}
+.arch-cal .cd.we:not(.has){border-color:rgba(170,120,255,.28);background:rgba(170,120,255,.04);}
+.arch-cal .cd.we .n{color:rgba(190,160,255,.85);}
 </style>
 
