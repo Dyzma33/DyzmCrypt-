@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v300 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v301 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v300 · EXECUTION OS</div>
+    <div class="splash-ver">v301 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v300</div>
+      <div class="sb-logo-sub">EXECUTION OS · v301</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -8077,7 +8077,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v300';
+window.DC_VERSION = 'v301';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -21515,8 +21515,51 @@ function lvlNextAtt(cycle, i) {
   const scan = function (t) { if (t && t.cycle === cycle && String(t.level) === String(lvl.n)) mx = Math.max(mx, tAtt(t)); };
   try { (typeof trades !== 'undefined' ? trades : []).forEach(scan); } catch (e) {}
   try { (dcLoad('archive', []) || []).forEach(function (d) { (d && d.trades || []).forEach(scan); }); } catch (e) {}
+  // V301 FIX: transakcje podejścia, które NIGDY nie zostało ocenione (brak wpisu w historii),
+  // to wciąż TO SAMO podejście — kontynuujemy je, zamiast zakładać nowe (#2) i gubić pozycje.
+  let mxHist = 0; (st.hist || []).forEach(function (x) { mxHist = Math.max(mxHist, x.att || 1); });
+  const legacyDone = !(st.hist || []).length && st.state === 'done';
+  if (!legacyDone && mx > mxHist) return mx;
   return mx + 1;
 }
+// V301: naprawa danych — aktywny poziom na podejściu #A, choć podejście #A-1 nie zostało
+// ocenione, a ma transakcje → scal: #A wraca do #A-1, transakcje #A dostają #A-1.
+function lvlRepairAtt() {
+  let fixed = 0;
+  try {
+    LVL_CYC.forEach(function (cy) { (levelsData[cy] || []).forEach(function (lvl, i) {
+      const key = getLevelKey(cy, i), st = levelState[key];
+      if (!st || st.state !== 'active') return;
+      let A = st.att || 1;
+      while (A > 1) {
+        const prev = A - 1;
+        if ((st.hist || []).some(function (x) { return (x.att || 1) === prev; })) break;
+        const isL = function (t) { return t && t.cycle === cy && String(t.level) === String(lvl.n); };
+        let hasPrev = false;
+        const chk = function (t) { if (isL(t) && tAtt(t) === prev) hasPrev = true; };
+        (typeof trades !== 'undefined' ? trades : []).forEach(chk);
+        const arch = dcLoad('archive', []) || [];
+        arch.forEach(function (d) { (d && d.trades || []).forEach(chk); });
+        if (!hasPrev) break;
+        let n = 0;
+        const re = function (t) { if (isL(t) && tAtt(t) === A) { t.att = prev; n++; } };
+        (typeof trades !== 'undefined' ? trades : []).forEach(re);
+        arch.forEach(function (d) { (d && d.trades || []).forEach(re); });
+        if (n) { dcSave('archive', arch); dcSave('trades', trades); }
+        st.att = prev; A = prev; fixed++;
+        if (activeState && activeState.cycle === cy && String(activeState.level) === String(lvl.n)) activeState.att = prev;
+      }
+    }); });
+    if (fixed) {
+      dcSave('levelState', levelState); dcSave('activeState', activeState);
+      LVL_CYC.forEach(function (c) { try { buildLevels(c); buildPathway(c); } catch (e) {} });
+      try { updateActiveStateBars(); } catch (e) {}
+      if (typeof dcToast === 'function') dcToast('🔧 Naprawiono licznik poziomu — pozycje z nieocenionego podejścia wróciły do aktywnego poziomu', 'toast-green');
+    }
+  } catch (e) {}
+  return fixed;
+}
+window.lvlRepairAtt = lvlRepairAtt;
 const LVL_CYC = ['c1', 'c2', 'c3', 'c33'];
 // ══ V278: SILNIK DECYZJI PO KOMPLECIE POZYCJI ══
 // 2 warunki (WR i P&L) → AWANS na następny poziom
@@ -21642,6 +21685,7 @@ function lvlDecide(cycle, i, G, last) {
 window.lvlDecide = lvlDecide;
 
 function lvlSyncDone(quiet) {
+  try { lvlRepairAtt(); } catch (e) {}   // V301
   let changed = false;
   const touched = {};
   ['c1', 'c2', 'c3', 'c33'].forEach(function (cycle) {
