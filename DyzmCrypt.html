@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v301 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v303 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v301 · EXECUTION OS</div>
+    <div class="splash-ver">v303 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v301</div>
+      <div class="sb-logo-sub">EXECUTION OS · v303</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -8077,7 +8077,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v301';
+window.DC_VERSION = 'v303';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -17648,12 +17648,16 @@ body.dc-phone .orm-term .r > i{flex-basis:80px !important;}
     </div>
 
     <div class="opz-field-row">
-      <div class="opz-field" style="flex:1 1 100%;">
+      <div class="opz-field">
+        <div class="opz-field-label" id="opzSLLabel">Stop loss (cena) 🔒</div>
+        <input class="opz-field-input sl-in" id="opzSL" type="number" inputmode="decimal" placeholder="cena SL" oninput="opzUpdateQtyPreview()">
+      </div>
+      <div class="opz-field">
         <div class="opz-field-label">Ilość (QTY) — ile tokena</div>
         <input class="opz-field-input" id="opzQty" type="number" inputmode="decimal" placeholder="np. 30" oninput="opzUpdateQtyPreview()">
-        <div class="opz-rr-preview" id="opzQtyPreview">— opcjonalnie: wpisz ilość z Bybita</div>
       </div>
     </div>
+    <div class="opz-rr-preview" id="opzQtyPreview" style="margin-top:-4px;margin-bottom:10px;">— wpisz stop loss: policzę QTY z ryzyka</div>
 
     <div class="opz-field-row">
       <div class="opz-field">
@@ -18977,7 +18981,7 @@ function opzRenderPositions() {
         </div>
         <div class="opz-grid">
           <div class="opz-cell"><div class="opz-cell-label">WEJŚCIE</div><div class="opz-cell-val gold">${opzPx(p.entry)}$</div>${p.qty > 0 ? '<div class="opz-qty">QTY <b>' + opzQtyFmt(p.qty) + '</b>' + (p.risk > 0 ? ' · ' + opzQtyFmt(p.qty / p.risk) + '/1$' : '') + '</div>' : ''}</div>
-          <div class="opz-cell"><div class="opz-cell-label">RYZYKO</div><div class="opz-cell-val red">−${risk}$</div></div>
+          <div class="opz-cell"><div class="opz-cell-label">RYZYKO</div><div class="opz-cell-val red">−${risk}$</div>${opzSlCardHtml(p)}</div>
           ${(function(){
             // V198 FIX: kafel pokazywał ZASIĘG setupu (12.73R = 42.39$), a przy
             // planie TP realnie oczekujesz mniej (8.44R = 28.10$). Główną liczbą
@@ -19025,7 +19029,7 @@ function opzRenderPositions() {
         <div class="opz-hist-item" onclick="opzShowRealization(${t.id})" style="cursor:pointer;" title="Kliknij: plan vs wynik">
           <div>
             <div class="opz-h-pair">${opzEsc(t.token)} · ${opzEsc(t.dir)}</div>
-            <div class="opz-h-meta">${opzEsc(t.time)}${t.opzDuration != null ? ' · ' + opzFormatTimer(t.opzDuration * 60000) + ' na rynku' : ''}${t.qty > 0 ? ' · <span class="opz-qty-h">QTY ' + opzQtyFmt(t.qty) + '</span>' : ''}</div>
+            <div class="opz-h-meta">${opzEsc(t.time)}${t.opzDuration != null ? ' · ' + opzFormatTimer(t.opzDuration * 60000) + ' na rynku' : ''}${t.qty > 0 ? ' · <span class="opz-qty-h">QTY ' + opzQtyFmt(t.qty) + '</span>' : ''}${t.slBroken ? ' · <span class="sl-broke">⚠ SL ZŁAMANY</span>' : ''}</div>
           </div>
           <div style="text-align:right;">
             <div class="opz-h-result ${isWinT ? 'win' : 'loss'}">${isWinT ? '+' : ''}${t.pnl.toFixed(2)}$</div>
@@ -19117,7 +19121,7 @@ function opzOpenAddModal() {
     }
   } catch(e) {}
   document.getElementById('opzRisk').value = lvlRisk;
-  { const _q = document.getElementById('opzQty'); if (_q) _q.value = ''; if (typeof opzUpdateQtyPreview === 'function') opzUpdateQtyPreview(); }
+  { const _q = document.getElementById('opzQty'); if (_q) _q.value = ''; const _s = document.getElementById('opzSL'); if (_s) _s.value = ''; window._opzSlOrig = null; if (typeof opzSlLabel === 'function') opzSlLabel(null); if (typeof opzUpdateQtyPreview === 'function') opzUpdateQtyPreview(); }
   document.getElementById('opzRR').value = '';
   if (typeof tpDraftReset === 'function') { tpDraftReset(); const _rk = document.getElementById('tpRocket'); if (_rk) _rk.checked = false; }
   if (typeof opzSelectMode === 'function') opzSelectMode('live');   // V207: domyślnie LIVE
@@ -19183,7 +19187,7 @@ function opzOpenEditModal(id) {
   document.getElementById('opzToken').value = pos.token;
   document.getElementById('opzEntry').value = pos.entry;
   document.getElementById('opzRisk').value = pos.risk;
-  { const _q = document.getElementById('opzQty'); if (_q) _q.value = (pos.qty != null ? pos.qty : ''); if (typeof opzUpdateQtyPreview === 'function') opzUpdateQtyPreview(); }
+  { const _q = document.getElementById('opzQty'); if (_q) _q.value = (pos.qty != null ? pos.qty : ''); const _s = document.getElementById('opzSL'); if (_s) _s.value = (pos.sl != null ? pos.sl : ''); window._opzSlOrig = (pos.sl != null ? pos.sl : null); if (typeof opzSlLabel === 'function') opzSlLabel(pos); if (typeof opzUpdateQtyPreview === 'function') opzUpdateQtyPreview(); }
   document.getElementById('opzRR').value = pos.rr;
   document.getElementById('opzNote').value = pos.note || '';
   // V107: pokaż realną godzinę otwarcia; zmiana pola przeniesie otwarcie na DZIŚ o nowej godzinie
@@ -19229,6 +19233,10 @@ function opzConfirmAdd() {
   const note = document.getElementById('opzNote').value.trim();
   if (!token) { document.getElementById('opzToken').focus(); return; }
   if (!entry || !risk || !rr) { return; }
+  // V302: stop loss — obowiązkowy w LIVE, po właściwej stronie wejścia
+  const _sl = opzSlRead();
+  if (opzSelectedMode !== 'paper' && !(_sl > 0)) { opzSlErr('Wpisz cenę STOP LOSSA — bez SL pozycji LIVE nie otworzysz'); return; }
+  if (_sl > 0 && !opzSlSideOk(opzSelectedDir, entry, _sl)) { opzSlErr(opzSelectedDir === 'LONG' ? 'LONG: stop loss musi być PONIŻEJ ceny wejścia' : 'SHORT: stop loss musi być POWYŻEJ ceny wejścia'); return; }
   // V107 FIX: pole "Godzina wejścia" było dekoracją — openedAt zawsze brał Date.now(),
   // więc backdate nie działał, a licznik "NA RYNKU" kłamał. Teraz: godzina z przeszłości
   // = realne openedAt (dzisiaj o tej godzinie), godzina z przyszłości = blokada zapisu.
@@ -19240,6 +19248,7 @@ function opzConfirmAdd() {
   const _qv = parseFloat(String((document.getElementById('opzQty') || {}).value || '').replace(',', '.'));
   opzPositions.push({ id: _newId, token, dir: opzSelectedDir, entry, risk, rr, openedAt, note,
     qty: (_qv > 0 ? _qv : null),                                   // V300: ilość tokena
+    sl: (_sl > 0 ? _sl : null), sl0: (_sl > 0 ? _sl : null), slLog: [],   // V302: stop loss zablokowany
     paper: opzSelectedMode === 'paper',                            // V207: flaga trybu
 
     // V194: plan wyjścia (nogi) + puste wypełnienia; SL→BE jako osobna decyzja
@@ -19272,6 +19281,17 @@ function opzConfirmEdit(id) {
   opzPositions[idx].entry = parseFloat(document.getElementById('opzEntry').value);
   opzPositions[idx].risk = parseFloat(document.getElementById('opzRisk').value);
   { const _qv = parseFloat(String((document.getElementById('opzQty') || {}).value || '').replace(',', '.')); opzPositions[idx].qty = _qv > 0 ? _qv : null; }
+  // V302: SL tylko w stronę zysku
+  { const P = opzPositions[idx], ns = opzSlRead(), os = P.sl;
+    if (ns > 0 && os > 0 && ns !== os) {
+      const toward = (opzSelectedDir === 'LONG') ? ns > os : ns < os;
+      if (!toward) { opzSlErr('🔒 STOP LOSS można przesunąć TYLKO w stronę zysku. Zostaje ' + opzPx(os)); const _s = document.getElementById('opzSL'); if (_s) _s.value = os; return; }
+      P.slLog = (P.slLog || []).concat([{ from: os, to: ns, ts: Date.now() }]); P.sl = ns;
+    } else if (ns > 0 && !(os > 0)) {
+      if (!opzSlSideOk(opzSelectedDir, parseFloat(document.getElementById('opzEntry').value), ns)) { opzSlErr('Stop loss po złej stronie wejścia'); return; }
+      P.sl = ns; P.sl0 = ns; P.slLog = [];
+    } else if (!(ns > 0) && os > 0) { opzSlErr('🔒 Stopa nie można usunąć. Zostaje ' + opzPx(os)); const _s = document.getElementById('opzSL'); if (_s) _s.value = os; return; }
+  }
   opzPositions[idx].rr = parseFloat(document.getElementById('opzRR').value);
   opzPositions[idx].dir = opzSelectedDir;
   opzPositions[idx].note = document.getElementById('opzNote').value.trim();
@@ -19342,6 +19362,9 @@ function opzConfirmClose() {
       paper: !!pos.paper,                                          // V207: transakcja dziedziczy tryb
       rr: rrStr, setup: 'POZYCJE',
       posId: pos.id,                                               // V151: łącznik z Session Log
+      sl: pos.sl != null ? pos.sl : null, sl0: pos.sl0 != null ? pos.sl0 : null,   // V302
+      slMoves: (pos.slLog || []).length,
+      slBroken: opzSlBroken(pos, _totalUsd, isNaN(closePrice) ? ((typeof _byLast !== 'undefined' && _byLast && _byLast.ok && _byLast.exit) ? _byLast.exit : null) : closePrice),
       fees: (function(){                                           // V243: z odczytu karty Bybita
         try {
           if (typeof _byLast !== 'undefined' && _byLast && _byLast.ok && _byLast.fees != null &&
@@ -20313,6 +20336,8 @@ function renderJournal() {
         + _m('Kierunek', t.dir || '—', t.dir === 'LONG' ? 'var(--green)' : 'var(--red)')
         + (t.entry != null ? _m('Entry → Exit', t.entry + (t.exit != null ? ' → ' + t.exit : ''), 'var(--cyan)') : '')
         + _m('Plan → Osiągnięte', _rr, 'var(--gold)')
+        + (t.sl != null ? _m('Stop loss', (t.slBroken ? '⚠ ZŁAMANY · ' : '🔒 ') + opzPx(t.sl0 != null ? t.sl0 : t.sl) + (t.slMoves ? ' → ' + opzPx(t.sl) : ''), t.slBroken ? 'var(--red)' : 'var(--text2)') : '')
+        + (t.qty > 0 ? _m('QTY', opzQtyFmt(t.qty), 'var(--cyan)') : '')
         + _m('Wynik', (_pnlV >= 0 ? '+' : '') + _pnlV.toFixed(2) + '$', _oc, true)
         + (_dur ? _m('Czas w rynku', _dur, 'var(--purple)') : '')
         + (t.rr ? _m('RR', (typeof jRrFmt === 'function' ? jRrFmt(t.rr) : t.rr), 'var(--gold)') : '')
@@ -25752,7 +25777,7 @@ function arcOpenReport(date) {
       + '<td>' + arcEsc(t.time || '—') + '</td>'
       + '<td style="color:var(--text)">' + arcEsc(t.token || '—') + '</td>'
       + '<td style="color:' + (t.dir === 'LONG' ? 'var(--green)' : 'var(--red)') + '">' + arcEsc(t.dir || '—') + '</td>'
-      + '<td>' + arcEsc(planTxt) + '</td>'
+      + '<td>' + arcEsc(planTxt) + (t.slBroken ? ' <b style="color:var(--red)">⚠ SL</b>' : '') + '</td>'
       + '<td style="color:' + (t.pnl > 1 ? 'var(--green)' : t.pnl < -1 ? 'var(--red)' : 'var(--cyan)') + ';font-family:Orbitron,monospace;font-weight:700;">' + (t.pnl >= 0 ? '+' : '') + (parseFloat(t.pnl) || 0).toFixed(2) + '$</td>'
       + '<td style="color:var(--dim2)">' + arcEsc(t.setup || '—') + '</td>'
       + '</tr>';
@@ -34341,6 +34366,8 @@ function slPendGoOpen(entryId, idx) {
         const E = document.getElementById('opzEntry'); if (E && l.price) E.value = l.price;
         const R = document.getElementById('opzRisk'); if (R && l.risk) R.value = l.risk;
         const RR = document.getElementById('opzRR'); if (RR && l.rr) RR.value = l.rr;
+        { const S = document.getElementById('opzSL'); if (S && l.sl) S.value = l.sl; const Q = document.getElementById('opzQty'); if (Q && l.qty) Q.value = l.qty;
+          if (typeof opzSelectMode === 'function') opzSelectMode(l.mode === 'paper' ? 'paper' : 'live'); if (typeof opzUpdateQtyPreview === 'function') opzUpdateQtyPreview(); }   // V302
         // V195: plan TP ze zlecenia przechodzi do pozycji
         if (typeof _tpDraft !== 'undefined' && typeof tpDraftRender === 'function') {
           _tpDraft = { tps: (l.tps || []).map(t => ({ size: t.size, r: t.r })),
@@ -34388,6 +34415,7 @@ function slPendSync() {
   if (r) P.risk = r.value;
   if (rr) P.rr = rr.value;
   if (n) P.note = n.value;
+  { const _sl = document.getElementById('slPendSL'), _q = document.getElementById('slPendQty'); if (_sl) P.sl = _sl.value; if (_q) P.qty = _q.value; }
   const prev = document.getElementById('slPendPrev');
   if (prev) {
     const rv = parseFloat(String(P.risk).replace(',', '.')) || 0;
@@ -34395,6 +34423,7 @@ function slPendSync() {
     prev.innerHTML = (rv && rrv)
       ? 'ryzyko <b style="color:var(--red)">−' + rv.toFixed(2) + '$</b> · cel <b style="color:var(--green)">+' + (rv * rrv).toFixed(2) + '$</b> (1 : ' + rrv + ')'
       : 'uzupełnij ryzyko i cel RR';
+    try { prev.innerHTML += slPendSlInfo(P); } catch (e) {}
   }
 }
 function slPendRender() {
@@ -34406,6 +34435,11 @@ function slPendRender() {
   box.innerHTML =
     '<div class="sl-f"><label>Instrument</label><div class="sl-chips">'
     + Array.from(new Set(instr)).map(v => '<span class="sl-chip gi ' + (P.token === v ? 'on' : '') + '" onclick="slPendChip(\'token\',\'' + slEsc(v) + '\')">' + slEsc(v) + '</span>').join('')
+    + '<input id="slPendTok" class="sl-pend-tok" placeholder="inny token…" value="" onkeydown="if(event.key===\'Enter\'){slPendChip(\'token\',this.value.trim().toUpperCase())}"><span class="sl-chip" onclick="slPendChip(\'token\',(document.getElementById(\'slPendTok\').value||\'\').trim().toUpperCase()||window._slPend.token)">＋</span>'
+    + '</div></div>'
+    + '<div class="sl-f"><label>Tryb</label><div class="sl-chips">'
+    + '<span class="sl-chip gy ' + (P.mode !== 'paper' ? 'on' : '') + '" onclick="slPendChip(\'mode\',\'live\')">◉ LIVE</span>'
+    + '<span class="sl-chip ' + (P.mode === 'paper' ? 'on' : '') + '" onclick="slPendChip(\'mode\',\'paper\')">◌ PAPER</span>'
     + '</div></div>'
     + '<div class="sl-f"><label>Kierunek</label><div class="sl-chips">'
     + ['LONG','SHORT'].map(v => '<span class="sl-chip ' + (v === 'LONG' ? 'gy' : 'gm') + ' ' + (P.dir === v ? 'on' : '') + '" onclick="slPendChip(\'dir\',\'' + v + '\')">' + v + '</span>').join('')
@@ -34415,6 +34449,10 @@ function slPendRender() {
     +   '<div class="sl-f"><label>Ryzyko $ · auto</label><input id="slPendRisk" type="number" inputmode="decimal" value="' + slEsc(P.risk) + '" oninput="slPendSync()"></div>'
     +   '<div class="sl-f"><label>Cel (RR)</label><input id="slPendRR" type="number" inputmode="decimal" step="0.5" value="' + slEsc(P.rr) + '" oninput="slPendSync()"></div>'
     + '</div>'
+    + '<div class="sl-frow">'
+    +   '<div class="sl-f"><label>Stop loss (cena) 🔒</label><input id="slPendSL" class="sl-in" type="number" inputmode="decimal" placeholder="cena SL" value="' + slEsc(P.sl || '') + '" oninput="slPendSync()"></div>'
+    +   '<div class="sl-f"><label>Ilość (QTY)</label><input id="slPendQty" type="number" inputmode="decimal" placeholder="auto z SL" value="' + slEsc(P.qty || '') + '" oninput="slPendSync()"></div>'
+    + '</div>'
     + '<div class="sl-pend-prev" id="slPendPrev">uzupelnij ryzyko i cel RRR</div>'
     + '<div class="sl-f"><label>Plan wyjscia - take profity</label>'
     +   '<div class="tpd-wrap" style="margin:0">'
@@ -34422,10 +34460,10 @@ function slPendRender() {
     +     '<div class="tpd-acts">'
     +       '<button type="button" class="tpd-b add" onclick="tpDraftAdd()">+ take profit</button>'
     +       '<button type="button" class="tpd-b goal" onclick="tpDraftFillToGoal()">= domknij do celu</button>'
-    +       '<label class="tpd-chk"><input type="checkbox" id="tpRocket" onchange="tpDraftRocket(this.checked)"> \U0001F680 runner ponad cel</label>'
+    +       '<label class="tpd-chk"><input type="checkbox" id="tpRocket" onchange="tpDraftRocket(this.checked)"> 🚀 runner ponad cel</label>'
     +     '</div>'
     +     '<div class="tpd-rk" id="tpRocketCfg" style="display:none;">'
-    +       '<span class="tpd-tag">\U0001F680</span>'
+    +       '<span class="tpd-tag">🚀</span>'
     +       '<div class="tpd-in"><input type="number" inputmode="decimal" id="tpRkSize" value="13" oninput="tpDraftRocketSet(\'size\',this.value)"><span class="tpd-u">% pozycji</span></div>'
     +       '<div class="tpd-in"><input type="number" inputmode="decimal" id="tpRkR" step="0.5" value="20" oninput="tpDraftRocketSet(\'r\',this.value)"><span class="tpd-u">RRR</span></div>'
     +     '</div>'
@@ -34455,6 +34493,7 @@ function slPendAdd() {
                                price: String(P.price || '').trim(),
                                risk: String(P.risk || '').trim(),
                                rr: String(P.rr || '').trim(),
+                               sl: String(P.sl || '').trim(), qty: String(P.qty || '').trim(), mode: P.mode === 'paper' ? 'paper' : 'live',   // V302
                                note: (P.note || '').trim(),
                                ts: new Date().toISOString() });
   document.getElementById('slPicker').classList.remove('open');
@@ -34592,6 +34631,7 @@ function slRenderModal() {
     }).join('');
     return '<div class="sl-asset">'
       + '<div class="sl-asset-h"><span class="sl-asset-n">AKTYW ' + (ai + 1) + (a.instrument ? ' · ' + slEsc(a.instrument) + (_tfs.length ? ' · ' + slEsc(_tfs.join(' ')) : '') : '') + '</span>'
+      + '<span class="vc-mic" onclick="vcOpen(' + ai + ')">🎙 DYKTUJ</span>'
       + (''
       
       + _slDraft.assets.length > 1 ? '<span class="sl-x" onclick="slDelAsset(' + ai + ')">✕</span>' : '') + '</div>'
@@ -38462,6 +38502,381 @@ try { opzRenderQtySum(); } catch (e) {}
 .opz-qs-l span.g{border-color:rgba(0,232,122,.35)} .opz-qs-l span.r{border-color:rgba(255,58,92,.35)}
 .opz-qs-l span b{color:#fff}
 @media (max-width:600px){ .opz-qs-g{grid-template-columns:repeat(2,minmax(0,1fr))} }
+</style>
+
+<script>
+/* ══ V302 · STOP LOSS ZABLOKOWANY 🔒 ══
+   SL wpisany przy otwarciu (LIVE: obowiązkowy). Przesunięcie tylko w stronę zysku.
+   Przy zamknięciu: strata > 1,2R albo wyjście za SL → ⚠ SL ZŁAMANY. */
+function opzSlRead() { return parseFloat(String((document.getElementById('opzSL') || {}).value || '').replace(',', '.')); }
+function opzSlSideOk(dir, entry, sl) { if (!(entry > 0) || !(sl > 0)) return true; return dir === 'LONG' ? sl < entry : sl > entry; }
+function opzSlErr(msg) { if (typeof dcToast === 'function') dcToast('❌ ' + msg, 'toast-red'); const e = document.getElementById('opzSL'); if (e) { e.classList.add('err'); e.focus(); setTimeout(function () { e.classList.remove('err'); }, 1800); } }
+function opzSlLabel(pos) { const l = document.getElementById('opzSLLabel'); if (!l) return;
+  l.textContent = (pos && pos.sl > 0) ? 'Stop loss 🔒 — tylko w stronę zysku (start ' + opzPx(pos.sl0 || pos.sl) + ')' : 'Stop loss (cena) 🔒'; }
+function opzSlBroken(pos, usd, exitPx) {
+  if (!(usd < 0)) return false;
+  const R = parseFloat(pos.risk) || 0;
+  if (R > 0 && usd < -(R * 1.2)) return true;                       // strata większa niż plan + prowizje
+  const s0 = parseFloat(pos.sl0), e = parseFloat(pos.entry), x = parseFloat(exitPx);
+  if (s0 > 0 && e > 0 && x > 0) { const tol = Math.abs(e - s0) * 0.15;
+    if (pos.dir === 'LONG' ? x < s0 - tol : x > s0 + tol) return true; }   // wyjście za stopem
+  return false;
+}
+function opzSlCardHtml(p) {
+  if (!(p && p.sl > 0)) return '<div class="opz-sl none">SL — brak</div>';
+  const mv = (p.slLog || []).length, be = p.entry > 0 && Math.abs(p.sl - p.entry) / p.entry < 0.0005;
+  return '<div class="opz-sl">🔒 SL <b>' + opzPx(p.sl) + '</b>' + (be ? ' <i>BE</i>' : '') + (mv ? ' <u>↗ z ' + opzPx(p.sl0) + '</u>' : '') + '</div>';
+}
+// podgląd: odległość SL, QTY z ryzyka, kontrola wpisanego QTY
+(function () {
+  const _old = window.opzUpdateQtyPreview;
+  window.opzUpdateQtyPreview = opzUpdateQtyPreview = function () {
+    const el = document.getElementById('opzQtyPreview'); if (!el) return _old && _old();
+    const q = parseFloat(String((document.getElementById('opzQty') || {}).value || '').replace(',', '.'));
+    const r = parseFloat((document.getElementById('opzRisk') || {}).value);
+    const e = parseFloat((document.getElementById('opzEntry') || {}).value);
+    const sl = opzSlRead(), dir = (typeof opzSelectedDir !== 'undefined') ? opzSelectedDir : 'LONG';
+    const parts = []; let bad = false;
+    if (sl > 0 && e > 0) {
+      if (!opzSlSideOk(dir, e, sl)) { parts.push('<b class="r">✕ SL po złej stronie wejścia (' + dir + ')</b>'); bad = true; }
+      else {
+        const d = Math.abs(e - sl); parts.push('SL ' + opzPx(d) + '$ od wejścia (' + (d / e * 100).toFixed(2) + '%)');
+        if (r > 0) {
+          const qr = r / d; parts.push('QTY z ryzyka <b class="c">' + opzQtyFmt(qr) + '</b>');
+          if (q > 0) { const real = q * d; const pct = real / r * 100 - 100;
+            parts.push(Math.abs(pct) <= 10 ? '<b class="g">✓ QTY zgodne z ryzykiem</b>' : '<b class="' + (pct > 0 ? 'r' : 'y') + '">' + (pct > 0 ? '⚠ realne ryzyko ' : 'ryzyko ') + real.toFixed(2) + '$ (' + (pct > 0 ? '+' : '') + pct.toFixed(0) + '%)</b>');
+            if (pct > 10) bad = true; }
+        }
+      }
+    } else if (q > 0 && e > 0) parts.push(opzQtyFmt(q) + ' szt. · nominał ' + (q * e).toFixed(2) + '$');
+    if (!parts.length) parts.push('— wpisz stop loss: policzę QTY z ryzyka');
+    el.innerHTML = '→ ' + parts.join(' · ');
+    const qi = document.getElementById('opzQty'); if (qi) qi.classList.toggle('err', bad && q > 0);
+  };
+})();
+['opzEntry', 'opzRisk', 'opzSL'].forEach(function (id) { const e = document.getElementById(id); if (e) e.addEventListener('input', function () { try { opzUpdateQtyPreview(); } catch (x) {} }); });
+// kierunek zmienia stronę SL — odśwież podgląd
+(function () { const _d = window.opzSelectDir || (typeof opzSelectDir === 'function' ? opzSelectDir : null); if (!_d) return;
+  window.opzSelectDir = opzSelectDir = function () { const r = _d.apply(this, arguments); try { opzUpdateQtyPreview(); } catch (e) {} return r; }; })();
+// zlecenie: info o SL
+function slPendSlInfo(P) {
+  const e = parseFloat(String(P.price || '').replace(',', '.')), sl = parseFloat(String(P.sl || '').replace(',', '.')), r = parseFloat(String(P.risk || '').replace(',', '.'));
+  if (!(sl > 0)) return '<br><span style="color:var(--gold)">🔒 dodaj stop loss — przy otwarciu LIVE będzie wymagany</span>';
+  if (e > 0 && !opzSlSideOk(P.dir, e, sl)) return '<br><b style="color:var(--red)">✕ SL po złej stronie dla ' + P.dir + '</b>';
+  if (e > 0 && r > 0) { const d = Math.abs(e - sl); return '<br>SL ' + opzPx(d) + '$ od limitu · QTY z ryzyka <b style="color:var(--cyan)">' + opzQtyFmt(r / d) + '</b>'; }
+  return '';
+}
+// podsumowanie: licznik złamanych SL
+(function () {
+  const _r = window.opzRenderQtySum; if (!_r) return;
+  window.opzRenderQtySum = opzRenderQtySum = function () {
+    _r.apply(this, arguments);
+    const el = document.getElementById('opzQtySum'); if (!el) return;
+    const all = []; try { (typeof trades !== 'undefined' ? trades : []).forEach(function (t) { all.push(t); }); (dcLoad('archive', []) || []).forEach(function (d) { (d.trades || []).forEach(function (t) { all.push(t); }); }); } catch (e) {}
+    const live = all.filter(function (t) { return t && !t.paper && t.source === 'pozycje'; });
+    const withSl = live.filter(function (t) { return t.sl != null; }), br = live.filter(function (t) { return t.slBroken; });
+    if (!withSl.length && !br.length) return;
+    const extra = br.reduce(function (a, t) { const R = parseFloat(t.riskUsd) || 0; return a + Math.max(0, -(parseFloat(t.pnl) || 0) - R); }, 0);
+    el.insertAdjacentHTML('afterbegin', '<div class="sl-sum ' + (br.length ? 'bad' : 'ok') + '">🔒 STOP LOSS · ' + withSl.length + ' pozycji z SL · '
+      + (br.length ? '<b>⚠ ' + br.length + ' złamanych</b> · kosztowały ponad plan <b>−' + extra.toFixed(2) + '$</b>' : '<b>0 złamanych ✓</b>') + '</div>');
+  };
+})();
+window.opzSlRead = opzSlRead; window.opzSlBroken = opzSlBroken; window.opzSlCardHtml = opzSlCardHtml; window.opzSlLabel = opzSlLabel; window.slPendSlInfo = slPendSlInfo;
+try { opzRenderPositions(); } catch (e) {}
+</script>
+<style>
+/* ══ V302 · STOP LOSS ══ */
+.opz-field-input.sl-in,#slPendSL{border-color:rgba(255,58,92,.45)!important}
+.opz-field-input.err,#opzQty.err{border-color:var(--red)!important;box-shadow:0 0 0 2px rgba(255,58,92,.25)}
+.opz-sl{margin-top:4px;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--dim)}
+.opz-sl b{color:#ff8fa3} .opz-sl i{font-style:normal;color:var(--green);margin-left:4px} .opz-sl u{text-decoration:none;color:var(--green);margin-left:4px}
+.opz-sl.none{color:var(--gold)}
+.sl-broke{color:var(--red);font-weight:700}
+#opzQtyPreview b.c{color:var(--cyan)} #opzQtyPreview b.g{color:var(--green)} #opzQtyPreview b.r{color:var(--red)} #opzQtyPreview b.y{color:var(--gold)}
+.sl-sum{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;padding:9px 12px;border-radius:8px;margin-bottom:8px;border:1px solid}
+.sl-sum.ok{border-color:rgba(0,232,122,.35);color:var(--dim);background:rgba(0,232,122,.04)} .sl-sum.ok b{color:var(--green)}
+.sl-sum.bad{border-color:rgba(255,58,92,.45);color:var(--dim);background:rgba(255,58,92,.06)} .sl-sum.bad b{color:var(--red)}
+.sl-chips input.sl-pend-tok{width:120px!important;flex:0 0 auto!important;display:inline-block!important;margin:0!important;height:auto!important;padding:6px 10px;border-radius:14px;border:1px dashed var(--border2);background:transparent;color:var(--text,#e8eef5);font-family:'Share Tech Mono',monospace;font-size:10px}
+</style>
+<script>
+/* ══ V303 · DYKTOWANIE ANALIZY 🎙 ══
+   Mówisz: "33 minuty major high, major low, zielony order block, dwa FVG,
+   godzinówka liquidity sweep" → podgląd → ZASTOSUJ zaznacza interwały,
+   znaczniki i liczniki w danym aktywie. Rozpoznawanie: Web Speech API (pl-PL).
+   Zawsze jest też pole tekstowe — można poprawić albo dyktować klawiaturą. */
+const VC_NUM = { 'zero':0,'jeden':1,'jedna':1,'jedno':1,'jednej':1,'raz':1,'dwa':2,'dwie':2,'dwoch':2,'trzy':3,'trzech':3,'cztery':4,'czterech':4,
+  'piec':5,'pieciu':5,'szesc':6,'szesciu':6,'siedem':7,'osiem':8,'dziewiec':9,'dziesiec':10,'jedenascie':11,'dwanascie':12,'trzynascie':13,
+  'dwadziescia':20,'trzydziesci':30,'czterdziesci':40,'piecdziesiat':50,'szescdziesiat':60,'dwiescie':200,'sto':100 };
+const VC_PREF = { 'jedno':1,'jednominut':1,'dwu':2,'trzy':3,'cztero':4,'piecio':5,'szescio':6,'siedmio':7,'osmio':8,'dziewiecio':9,'dziesiecio':10,
+  'trzynasto':13,'dwudziestotrzy':23,'trzydziesto':30,'trzydziestotrzy':33,'dwustutrzynasto':213,'dwustuczterdziestodziewiecio':249 };
+const VC_INS = { 'bitcoin':'BTC','bitkoin':'BTC','btc':'BTC','eter':'ETH','ether':'ETH','ethereum':'ETH','eth':'ETH','solana':'SOL','sol':'SOL','sola':'SOL',
+  'ripple':'XRP','xrp':'XRP','cardano':'ADA','ada':'ADA','hedera':'HBAR','hbar':'HBAR','jupiter':'JUP','jup':'JUP','quant':'QNT','qnt':'QNT','sui':'SUI',
+  'sei':'SEI','gala':'GALA','filecoin':'FIL','fil':'FIL','hype':'HYPE','hyperliquid':'HYPE','litecoin':'LTC','ltc':'LTC','doge':'DOGE','dogecoin':'DOGE',
+  'chainlink':'LINK','link':'LINK','avax':'AVAX','avalanche':'AVAX','near':'NEAR','ton':'TON','bnb':'BNB','pepe':'PEPE','wif':'WIF','arbitrum':'ARB','arb':'ARB' };
+// aliasy znaczników (bez polskich znaków, małe litery); klucz = nazwa na liście
+const VC_ALIAS = {
+  'Major High': ['major high','major hi','major haj','mejdzor haj','mejdzor high','madzor high','madzor haj','major hai','majorhigh'],
+  'Major Low': ['major low','major lo','major lou','major lol','mejdzor lol','mejdzor low','madzor low','major low'],
+  'Minor High': ['minor high','minor haj','majnor haj','majnor high','minor hai'],
+  'Minor Low': ['minor low','minor lou','majnor low','majnor lol','minor lol'],
+  'BOS': ['bos','b o s','break of structure','bosa','boss'],
+  'CHoCH': ['choch','czocz','czoch','szocz','change of character','cz o cz','czok'],
+  'Liquidity Area': ['liquidity area','likwidity area','strefa plynnosci','strefa likwidnosci','obszar plynnosci'],
+  'Liquidity Sweep': ['liquidity sweep','likwidity swip','likwidity sweep','sweep','swip','zebranie plynnosci'],
+  'Internal Liquidity': ['internal liquidity','internal likwidity','wewnetrzna plynnosc','internal'],
+  'External Liquidity': ['external liquidity','external likwidity','zewnetrzna plynnosc','external'],
+  'Liquidity': ['liquidity','likwidity','plynnosc'],
+  'Stop Hunt': ['stop hunt','stop hant','stophunt','polowanie na stopy'],
+  'OTE': ['ote','o t e','optimal trade entry'],
+  'Premium Zone': ['premium zone','strefa premium','premium'],
+  'Discount Zone': ['discount zone','strefa discount','diskaunt','discount'],
+  'Golden Pocket': ['golden pocket','golden poket','golden pokiet','zlota kieszen'],
+  'FVG': ['fvg','f v g','ef wi dzi','efwidzi','ef we gie','ef fał gie','fair value gap','fair value gapy','ef vi dzi','luka fvg'],
+  'OBl': ['zielony order block','zielony orderblok','zielony order blok','longujacy order block','longujacy order blok','order block long','order blok long','bullish order block','byczy order block','order block zielony','order blok zielony','order block longujacy','ob long','long ob','zielony ob','obl'],
+  'OBs': ['czerwony order block','czerwony orderblok','czerwony order blok','shortujacy order block','shortujacy order blok','order block short','order blok short','bearish order block','niedzwiedzi order block','order block czerwony','order blok czerwony','order block shortujacy','ob short','short ob','czerwony ob','obs'],
+  'Order Block': ['order block','order blok','orderblok','order bloki','order blokow','order blocki','order blocks','orderbloki','order bloka'],
+  'Imbalance': ['imbalance','imbalans','imbalanse','nierownowaga'],
+  'POC 333days': ['poc 333','poc trzysta trzydziesci trzy','poc 333 days','pok 333'],
+  'POC': ['poc','pok','point of control'],
+  'HTF': ['htf','h t f','wyzszy interwal'], 'LTF': ['ltf','l t f','nizszy interwal'],
+  'MTF Confirmation': ['mtf confirmation','mtf','potwierdzenie mtf'],
+  'Linie trendu': ['linie trendu','linia trendu','linii trendu','trendline','trend line','linie trendowe'],
+  'Trendline': ['trendline','trend line'],
+  'Kanał równoległy': ['kanal rownolegly','kanal'],
+  'Clustering': ['clustering','klastering','klaster'],
+  'Formacje harmoniczne': ['formacje harmoniczne','formacja harmoniczna','harmoniczna','harmoniczne'],
+  'Formacje techniczne': ['formacje techniczne','formacja techniczna','techniczna','techniczne'],
+  'Elliott Wave': ['elliott wave','eliot','elliott','fale elliotta','fala elliotta'],
+  'Wyckoff Method': ['wyckoff','wykof','wykoff','wyckoff method'],
+  'Stop Loss': ['stop loss','stoplos','stop los'], 'Take Profit': ['take profit','tejk profit','tp'],
+  'Min RR 1:3': ['min rr','rr jeden do trzech','rr 1 do 3'],
+  'H$S': ['glowa z ramionami','glowa ramiona','head and shoulders','h s','hs'],
+  'Konsola': ['konsola','konsoli','konsole'], 'Shark': ['shark','szark','rekin'],
+  'S/R': ['wsparcie opor','support resistance','s r'], 'Fibo': ['fibo','fibonacci','fibonaczi']
+};
+const VC_STOP = ['i','oraz','a','na','w','z','ze','do','to','jest','sa','mam','zaznaczam','zaznaczylem','zaznacz','teraz','tutaj','tu','potem','jeszcze','tez','takze','oraz','no','tak','dalej','interwale','interwal','timeframe','tajmfrejm','razy','x','sobie','widze','mamy','jak','ten','ta','te','tym','tej','plus','minus'];
+function vcNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9$:/ ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function vcMarkList() { try { return slMarksAll(); } catch (e) { return SL_MARKS.slice(); } }
+// cel aliasu: jeśli takiego znacznika nie ma na liście — OBl/OBs zakładamy jako własne
+function vcTarget(name, list) {
+  const hit = list.find(function (m) { return m.toLowerCase() === name.toLowerCase(); });
+  if (hit) return hit;
+  if (name === 'OBl' || name === 'OBs') return name;               // zostaną dodane przy ZASTOSUJ
+  if (name === 'Linie trendu') return list.find(function (m) { return /trend/i.test(m); }) || null;
+  if (name === 'Trendline') return list.find(function (m) { return /trend/i.test(m); }) || null;
+  if (name === 'Liquidity') return list.find(function (m) { return /^liquidity$/i.test(m); }) || null;
+  return null;
+}
+function vcPatterns() {
+  const list = vcMarkList(), out = [];
+  Object.keys(VC_ALIAS).forEach(function (k) { const t = vcTarget(k, list); if (!t) return; VC_ALIAS[k].forEach(function (a) { out.push({ p: vcNorm(a), m: t }); }); });
+  list.forEach(function (m) { const p = vcNorm(m); if (p && !out.some(function (x) { return x.p === p; })) out.push({ p: p, m: m }); });
+  return out.sort(function (a, b) { return b.p.length - a.p.length; });
+}
+function vcTfOk(tf) { return (typeof SL_TF !== 'undefined' && SL_TF.indexOf(tf) !== -1) ? tf : tf; }
+// liczba z tokenów: "33", "trzydziesci trzy", "dwadziescia trzy"
+function vcNumAt(toks, i) {
+  const t = toks[i]; if (t == null) return null;
+  if (/^\d+$/.test(t)) return { v: +t, n: 1 };
+  if (VC_NUM[t] != null) { let v = VC_NUM[t], n = 1;
+    if (v >= 20 && v % 10 === 0 && v < 100 && VC_NUM[toks[i + 1]] != null && VC_NUM[toks[i + 1]] < 10) { v += VC_NUM[toks[i + 1]]; n = 2; }
+    return { v: v, n: n }; }
+  return null;
+}
+function vcParse(text) {
+  const norm = vcNorm(text).replace(/(\d)\s*(m|min|h|d)\b/g, '$1 $2');
+  const toks = norm.split(' ').filter(Boolean);
+  const used = toks.map(function () { return false; });
+  const ev = [];   // {i, kind:'tf'|'mark'|'ins', val, cnt}
+  // 1) interwały
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i];
+    let tf = null, span = 1, start = i;
+    const n = vcNumAt(toks, i);
+    if (n) {
+      const u = toks[i + n.n] || '';
+      if (/^(m|min|minut|minuty|minutowka|minutowke|minutowki|minutowy|minutowym|minutowce|minutowkach)$/.test(u)) { tf = n.v + 'm'; span = n.n + 1; }
+      else if (/^(h|godz|godzina|godziny|godzin|godzinowka|godzinowke|godzinowy|godzinowym|godzinowce)$/.test(u)) { tf = n.v + 'h'; span = n.n + 1; }
+      else if (/^(d|dzien|dni|dniowka|dzienny)$/.test(u) && n.v === 1) { tf = '1D'; span = n.n + 1; }
+      else if ((n.v === 213 || n.v === 249) && n.n === 1) { tf = n.v + 'm'; span = 1; }
+    }
+    if (!tf) {
+      let m = t.match(/^([a-z]+?)(minutow|godzinow)[a-z]*$/);
+      if (m && VC_PREF[m[1]] != null) { tf = VC_PREF[m[1]] + (m[2] === 'minutow' ? 'm' : 'h'); }
+      else if (/^godzinow(ka|ke|ki|y|ym|ce)$/.test(t)) tf = '1h';
+      else if (/^(dzienny|dziennym|dzienniak|daily|dzienna|dziennej|jednodniow[a-z]*)$/.test(t)) tf = '1D';
+      else if (t === 'trzydziestka' && /^troj/.test(toks[i + 1] || '')) { tf = '33m'; span = 2; }
+      else if (/^(\d+)(m|h)$/.test(t)) tf = t;
+      else if (t === '1d') tf = '1D';
+    }
+    if (tf) { ev.push({ i: start, kind: 'tf', val: tf }); for (let k = start; k < start + span; k++) used[k] = true; i = start + span - 1; }
+  }
+  // 2) znaczniki — najdłuższe aliasy najpierw
+  const pats = vcPatterns();
+  pats.forEach(function (P) {
+    const pt = P.p.split(' ');
+    for (let i = 0; i + pt.length <= toks.length; i++) {
+      let ok = true;
+      for (let k = 0; k < pt.length; k++) { if (used[i + k] || toks[i + k] !== pt[k]) { ok = false; break; } }
+      if (!ok) continue;
+      // licznik: liczba tuż przed albo "razy N" / "xN" po
+      let cnt = 1;
+      const b1 = vcNumAt(toks, i - 1), b2 = (i >= 2) ? vcNumAt(toks, i - 2) : null;
+      if (b2 && b2.n === 2 && !used[i - 2] && !used[i - 1]) { cnt = b2.v; used[i - 2] = used[i - 1] = true; }
+      else if (b1 && !used[i - 1] && b1.v > 0 && b1.v <= 13) { cnt = b1.v; used[i - 1] = true; }
+      const a = toks[i + pt.length], an = vcNumAt(toks, i + pt.length + 1);
+      if ((a === 'razy' || a === 'x') && an && an.v <= 13) { cnt = an.v; used[i + pt.length] = used[i + pt.length + 1] = true; }
+      for (let k = 0; k < pt.length; k++) used[i + k] = true;
+      ev.push({ i: i, kind: 'mark', val: P.m, cnt: cnt });
+    }
+  });
+  // 3) instrument
+  for (let i = 0; i < toks.length; i++) { if (used[i]) continue; const s = VC_INS[toks[i]];
+    if (s) { ev.push({ i: i, kind: 'ins', val: s }); used[i] = true; } }
+  ev.sort(function (a, b) { return a.i - b.i; });
+  const unknown = toks.filter(function (t, i) { return !used[i] && VC_STOP.indexOf(t) === -1 && !/^\d+$/.test(t) && VC_NUM[t] == null; });
+  return { ev: ev, unknown: unknown, toks: toks };
+}
+// grupowanie: znaczniki przed pierwszym interwałem → interwał domyślny (ostatni zaznaczony)
+function vcGroup(P, ai) {
+  const a = _slDraft && _slDraft.assets[ai];
+  const fr = a ? slFramesOf(a) : [];
+  let cur = fr.length ? fr[fr.length - 1].tf : null;
+  const G = {}, order = []; let ins = null, orphan = [];
+  P.ev.forEach(function (e) {
+    if (e.kind === 'ins') { ins = e.val; return; }
+    if (e.kind === 'tf') { cur = e.val; if (!G[cur]) { G[cur] = {}; order.push(cur); } return; }
+    if (!cur) { orphan.push(e); return; }
+    if (!G[cur]) { G[cur] = {}; order.push(cur); }
+    G[cur][e.val] = (G[cur][e.val] || 0) + (e.cnt || 1);
+  });
+  return { G: G, order: order, ins: ins, orphan: orphan };
+}
+let _vc = null;
+function vcOpen(ai) {
+  if (typeof slSyncFields === 'function') { try { slSyncFields(); } catch (e) {} }
+  _vc = { ai: ai, text: '', interim: '', on: false, rec: null };
+  let ov = document.getElementById('vcOv');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'vcOv'; document.body.appendChild(ov); ov.onclick = function (e) { if (e.target === ov) vcClose(); }; }
+  ov.innerHTML = '<div class="vc-box">'
+    + '<div class="vc-hd">🎙 DYKTOWANIE · AKTYW ' + (ai + 1) + '<span class="vc-x" onclick="vcClose()">✕</span></div>'
+    + '<div class="vc-help">Mów: <i>„33 minuty major high, major low, zielony order block, dwa FVG — godzinówka liquidity sweep i stop hunt”</i></div>'
+    + '<div class="vc-mic-row"><span id="vcBtn" class="vc-btn" onclick="vcToggle()">🎙 START</span><span id="vcState" class="vc-state"></span></div>'
+    + '<textarea id="vcText" class="vc-text" placeholder="tu pojawi się to, co mówisz — możesz też poprawić albo wpisać ręcznie / dyktować klawiaturą" oninput="_vc.text=this.value;vcShow()"></textarea>'
+    + '<div id="vcPrev" class="vc-prev"></div>'
+    + '<div class="vc-acts"><span class="vc-b" onclick="vcReset()">⟲ OD NOWA</span><span class="vc-b go" id="vcGo" onclick="vcApply()">✓ ZASTOSUJ</span></div>'
+    + '</div>';
+  ov.classList.add('open');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) document.getElementById('vcState').innerHTML = '<b style="color:var(--gold)">Ta przeglądarka nie ma rozpoznawania mowy — użyj mikrofonu na klawiaturze iPada w polu poniżej</b>';
+  vcShow();
+  if (SR) vcToggle();
+}
+function vcToggle() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR || !_vc) return;
+  if (_vc.on) { _vc.on = false; try { _vc.rec && _vc.rec.stop(); } catch (e) {} vcBtnState(); return; }
+  const rec = new SR(); rec.lang = 'pl-PL'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+  rec.onresult = function (ev) {
+    let fin = '', intr = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) fin += r[0].transcript + ' '; else intr += r[0].transcript; }
+    if (fin) { _vc.text = (_vc.text ? _vc.text.replace(/\s+$/, '') + ', ' : '') + fin.trim(); const ta = document.getElementById('vcText'); if (ta) ta.value = _vc.text; }
+    _vc.interim = intr; vcShow();
+  };
+  rec.onerror = function (e) { const s = document.getElementById('vcState');
+    if (s) s.innerHTML = '<b style="color:var(--red)">' + (e.error === 'not-allowed' ? 'Brak zgody na mikrofon — zezwól w Safari (aA → Ustawienia witryny → Mikrofon)' : (e.error === 'no-speech' ? 'nic nie słychać…' : 'błąd: ' + e.error)) + '</b>';
+    if (e.error === 'not-allowed') { _vc.on = false; vcBtnState(); } };
+  rec.onend = function () { if (_vc && _vc.on) { try { rec.start(); } catch (e) { _vc.on = false; vcBtnState(); } } else vcBtnState(); };
+  _vc.rec = rec; _vc.on = true;
+  try { rec.start(); } catch (e) { _vc.on = false; }
+  vcBtnState();
+}
+function vcBtnState() { const b = document.getElementById('vcBtn'), s = document.getElementById('vcState'); if (!b || !_vc) return;
+  b.textContent = _vc.on ? '⏸ STOP' : '🎙 START'; b.classList.toggle('on', _vc.on);
+  if (s && !/color:var\(--(red|gold)\)/.test(s.innerHTML)) s.innerHTML = _vc.on ? '<span class="vc-dot"></span> słucham…' : 'mikrofon wyłączony'; }
+function vcReset() { if (!_vc) return; _vc.text = ''; _vc.interim = ''; const ta = document.getElementById('vcText'); if (ta) ta.value = ''; vcShow(); }
+function vcClose() { if (_vc) { _vc.on = false; try { _vc.rec && _vc.rec.stop(); } catch (e) {} } const o = document.getElementById('vcOv'); if (o) o.classList.remove('open'); _vc = null; }
+function vcShow() {
+  if (!_vc) return; const el = document.getElementById('vcPrev'); if (!el) return;
+  const full = (_vc.text || '') + (_vc.interim ? ' ' + _vc.interim : '');
+  const P = vcParse(full), R = vcGroup(P, _vc.ai);
+  const a = _slDraft && _slDraft.assets[_vc.ai];
+  let h = (_vc.interim ? '<div class="vc-int">… ' + slEsc(_vc.interim) + '</div>' : '');
+  if (R.ins) h += '<div class="vc-row"><em>TOKEN</em><span class="vc-c ins">' + slEsc(R.ins) + '</span></div>';
+  R.order.forEach(function (tf) {
+    const marks = Object.keys(R.G[tf]);
+    const fr = a ? slFramesOf(a).find(function (f) { return f.tf === tf; }) : null;
+    h += '<div class="vc-row"><em class="tf">' + slEsc(tf) + (fr ? '' : ' <i>nowy</i>') + '</em>'
+      + (marks.length ? marks.map(function (m) { const had = fr && fr.marks.indexOf(m) !== -1 ? slMCnt(fr, m) : 0, n = R.G[tf][m];
+          return '<span class="vc-c">' + slEsc(m) + (had + n > 1 ? ' <b>×' + (had + n) + '</b>' : '') + (had ? ' <u>+' + n + '</u>' : '') + '</span>'; }).join('')
+        : '<span class="vc-none">— brak znaczników</span>') + '</div>';
+  });
+  if (R.orphan.length) h += '<div class="vc-warn">⚠ Znaczniki bez interwału (' + R.orphan.map(function (e) { return slEsc(e.val); }).join(', ') + ') — powiedz najpierw interwał, np. „33 minuty”</div>';
+  if (P.unknown.length) h += '<div class="vc-unk">nie rozpoznane: ' + P.unknown.slice(0, 20).map(function (u) { return '<s>' + slEsc(u) + '</s>'; }).join(' ') + '</div>';
+  if (!R.order.length && !R.ins && !R.orphan.length) h += '<div class="vc-none">Powiedz interwał i znaczniki…</div>';
+  el.innerHTML = h;
+  const go = document.getElementById('vcGo'); if (go) go.classList.toggle('off', !R.order.length && !R.ins);
+}
+function vcApply() {
+  if (!_vc) return;
+  const P = vcParse(_vc.text + (_vc.interim ? ' ' + _vc.interim : '')), R = vcGroup(P, _vc.ai);
+  if (!R.order.length && !R.ins) return;
+  const a = _slDraft && _slDraft.assets[_vc.ai]; if (!a) return;
+  if (R.ins) { a.instrument = R.ins; a._ci = ''; }
+  if (!Array.isArray(a.frames)) a.frames = slFramesOf(a);
+  let nm = 0;
+  R.order.forEach(function (tf) {
+    let f = a.frames.find(function (x) { return x.tf === tf; });
+    if (!f) { f = { tf: tf, marks: [] }; a.frames.push(f); }
+    Object.keys(R.G[tf]).forEach(function (m) {
+      if (vcMarkList().indexOf(m) === -1) { try { slCustomAdd(m); } catch (e) {} }   // np. OBl / OBs
+      const had = f.marks.indexOf(m) !== -1 ? slMCnt(f, m) : 0;
+      if (!had) f.marks.push(m);
+      const n = had + R.G[tf][m];
+      f.cnt = f.cnt || {}; if (n > 1) f.cnt[m] = Math.min(n, 99); else delete f.cnt[m];
+      nm++;
+    });
+  });
+  a.frames.sort(function (x, y) { return slTfKey(x.tf) - slTfKey(y.tf); });
+  vcClose();
+  slRenderModal();
+  if (typeof dcToast === 'function') dcToast('🎙 Zaznaczono ' + nm + ' znacznik' + (nm === 1 ? '' : (nm < 5 ? 'i' : 'ów')) + ' na ' + R.order.join(', '), 'toast-green');
+}
+window.vcOpen = vcOpen; window.vcToggle = vcToggle; window.vcReset = vcReset; window.vcClose = vcClose; window.vcShow = vcShow; window.vcApply = vcApply; window.vcParse = vcParse; window.vcGroup = vcGroup;
+</script>
+<style>
+/* ══ V303 · DYKTOWANIE ══ */
+.vc-mic{margin-left:auto;margin-right:8px;cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:9.5px;letter-spacing:1.5px;padding:6px 12px;border-radius:14px;border:1px solid rgba(255,58,92,.5);color:#ff8fa3;background:rgba(255,58,92,.06)}
+.vc-mic:hover{background:rgba(255,58,92,.14);box-shadow:0 0 12px rgba(255,58,92,.25)}
+.sl-asset-h{display:flex;align-items:center}
+#vcOv{position:fixed;inset:0;z-index:99995;background:rgba(3,5,8,.82);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;padding:12px}
+#vcOv.open{display:flex}
+.vc-box{width:100%;max-width:760px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#0c141c,#070b10);border:1px solid rgba(255,58,92,.35);border-radius:14px;padding:16px;box-shadow:0 0 40px rgba(255,58,92,.12)}
+.vc-hd{display:flex;justify-content:space-between;font-family:'Orbitron',monospace;font-size:12px;letter-spacing:3px;color:#ff8fa3;margin-bottom:8px}
+.vc-x{cursor:pointer;color:var(--dim)}
+.vc-help{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--dim2);margin-bottom:10px;line-height:1.5}
+.vc-help i{color:var(--dim);font-style:normal}
+.vc-mic-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.vc-btn{cursor:pointer;font-family:'Orbitron',monospace;font-size:11px;letter-spacing:2px;padding:12px 20px;border-radius:30px;border:1px solid rgba(255,58,92,.6);color:#ff8fa3}
+.vc-btn.on{background:rgba(255,58,92,.18);box-shadow:0 0 0 0 rgba(255,58,92,.6);animation:vcPulse 1.6s infinite}
+@keyframes vcPulse{0%{box-shadow:0 0 0 0 rgba(255,58,92,.5)}70%{box-shadow:0 0 0 14px rgba(255,58,92,0)}100%{box-shadow:0 0 0 0 rgba(255,58,92,0)}}
+.vc-state{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim)}
+.vc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:4px;animation:pgLockPulse 1.2s infinite}
+.vc-text{width:100%;min-height:70px;box-sizing:border-box;background:rgba(0,0,0,.35);border:1px solid var(--border2);border-radius:8px;color:var(--text,#e8eef5);font-family:'Share Tech Mono',monospace;font-size:12px;padding:10px;resize:vertical}
+.vc-prev{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.vc-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.vc-row em{font-style:normal;font-family:'Orbitron',monospace;font-size:11px;min-width:58px;color:var(--gold)}
+.vc-row em.tf{color:var(--cyan)} .vc-row em i{font-style:normal;font-size:7px;color:var(--green);letter-spacing:1px}
+.vc-c{font-family:'Share Tech Mono',monospace;font-size:10px;padding:4px 9px;border-radius:12px;border:1px solid rgba(160,175,255,.5);color:#cfd6ff;background:rgba(120,140,255,.1)}
+.vc-c.ins{border-color:var(--gold);color:var(--gold);background:rgba(255,200,0,.06)}
+.vc-c b{color:var(--gold)} .vc-c u{text-decoration:none;color:var(--green);font-size:8px}
+.vc-none{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim2)}
+.vc-int{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);font-style:italic}
+.vc-warn{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold)}
+.vc-unk{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--dim2)} .vc-unk s{text-decoration:none;opacity:.6;margin-right:3px}
+.vc-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.vc-b{cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;padding:10px 16px;border-radius:8px;border:1px solid var(--border2);color:var(--dim)}
+.vc-b.go{border-color:var(--green);color:var(--green);background:rgba(0,232,122,.08)}
+.vc-b.go.off{opacity:.35;pointer-events:none}
 </style>
 </body>
 </html>
