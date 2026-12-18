@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v303 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v310 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v303 · EXECUTION OS</div>
+    <div class="splash-ver">v310 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v303</div>
+      <div class="sb-logo-sub">EXECUTION OS · v310</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -7543,6 +7543,12 @@ body.os-lockdown #workspace::before {
         <span class="sb-label">Archiwum</span>
       </div>
 
+      <div class="sb-item" onclick="navTo('test333',this)" data-tooltip="Sylwestrowy Event" data-tier="secondary" data-rail="1">
+        <span class="sb-icon">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1.2l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11l-4 2.2 1-4.4-3.4-3 4.5-.5z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity=".25"/></svg>
+        </span>
+        <span class="sb-label">Sylwestrowy Event</span>
+      </div>
       <div class="sb-item" onclick="navTo('droga',this)" data-tooltip="Droga 280" data-tier="secondary" data-rail="1">
         <span class="sb-icon">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="3.4" height="3.4" fill="currentColor"/><rect x="6.3" y="1.5" width="3.4" height="3.4" fill="currentColor"/><rect x="11.1" y="1.5" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="1.5" y="6.3" width="3.4" height="3.4" fill="currentColor"/><rect x="6.3" y="6.3" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="11.1" y="6.3" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="1.5" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="6.3" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="11.1" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/></svg>
@@ -8053,7 +8059,7 @@ body.os-lockdown #workspace::before {
 const _SB_URL = 'https://kawkfhvijblbdnlwsese.supabase.co';
 const _SB_KEY = 'sb_publishable_0G0d3H6TuYNyEBdDcCo_QA_w2Mma09p';
 const _SB_SESS = 'dc_sb_session_v2';
-const _DC_KEYS = ['day','trades','sessions','krdCounters','krdLastTrigger','riskState','archive','activeState','levelState','positions','lastAutoArchive','pdbHistory','settings','medState','todayExec','todaySupp','dayReview','tradeShots','sessionlog','sessionShots','runState','d6Choice','d9Choice','planMode','dayStart','slCustomMarks','opzIdSeq','shotIndex','slWeeks','road364'];
+const _DC_KEYS = ['day','trades','sessions','krdCounters','krdLastTrigger','riskState','archive','activeState','levelState','positions','lastAutoArchive','pdbHistory','settings','medState','todayExec','todaySupp','dayReview','tradeShots','sessionlog','sessionShots','runState','d6Choice','d9Choice','planMode','dayStart','slCustomMarks','opzIdSeq','shotIndex','slWeeks','road364','t333'];
 
 // ══ V128: KANONICZNA GRANICA DNIA ══
 // toISOString() zwraca datę UTC — Polska to UTC+1/UTC+2, więc między północą
@@ -8077,7 +8083,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v303';
+window.DC_VERSION = 'v310';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -17165,6 +17171,17 @@ body.dc-phone #panel-bieganie .rn-rq{font-size:9px;padding:4px 9px;}
 </div>
 
 <!-- V293 · DROGA 280 — start 10.12 od sesji 7 (14:13): 7 + 21 dni × 13 = 280 -->
+<div class="panel tier-secondary" id="panel-test333">
+  <div class="ph">
+    <div class="ph-icon" style="color:#ffe27a">★</div>
+    <div>
+      <div class="ph-title">Sylwestrowy Event</div>
+      <div class="ph-sub">31.12 → 4.01 · D0 36 · D1 23 · D2 13 · D3 33 · D4 ★★★ 9 · RAZEM 114</div>
+    </div>
+  </div>
+  <div id="t3Root"></div>
+</div>
+
 <div class="panel tier-secondary" id="panel-droga">
   <div class="ph">
     <div class="ph-icon">▦</div>
@@ -21618,7 +21635,7 @@ function lvlAttemptsHtml(cycle, i) {
       else return '<div class="la-in" style="--ic:var(--dim2)">' + lvEsc(w) + '</div>';
     }
     if (w.kind === 'down') return '<div class="la-in dn" style="--ic:var(--red)"><b>⬇ SPADEK</b>' + chip(w.from, 'var(--red)') + '<i>⟶</i>' + chip(lbl, 'var(--cyan)') + '</div>'
-      + (w.miss && w.miss.length ? '<div class="la-why">na ' + lvEsc(w.from) + (w.fromAtt ? ' (podejście #' + w.fromAtt + ')' : '') + ': <b>' + lvEsc(w.miss.join(' · ')) + '</b> — 0 z 2 warunków</div>' : '');
+      + (w.miss && w.miss.length ? '<div class="la-why">na ' + lvEsc(w.from) + (w.fromAtt ? ' (podejście #' + w.fromAtt + ')' : '') + ': <b>' + lvEsc(w.miss.join(' · ')) + '</b>' + (w.gate ? '' : ' — 0 z 2 warunków') + '</div>' : '');
     if (w.kind === 'up') return '<div class="la-in" style="--ic:var(--green)"><b>⬆ AWANS</b>' + chip(w.from, 'var(--green)') + '<i>⟶</i>' + chip(lbl, 'var(--cyan)') + '</div>';
     return '<div class="la-in" style="--ic:var(--gold)"><b>' + (w.kind === 'repeat' ? '↻ POWTÓRKA' : '↻ ZOSTAJESZ') + '</b><span class="la-t">ponownie po #' + (w.fromAtt || attNo - 1) + '</span></div>'
       + (w.miss && w.miss.length ? '<div class="la-why">zabrakło: <b>' + lvEsc(w.miss.join(' · ')) + '</b></div>' : '');
@@ -21630,6 +21647,7 @@ function lvlAttemptsHtml(cycle, i) {
     const pOk = tgt > 0 ? o.pnl >= tgt : true, wOk = wrReq > 0 ? o.wr >= wrReq : true;
     const pc = pOk ? 'var(--green)' : (o.cur ? 'var(--gold)' : 'var(--red)'), wc = wOk ? 'var(--green)' : (o.cur ? 'var(--gold)' : 'var(--red)');
     const R = { up: ['⬆ AWANS' + (o.toLvl ? ' → ' + o.toLvl : ''), 'var(--green)'], stay: ['↻ ZOSTAJESZ', 'var(--gold)'], repeat: ['↻ POWTÓRKA', 'var(--gold)'], down: ['⬇ SPADEK' + (o.toLvl ? ' → ' + o.toLvl : ''), 'var(--red)'] }[o.result] || ['W TOKU', 'var(--cyan)'];
+    if (o.gate) R[0] = '⬇ BRAMKA EVENTU −' + o.gate + (o.toLvl ? ' → ' + o.toLvl : '');
     return '<div class="la-at' + (o.cur ? ' cur' : '') + '" style="--c:' + R[1] + '"><span class="la-dot"></span>' + entry(o.why, o.att)
       + '<div class="la-card"><div class="la-top"><span class="la-n">#' + o.att + '</span><span class="la-d">' + (o.from ? d2(o.from) + ' → ' : 'od ') + (o.cur ? 'teraz' : d2(o.to)) + (o.cur ? '' : days(o.from, o.to)) + '</span><span class="la-res">' + lvEsc(R[0]) + '</span></div>'
       + '<div class="la-pips" style="grid-template-columns:repeat(' + pos + ',minmax(0,1fr))">' + pips + '</div>'
@@ -24322,6 +24340,7 @@ function navTo(panelId, btn) {
     setTimeout(slRender, 50);
   }
   if (panelId === 'droga' && typeof window.d4Render === 'function') setTimeout(window.d4Render, 50);   // V285
+  if (panelId === 'test333' && typeof window.t3Render === 'function') setTimeout(window.t3Render, 50);  // V305
   if (panelId === 'start' && typeof window.d4Dash === 'function') setTimeout(window.d4Dash, 80);       // V286
   setTimeout(ghQuickSync, 10);          // V239
   // V203: moduł BIEGANIE — chipy budowane raz, potem sam render
@@ -24385,7 +24404,7 @@ function navTo(panelId, btn) {
     start:'DASHBOARD', plan:'EXECUTION', journal:'DZIENNIK',
     sesje:'SESSIONS', ryzyko:'RISK ENGINE', nadwyzka:'CALCULATOR', sessionlog:'SESSION LOG', bieganie:'BIEGANIE',
     progresja:'PROGRESSION', analiza:'AT TOOLS', ai:'PROTOCOL',
-    insights:'PATTERN MEMORY', medytacja:'MEDITATION', pozycje:'OPEN POSITIONS', droga:'DROGA 280'
+    insights:'PATTERN MEMORY', medytacja:'MEDITATION', pozycje:'OPEN POSITIONS', droga:'DROGA 280', test333:'SYLWESTROWY EVENT'
   };
   const titleEl = document.getElementById('topbarTitle');
   if (titleEl) titleEl.textContent = titles[panelId] || panelId.toUpperCase();
@@ -34664,7 +34683,7 @@ function slRenderModal() {
   el.innerHTML = threadStrip +
     '<div class="sl-frow"><div class="sl-f" style="max-width:96px;"><label>ID wpisu</label><input id="slFId" type="number" min="1" value="' + d.slid + '" onchange="slSyncFields()"></div>'
     + '<div class="sl-f"><label>W czasie której sesji dnia</label><div class="sl-chips">'
-    + Array.from({length: 13}, (_, k) => k + 1).map(v =>
+    + Array.from({length: (typeof t3SessN === 'function' ? t3SessN() : 13)}, (_, k) => k + 1).map(v =>   // V306: w dniach Testu 333 — 36 / 26 sesji
         '<span class="sl-chip gy ' + (d.sess === v ? 'on' : '') + '" onclick="slChip(\'sess\',\'' + v + '\')">S' + v + '</span>').join('') + '</div></div></div>'
     + '<div class="sl-frow"><div class="sl-f"><label>Typ pracy</label><div class="sl-chips">'
     + SL_TYPES.map(v => '<span class="sl-chip gy ' + (d.types.indexOf(v) !== -1 ? 'on' : '') + '" onclick="slChip(\'types\',\'' + v + '\')">' + v + '</span>').join('') + '</div></div></div>'
@@ -38656,6 +38675,35 @@ const VC_ALIAS = {
 };
 const VC_STOP = ['i','oraz','a','na','w','z','ze','do','to','jest','sa','mam','zaznaczam','zaznaczylem','zaznacz','teraz','tutaj','tu','potem','jeszcze','tez','takze','oraz','no','tak','dalej','interwale','interwal','timeframe','tajmfrejm','razy','x','sobie','widze','mamy','jak','ten','ta','te','tym','tej','plus','minus'];
 function vcNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9$:/ ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+// V304: fonetyka — iPhone słyszy "Madzi hi", "ma lo", "likwiditi swip"… sprowadzamy do jednej formy
+const VC_CANON = {
+  'madzi':'major','madzior':'major','madzor':'major','mejdzor':'major','mejdzer':'major','mejdzi':'major','medzi':'major','majdzi':'major','madzer':'major','majors':'major','madziur':'major','mejdżor':'major','mejdzior':'major','majer':'major','mejor':'major','madzia':'major',
+  'majnor':'minor','mainor':'minor','majner':'minor','minior':'minor','mainer':'minor','minora':'minor',
+  'hi':'high','haj':'high','hai':'high','hight':'high','hay':'high','haje':'high','hajem':'high',
+  'lo':'low','lou':'low','lol':'low','loł':'low','lol':'low','lowa':'low','lała':'low','lał':'low','loł':'low',
+  'likwidity':'liquidity','likwiditi':'liquidity','likwidyti':'liquidity','likwidyty':'liquidity','likudity':'liquidity','likwidit':'liquidity','likwiditis':'liquidity','likwidyte':'liquidity','likwidacja':'liquidity','plynnosc':'liquidity','plynnosci':'liquidity',
+  'swip':'sweep','swipe':'sweep','swiip':'sweep','sfip':'sweep','swipa':'sweep','swipem':'sweep',
+  'hant':'hunt','hand':'hunt','hanta':'hunt','hantem':'hunt','stophunt':'stop hunt','stophant':'stop hunt',
+  'blok':'block','bloki':'block','blokow':'block','bloka':'block','blocki':'block','blocks':'block','bloku':'block','blokiem':'block','blokach':'block',
+  'oder':'order','orde':'order','ordera':'order','orda':'order','orderu':'order','orderblok':'order block','orderbloki':'order block','orderblock':'order block',
+  'imbalans':'imbalance','imbalanse':'imbalance','imbalansu':'imbalance','imbalansem':'imbalance',
+  'poket':'pocket','pokiet':'pocket','pocketa':'pocket','goldem':'golden','goldena':'golden',
+  'efwigi':'fvg','efwidzi':'fvg','efwg':'fvg','efvg':'fvg','fvgi':'fvg','fvgie':'fvg','efwugi':'fvg','efwugie':'fvg',
+  'czocz':'choch','czoch':'choch','szocz':'choch','czok':'choch','czocza':'choch','czocze':'choch',
+  'boss':'bos','bosa':'bos','bosy':'bos',
+  'premiun':'premium','premiom':'premium','diskaunt':'discount','dyskont':'discount','dyskaunt':'discount','diskont':'discount',
+  'interal':'internal','interna':'internal','eksternal':'external','ekstenal':'external',
+  'wykof':'wyckoff','wykoff':'wyckoff','eliot':'elliott','eliota':'elliott','szark':'shark','konsoli':'konsola'
+};
+function vcCanonToks(toks) {
+  let out = [];
+  toks.forEach(function (t) { const c = VC_CANON[t]; if (c) c.split(' ').forEach(function (x) { out.push(x); }); else out.push(t); });
+  // "ma lo" / "maj hi" / "me hi" → major low / major high
+  for (let i = 0; i < out.length - 1; i++) if (/^(ma|maj|me|mej|madz|madzi)$/.test(out[i]) && (out[i + 1] === 'high' || out[i + 1] === 'low')) out[i] = 'major';
+  // "ef wi dzi" / "ef we gie" / "f v g" → fvg
+  for (let i = 0; i < out.length - 2; i++) if (/^(ef|f)$/.test(out[i]) && /^(wi|we|vi|v|fal|w|wu)$/.test(out[i + 1]) && /^(dzi|gie|gi|g|dzie|gje)$/.test(out[i + 2])) out.splice(i, 3, 'fvg');
+  return out;
+}
 function vcMarkList() { try { return slMarksAll(); } catch (e) { return SL_MARKS.slice(); } }
 // cel aliasu: jeśli takiego znacznika nie ma na liście — OBl/OBs zakładamy jako własne
 function vcTarget(name, list) {
@@ -38669,8 +38717,8 @@ function vcTarget(name, list) {
 }
 function vcPatterns() {
   const list = vcMarkList(), out = [];
-  Object.keys(VC_ALIAS).forEach(function (k) { const t = vcTarget(k, list); if (!t) return; VC_ALIAS[k].forEach(function (a) { out.push({ p: vcNorm(a), m: t }); }); });
-  list.forEach(function (m) { const p = vcNorm(m); if (p && !out.some(function (x) { return x.p === p; })) out.push({ p: p, m: m }); });
+  Object.keys(VC_ALIAS).forEach(function (k) { const t = vcTarget(k, list); if (!t) return; VC_ALIAS[k].forEach(function (a) { out.push({ p: vcCanonToks(vcNorm(a).split(' ')).join(' '), m: t }); }); });
+  list.forEach(function (m) { const p = vcCanonToks(vcNorm(m).split(' ')).join(' '); if (p && !out.some(function (x) { return x.p === p; })) out.push({ p: p, m: m }); });
   return out.sort(function (a, b) { return b.p.length - a.p.length; });
 }
 function vcTfOk(tf) { return (typeof SL_TF !== 'undefined' && SL_TF.indexOf(tf) !== -1) ? tf : tf; }
@@ -38685,7 +38733,7 @@ function vcNumAt(toks, i) {
 }
 function vcParse(text) {
   const norm = vcNorm(text).replace(/(\d)\s*(m|min|h|d)\b/g, '$1 $2');
-  const toks = norm.split(' ').filter(Boolean);
+  const toks = vcCanonToks(norm.split(' ').filter(Boolean));
   const used = toks.map(function () { return false; });
   const ev = [];   // {i, kind:'tf'|'mark'|'ins', val, cnt}
   // 1) interwały
@@ -38709,7 +38757,7 @@ function vcParse(text) {
       else if (/^(\d+)(m|h)$/.test(t)) tf = t;
       else if (t === '1d') tf = '1D';
     }
-    if (tf) { ev.push({ i: start, kind: 'tf', val: tf }); for (let k = start; k < start + span; k++) used[k] = true; i = start + span - 1; }
+    if (tf) { ev.push({ i: start, kind: 'tf', val: tf, post: /^(na|w|we|dla)$/.test(toks[start - 1] || '') }); for (let k = start; k < start + span; k++) used[k] = true; i = start + span - 1; }
   }
   // 2) znaczniki — najdłuższe aliasy najpierw
   const pats = vcPatterns();
@@ -38743,7 +38791,14 @@ function vcGroup(P, ai) {
   const fr = a ? slFramesOf(a) : [];
   let cur = fr.length ? fr[fr.length - 1].tf : null;
   const G = {}, order = []; let ins = null, orphan = [];
-  P.ev.forEach(function (e) {
+  // V304: "FVG i imbalance na 4h" — interwał PO znacznikach: przypisz wstecz
+  const E = P.ev.slice();
+  for (let k = 0; k < E.length; k++) { const e = E[k]; if (e.kind !== 'tf' || !e.post) continue;
+    const nx = E.slice(k + 1).find(function (x) { return x.kind !== 'ins'; });
+    if (nx && nx.kind === 'mark') continue;
+    let j = k - 1; while (j >= 0 && E[j].kind !== 'tf') j--;
+    const moved = E.splice(j + 1, k - j - 1); E.splice(j + 1, 0, e); E.splice(j + 2, 1); E.splice(j + 2, 0, ...moved); }
+  E.forEach(function (e) {
     if (e.kind === 'ins') { ins = e.val; return; }
     if (e.kind === 'tf') { cur = e.val; if (!G[cur]) { G[cur] = {}; order.push(cur); } return; }
     if (!cur) { orphan.push(e); return; }
@@ -38762,7 +38817,7 @@ function vcOpen(ai) {
     + '<div class="vc-hd">🎙 DYKTOWANIE · AKTYW ' + (ai + 1) + '<span class="vc-x" onclick="vcClose()">✕</span></div>'
     + '<div class="vc-help">Mów: <i>„33 minuty major high, major low, zielony order block, dwa FVG — godzinówka liquidity sweep i stop hunt”</i></div>'
     + '<div class="vc-mic-row"><span id="vcBtn" class="vc-btn" onclick="vcToggle()">🎙 START</span><span id="vcState" class="vc-state"></span></div>'
-    + '<textarea id="vcText" class="vc-text" placeholder="tu pojawi się to, co mówisz — możesz też poprawić albo wpisać ręcznie / dyktować klawiaturą" oninput="_vc.text=this.value;vcShow()"></textarea>'
+    + '<textarea id="vcText" class="vc-text" placeholder="tu pojawi się to, co mówisz — możesz też poprawić albo wpisać ręcznie / dyktować klawiaturą" oninput="_vc.text=this.value;vcShow()" onfocus="if(_vc&&_vc.on){vcToggle()}"></textarea>'
     + '<div id="vcPrev" class="vc-prev"></div>'
     + '<div class="vc-acts"><span class="vc-b" onclick="vcReset()">⟲ OD NOWA</span><span class="vc-b go" id="vcGo" onclick="vcApply()">✓ ZASTOSUJ</span></div>'
     + '</div>';
@@ -38783,8 +38838,8 @@ function vcToggle() {
     _vc.interim = intr; vcShow();
   };
   rec.onerror = function (e) { const s = document.getElementById('vcState');
-    if (s) s.innerHTML = '<b style="color:var(--red)">' + (e.error === 'not-allowed' ? 'Brak zgody na mikrofon — zezwól w Safari (aA → Ustawienia witryny → Mikrofon)' : (e.error === 'no-speech' ? 'nic nie słychać…' : 'błąd: ' + e.error)) + '</b>';
-    if (e.error === 'not-allowed') { _vc.on = false; vcBtnState(); } };
+    if (s) s.innerHTML = '<b style="color:var(--red)">' + (e.error === 'not-allowed' ? 'Brak zgody na mikrofon — zezwól w Safari (aA → Ustawienia witryny → Mikrofon)' : (e.error === 'no-speech' ? 'nic nie słychać…' : (e.error === 'audio-capture' ? 'mikrofon zajęty (np. dyktowanie z klawiatury) — mów przez klawiaturę albo zamknij ją i naciśnij START' : 'błąd: ' + e.error))) + '</b>';
+    if (e.error === 'not-allowed' || e.error === 'audio-capture' || e.error === 'service-not-allowed') { _vc.on = false; vcBtnState(); } };
   rec.onend = function () { if (_vc && _vc.on) { try { rec.start(); } catch (e) { _vc.on = false; vcBtnState(); } } else vcBtnState(); };
   _vc.rec = rec; _vc.on = true;
   try { rec.start(); } catch (e) { _vc.on = false; }
@@ -38877,6 +38932,641 @@ window.vcOpen = vcOpen; window.vcToggle = vcToggle; window.vcReset = vcReset; wi
 .vc-b{cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;padding:10px 16px;border-radius:8px;border:1px solid var(--border2);color:var(--dim)}
 .vc-b.go{border-color:var(--green);color:var(--green);background:rgba(0,232,122,.08)}
 .vc-b.go.off{opacity:.35;pointer-events:none}
+</style>
+<script>
+/* ══ V305 · TEST 333 ══
+   DZIEŃ 0 (31.12): 36 sesji wg planu (pobudka 3:33 → koniec 3:39 1.01).
+   DNI 1–13 (1.01–13.01): cel 333 sesje (norma 26/dzień, ostatni 21).
+   Dane: klucz 't333' (chmura) = { s:{'D0':[...36], '2027-01-01':[...26] }, tk:{ 'blk_i': '1' } }
+   stan kratki: '' | 'ok' (z wejściem zgodnie) | 'wait' (bez wejścia zgodnie) | 'bad' (złamana) */
+const T3 = { D0: '2026-12-31', START: '2026-12-31T03:33:00', DAYS: 13, GOAL: 333, D0N: 36 };
+function t3Pad(n) { return String(n).padStart(2, '0'); }
+function t3Fm(m) { m = ((m % 1440) + 1440) % 1440; return Math.floor(m / 60) + ':' + t3Pad(m % 60); }
+function t3Load() { const x = (typeof dcLoad === 'function' ? dcLoad('t333', null) : null) || {}; return { s: x.s || {}, tk: x.tk || {}, n: x.n || {}, gate: x.gate || null }; }   // V309: notatki i bramka nie giną przy zapisie
+function t3Save(R) { if (typeof dcSave === 'function') dcSave('t333', R); }
+// ── plan dnia 0 (minuty od północy 31.12; >1440 = po północy) ──
+const T3_DUR = { 10: 47, 30: 13, 31: 13, 32: 13, 34: 23, 35: 23, 36: 23 };
+const T3_MK = { 11: '✦', 12: '✦', 13: '✦', 30: '⚡', 31: '⚡', 32: '⚡', 34: '◆', 35: '◆', 36: '◆' };
+function t3Breaks() { const b = { 1: 3, 2: 4, 3: 13, 4: 3, 5: 6, 6: 13, 7: 3, 8: 4, 9: 23, 10: 14, 11: 6, 12: 6, 13: 33 };
+  for (let i = 14; i <= 36; i++) { const p = (i - 14) % 3; b[i] = p === 0 ? 3 : (p === 1 ? 4 : 13); } return b; }
+function t3D0Sessions() { const B = t3Breaks(), out = []; let t = 4 * 60 + 33;
+  for (let i = 1; i <= 36; i++) { const d = T3_DUR[i] || 33; out.push({ n: i, s: t, e: t + d, d: d, mk: T3_MK[i] || '', br: i < 36 ? B[i] : 0 }); t += d + (i < 36 ? B[i] : 0); }
+  return out; }
+function t3D0Blocks() {
+  const S = t3D0Sessions(), rng = (a, b) => t3Fm(a) + '–' + t3Fm(b);
+  const grp = [
+    ['b1', [1, 2, 3], 'BLOK 1 — S1 + S2 + S3', 'Świt. Rynek świeży — obserwuj, nie gonij.', 'trading'],
+    ['b2', [4, 5, 6], 'BLOK 2 — S4 + S5 + S6', 'Po S5 dłuższa mikroprzerwa — 6 min.', 'trading'],
+    ['b3', [7, 8, 9], 'BLOK 3 — S7 + S8 + S9', 'Domknięcie poranka. Po S9 przerwa 23 min.', 'trading'],
+    ['s10', [10], 'S10 — SESJA 47 MIN', 'Najdłuższa sesja dnia. Pełne skupienie.', 'long'],
+    ['holy', [11, 12, 13], '✦ ŚWIĘTA TRÓJKA — S11 + S12 + S13', 'Serce dnia 0. Przerwy po 6 min, po S13 — 33 min.', 'holy'],
+    ['b5', [14, 15, 16], 'BLOK — S14 + S15 + S16', 'Popołudnie.', 'trading'],
+    ['b6', [17, 18, 19], 'BLOK — S17 + S18 + S19', 'Popołudnie.', 'trading'],
+    ['b7', [20, 21, 22], 'BLOK — S20 + S21 + S22', 'Wieczór.', 'trading'],
+    ['b8', [23, 24, 25], 'BLOK — S23 + S24 + S25', 'Wieczór.', 'trading'],
+    ['b9', [26, 27, 28], 'BLOK — S26 + S27 + S28', 'Ostatni blok 2026 roku.', 'trading'],
+    ['mid', [], '🎆 PÓŁNOC — przerwa 13 min', 'Wejście w 2027. Bez ekranu.', 'midnight'],
+    ['b10', [29, 30, 31], 'BLOK 2027 — S29 + S30⚡ + S31⚡', 'Pierwsza sesja nowego roku + dwie 13-minutówki.', 'trading'],
+    ['b11', [32, 33, 34], 'BLOK — S32⚡ + S33 + S34◆', '13 · 33 · 23.', 'trading'],
+    ['fin', [35, 36], '◆ FINAŁ — S35 + S36', 'Dwie 23-minutówki. Koniec dnia 0.', 'final']];
+  const out = [{ id: 'rit', type: 'morning', s: 3 * 60 + 33, e: 4 * 60 + 33, title: 'PORANEK — Activation', sess: '', focus: 'Przygotowanie ciała i umysłu do dnia 0.',
+    tasks: [{ t: '3:33–3:46', l: 'Szok pobudzeniowy' }, { t: '3:46–3:59', l: 'Rozciąganie' }, { t: '3:59–4:13', l: 'Trening brzucha' }, { t: '4:13–4:33', l: 'Śniadanie / herbata + suplementy' }] }];
+  grp.forEach(function (g) {
+    if (g[0] === 'mid') { const a = S[27].e; out.push({ id: 'mid', type: 'midnight', s: a, e: a + 13, title: g[2], sess: '', focus: g[3], tasks: [{ t: rng(a, a + 13), l: 'Przerwa sylwestrowa' }] }); return; }
+    const tasks = [];
+    g[1].forEach(function (n) { const x = S[n - 1];
+      tasks.push({ t: rng(x.s, x.e), l: 'Sesja ' + n + ' — ' + x.d + ' min' + (x.mk ? ' ' + x.mk : ''), sn: n });
+      if (n < 36 && n !== 28) tasks.push({ t: rng(x.e, x.e + x.br), l: n === 1 ? 'Mikroprzerwa + mycie zębów — 3 min' : (x.br < 13 ? 'Mikroprzerwa' : 'Przerwa') + ' — ' + x.br + ' min' }); });
+    const f = S[g[1][0] - 1], l = S[g[1][g[1].length - 1] - 1];
+    out.push({ id: g[0], type: g[4], s: f.s, e: l.e + (l.n < 36 && l.n !== 28 ? l.br : 0), title: g[2], sess: g[1].map(n => 'S' + n).join(' + '), focus: g[3], tasks: tasks });
+  });
+  return out;
+}
+// ══ V308 · SYLWESTROWY EVENT: D0 31.12 = 36 · D1 1.01 = 23 · D2 2.01 = 13 · D3 3.01 = 33 · D4 4.01 ★★★ = 9 (razem 114) ══
+T3.DAYS = 4; T3.EV = 114; T3.GOAL = 78;
+const T3_Q = [23, 13, 33, 9];
+function t3Br(over) { const B = t3Breaks(); Object.keys(over || {}).forEach(k => B[k] = over[k]); return B; }
+const T3_CFG = {
+  '2027-01-01': { d: 1, wake: 9 * 60 + 39, N: 23, dur: { 10: 47, 22: 13, 23: 23 }, mk: { 11: '✦', 12: '✦', 13: '✦', 22: '⚡', 23: '◆' }, br: {},
+    note: 'Pobudka 6 h po końcu dnia 0.',
+    grp: [['b1', [1, 2, 3], 'BLOK 1 — S1 + S2 + S3', 'Start dnia 1. Spokojne wejście — obserwuj, nie gonij.', 'trading'], ['b2', [4, 5, 6], 'BLOK 2 — S4 + S5 + S6', 'Po S5 dłuższa mikroprzerwa — 6 min.', 'trading'], ['b3', [7, 8, 9], 'BLOK 3 — S7 + S8 + S9', 'Po S9 przerwa 23 min.', 'trading'], ['s10', [10], 'S10 — SESJA 47 MIN', 'Najdłuższa sesja dnia. Pełne skupienie.', 'long'], ['holy', [11, 12, 13], '✦ ŚWIĘTA TRÓJKA — S11 + S12 + S13', 'Serce dnia 1. Przerwy po 6 min, po S13 — 33 min.', 'holy'], ['b5', [14, 15, 16], 'BLOK — S14 + S15 + S16', 'Wieczór.', 'trading'], ['b6', [17, 18, 19], 'BLOK — S17 + S18 + S19', 'Ostatni blok przed północą. Północ w przerwie po S19.', 'trading'], ['fin', [20, 21, 22, 23], '◆ FINAŁ — S20 + S21 + S22⚡ + S23◆', '33 · 33 · 13 · 23. Koniec dnia 1.', 'final']] },
+  '2027-01-02': { d: 2, wake: 8 * 60 + 33, N: 13, dur: { 10: 47, 12: 23, 13: 13 }, mk: { 11: '✦', 12: '✦', 13: '✦' }, br: { 11: 13, 12: 13 },
+    note: 'Pobudka 6 h 20 min po końcu dnia 1.',
+    grp: [['b1', [1, 2, 3], 'BLOK 1 — S1 + S2 + S3', 'Start dnia 2.', 'trading'], ['b2', [4, 5, 6], 'BLOK 2 — S4 + S5 + S6', 'Po S5 mikroprzerwa 6 min.', 'trading'], ['b3', [7, 8, 9], 'BLOK 3 — S7 + S8 + S9', 'Po S9 przerwa 23 min.', 'trading'], ['s10', [10], 'S10 — SESJA 47 MIN', 'Najdłuższa sesja dnia.', 'long'], ['holy', [11, 12, 13], '✦ ŚWIĘTA TRÓJKA — S11 + S12 + S13', '33 · 23 · 13. Po S11 i S12 przerwy po 13 min. Koniec dnia 2.', 'holy']] },
+  '2027-01-03': { d: 3, wake: 6 * 60 + 33, N: 33, dur: { 10: 47, 30: 13, 31: 13, 32: 23 }, mk: { 11: '✦', 12: '✦', 13: '✦', 30: '⚡', 31: '⚡', 32: '◆' }, br: {},
+    note: 'Pobudka po 12 h odpoczynku.',
+    grp: [['b1', [1, 2, 3], 'BLOK 1 — S1 + S2 + S3', 'Start dnia 3.', 'trading'], ['b2', [4, 5, 6], 'BLOK 2 — S4 + S5 + S6', 'Po S5 mikroprzerwa 6 min.', 'trading'], ['b3', [7, 8, 9], 'BLOK 3 — S7 + S8 + S9', 'Po S9 przerwa 23 min.', 'trading'], ['s10', [10], 'S10 — SESJA 47 MIN', 'Najdłuższa sesja dnia.', 'long'], ['holy', [11, 12, 13], '✦ ŚWIĘTA TRÓJKA — S11 + S12 + S13', 'Serce dnia 3. Po S13 — 33 min.', 'holy'], ['b5', [14, 15, 16], 'BLOK — S14 + S15 + S16', 'Popołudnie.', 'trading'], ['b6', [17, 18, 19], 'BLOK — S17 + S18 + S19', 'Wieczór.', 'trading'], ['b7', [20, 21, 22], 'BLOK — S20 + S21 + S22', 'Wieczór.', 'trading'], ['b8', [23, 24, 25], 'BLOK — S23 + S24 + S25', 'Północ w trakcie S24.', 'trading'], ['b9', [26, 27, 28], 'BLOK — S26 + S27 + S28', 'Noc.', 'trading'], ['b10', [29, 30, 31], 'BLOK — S29 + S30⚡ + S31⚡', '33 · 13 · 13.', 'trading'], ['fin', [32, 33], '◆ FINAŁ — S32◆ + S33', '23 · 33. Koniec dnia 3.', 'final']] },
+  '2027-01-04': { d: 4, wake: 13 * 60, N: 9, dur: { 1: 33, 2: 23, 3: 13, 4: 33, 5: 23, 6: 13, 7: 33, 8: 23, 9: 13 }, mk: { 1: '★', 2: '★', 3: '★', 4: '★', 5: '★', 6: '★', 7: '★', 8: '★', 9: '★' }, br: { 1: 3, 2: 4, 3: 13, 4: 3, 5: 4, 6: 13, 7: 3, 8: 4 },
+    note: 'Ostatni etap ★★★. Pobudka 13:00.', tag: '★★★',
+    grp: [['e1', [1, 2, 3], '★ ETAP 1 — S1 + S2 + S3', '33 · 23 · 13.', 'star'], ['e2', [4, 5, 6], '★★ ETAP 2 — S4 + S5 + S6', '33 · 23 · 13.', 'star'], ['e3', [7, 8, 9], '★★★ ETAP 3 — S7 + S8 + S9', '33 · 23 · 13. Koniec Sylwestrowego Eventu.', 'star']] }
+};
+function t3CfgSessions(iso) { const C = T3_CFG[iso]; if (!C) return null; const B = t3Br(C.br), out = []; let t = C.wake + 60;
+  for (let i = 1; i <= C.N; i++) { const d = C.dur[i] || 33, br = i < C.N ? B[i] : 0; out.push({ n: i, s: t, e: t + d, d: d, mk: C.mk[i] || '', br: br }); t += d + br; }
+  return out; }
+function t3CfgBlocks(iso) {
+  const C = T3_CFG[iso], S = t3CfgSessions(iso), rng = (a, b) => t3Fm(a) + '–' + t3Fm(b), N = C.N, w = C.wake, px = 'd' + C.d;
+  const out = [{ id: px + 'rit', type: 'morning', s: w, e: w + 60, title: 'PORANEK — Activation', sess: '', focus: C.note,
+    tasks: [{ t: rng(w, w + 13), l: 'Szok pobudzeniowy' }, { t: rng(w + 13, w + 26), l: 'Rozciąganie' }, { t: rng(w + 26, w + 40), l: 'Trening brzucha' }, { t: rng(w + 40, w + 60), l: 'Śniadanie / herbata + suplementy' }] }];
+  C.grp.forEach(function (g) { const tasks = [];
+    g[1].forEach(function (n) { const x = S[n - 1];
+      tasks.push({ t: rng(x.s, x.e), l: 'Sesja ' + n + ' — ' + x.d + ' min' + (x.mk ? ' ' + x.mk : ''), sn: n });
+      if (n < N) tasks.push({ t: rng(x.e, x.e + x.br), l: n === 1 ? 'Mikroprzerwa + mycie zębów — 3 min' : (x.br < 13 ? 'Mikroprzerwa' : 'Przerwa') + ' — ' + x.br + ' min' }); });
+    const f = S[g[1][0] - 1], l = S[g[1][g[1].length - 1] - 1];
+    out.push({ id: px + g[0], type: g[4], s: f.s, e: l.e + l.br, title: g[2], sess: g[1].map(n => 'S' + n).join(' + '), focus: g[3], tasks: tasks }); });
+  return out; }
+function t3TimedSess(day) { return day === 'D0' ? t3D0Sessions() : t3CfgSessions(day); }
+function t3TimedBlocks(day) { return day === 'D0' ? t3D0Blocks() : (T3_CFG[day] ? t3CfgBlocks(day) : null); }
+function t3DayN(day) { return day === 'D0' ? T3.D0N : t3Quota(t3Days().indexOf(day)); }
+function t3DayBase(day) { return new Date((day === 'D0' ? T3.D0 : day) + 'T00:00:00').getTime(); }
+// okno dnia: od końca ostatniej sesji poprzedniego dnia do końca własnej ostatniej sesji (minuty od północy 31.12)
+function t3DayEndAbs(day) { const S = t3TimedSess(day); const off = day === 'D0' ? 0 : 1440 * (t3Days().indexOf(day) + 1); return off + S[S.length - 1].e; }
+function t3DayWin(day) { const ds = t3Days(), i = day === 'D0' ? -1 : ds.indexOf(day), base = t3DayBase('D0');
+  const a = i < 0 ? 0 : t3DayEndAbs(i === 0 ? 'D0' : ds[i - 1]), b = t3DayEndAbs(day) + 30; return [base + a * 60000, base + b * 60000]; }
+function t3SyncTk(R, day, k, v) { const bl = t3TimedBlocks(day); if (!bl) return;
+  bl.forEach(function (b) { b.tasks.forEach(function (t, i) { if (t.sn === k + 1) { const key = b.id + '_' + i; if (v) R.tk[key] = '1'; else delete R.tk[key]; } }); }); }
+const T3_TYPE = { star: ['★', '#ffd23f'], morning: ['🌅', 'var(--orange)'], trading: ['💹', 'var(--green)'], long: ['⏱', 'var(--cyan)'], holy: ['✦', '#ffe27a'], midnight: ['🎆', '#ff5fa2'], final: ['◆', '#aa78ff'] };
+// ── czas ──
+function t3D0Min(now) { const b = new Date(T3.D0 + 'T00:00:00'); return Math.floor((now - b) / 60000); }   // minuty od północy 31.12
+function t3Days() { const o = []; for (let i = 1; i <= T3.DAYS; i++) o.push('2027-01-' + t3Pad(i)); return o; }
+function t3Quota(i) { return T3_Q[i] || 0; }
+function t3IsoNow() { const n = new Date(); return n.getFullYear() + '-' + t3Pad(n.getMonth() + 1) + '-' + t3Pad(n.getDate()); }
+// dzień testu: do 3:59 1.01 trwa jeszcze dzień 0
+function t3Phase() { const n = new Date(), m = t3D0Min(n);
+  if (m < 3 * 60 + 33) return { k: 'pre' };
+  if (m < t3DayEndAbs('D0')) return { k: 'd0', m: m };
+  // V308: dzień trwa od końca poprzedniego dnia do końca własnej ostatniej sesji (D3 kończy się 5:20 4.01)
+  const ds = t3Days();
+  for (let i = 0; i < ds.length; i++) if (m < t3DayEndAbs(ds[i])) return { k: 'day', i: i, iso: ds[i], m: m - 1440 * (i + 1) };
+  return { k: 'done' }; }
+// ── statystyki ──
+function t3Count(arr) { const c = { ok: 0, wait: 0, bad: 0, n: 0 }; (arr || []).forEach(function (v) { if (v) { c.n++; if (c[v] != null) c[v]++; } }); return c; }
+function t3Stats(R) { const d0 = t3Count(R.s.D0); const tot = { ok: 0, wait: 0, bad: 0, n: 0 };
+  t3Days().forEach(function (iso) { const c = t3Count(R.s[iso]); ['ok', 'wait', 'bad', 'n'].forEach(k => tot[k] += c[k]); });
+  return { d0: d0, t: tot }; }
+// ── akcje ──
+const T3_CYC = ['', 'ok', 'wait', 'bad'];
+function t3Tap(day, k) { const R = t3Load(); const len = t3DayN(day);
+  const a = (R.s[day] || []).slice(); while (a.length < len) a.push('');
+  a[k] = T3_CYC[(T3_CYC.indexOf(a[k] || '') + 1) % T3_CYC.length]; R.s[day] = a;
+  t3SyncTk(R, day, k, a[k]);
+  t3Save(R); t3Render(); }
+function t3TaskKeyForSession(n) { let key = null; t3D0Blocks().forEach(function (b) { b.tasks.forEach(function (t, i) { if (t.sn === n) key = b.id + '_' + i; }); }); return key; }
+function t3Task(bid, i) { const R = t3Load(), key = bid + '_' + i; const on = !R.tk[key]; if (on) R.tk[key] = '1'; else delete R.tk[key];
+  let day = 'D0', b = t3D0Blocks().find(x => x.id === bid);
+  if (!b) Object.keys(T3_CFG).some(function (iso) { const f = t3CfgBlocks(iso).find(x => x.id === bid); if (f) { day = iso; b = f; return true; } return false; });
+  const t = b && b.tasks[i], len = t3DayN(day);
+  if (t && t.sn) { const a = (R.s[day] || []).slice(); while (a.length < len) a.push(''); if (on && !a[t.sn - 1]) a[t.sn - 1] = 'ok'; if (!on) a[t.sn - 1] = ''; R.s[day] = a; }
+  t3Save(R); t3Render(); }
+let _t3Open = {};
+function t3Toggle(bid) { _t3Open[bid] = !_t3Open[bid]; t3Render(); }
+// ── render ──
+function t3Render() {
+  const root = document.getElementById('t3Root'); if (!root) return;
+  const R = t3Load(), ST = t3Stats(R), P = t3Phase(), now = new Date();
+  const ses = t3D0Sessions(), mNow = P.k === 'd0' ? P.m : -1;
+  const curS = mNow >= 0 ? ses.find(x => mNow >= x.s && mNow < x.e) : null;
+  // banner
+  let cd = '', cs = '';
+  if (P.k === 'pre') { const ms = new Date(T3.START) - now; cd = '<b>' + Math.floor(ms / 864e5) + '</b><i>d</i> <b>' + Math.floor(ms % 864e5 / 36e5) + '</b><i>h</i> <b>' + Math.floor(ms % 36e5 / 6e4) + '</b><i>min</i>'; cs = 'do DNIA 0 · CZ 31.12 · pobudka 3:33'; }
+  else if (P.k === 'd0') { cd = '<b>DZIEŃ 0</b>'; cs = curS ? 'TERAZ: S' + curS.n + (curS.mk ? ' ' + curS.mk : '') + ' · ' + t3Fm(curS.s) + '–' + t3Fm(curS.e) : 'przerwa / rytuał'; }
+  else if (P.k === 'day') { cd = '<b>DZIEŃ ' + (P.i + 1) + '</b><i> / 13</i>'; cs = 'TEST TRWA · cel dnia ' + t3Quota(P.i); }
+  else { cd = '<b>KONIEC</b>'; cs = 'Test 333 zakończony'; }
+  const d0done = ST.d0.n;
+  let h = '<div class="t3-ban"><div><div class="t3-k">★ TEST 333 · OSTATNI SPRAWDZIAN</div><div class="t3-t">333 <small>/ 13 DNI</small></div>'
+    + '<div class="t3-s">dzień 0 · 31.12 · 36 sesji → 1.01–13.01 · 333 sesje</div></div>'
+    + '<div><div class="t3-n">' + cd + '</div><div class="t3-cs">' + cs + '</div></div>'
+    + '<div class="t3-d0' + (P.k === 'd0' ? ' live' : '') + (d0done >= T3.D0N ? ' ok' : '') + '"><em>DZIEŃ 0</em><b>31.12</b><span>CZ · SYLWESTER</span><u>' + d0done + ' / 36</u></div></div>';
+  // KPI
+  const done = ST.t.n, left = T3.GOAL - done;
+  const dIdx = P.k === 'day' ? P.i : (P.k === 'done' ? 13 : 0);
+  const daysLeft = P.k === 'day' ? 13 - P.i : (P.k === 'done' ? 0 : 13);
+  const pace = daysLeft > 0 ? left / daysLeft : 0;
+  const norm = (function () { let n = 0; for (let i = 0; i < dIdx; i++) n += t3Quota(i); return n; })();
+  const today = P.k === 'day' ? t3Count(R.s[P.iso]).n : 0;
+  const judged = ST.t.ok + ST.t.wait + ST.t.bad + ST.d0.ok + ST.d0.wait + ST.d0.bad;
+  const zg = judged ? Math.round((ST.t.ok + ST.t.wait + ST.d0.ok + ST.d0.wait) / judged * 100) : null;
+  h += '<div class="t3-hero">'
+    + '<div class="d4-p t3-big"><div class="d4-lb">▸ Sesje testu</div><div class="n">' + done + '<small> / 333</small></div><div class="t3-bar"><i style="width:' + (done / 333 * 100).toFixed(1) + '%"></i><u style="left:33.3%"></u><u style="left:50.15%"></u><u style="left:66.7%"></u></div><div class="d4-s">⅓ = 111 · połowa = 167 · ⅔ = 222 · dzień 0: ' + d0done + '/36 osobno</div></div>'
+    + '<div class="d4-p"><div class="d4-lb">▸ Wymagane tempo</div><div class="n" style="color:' + (pace > 25.62 ? 'var(--gold)' : 'var(--cyan)') + '">' + pace.toFixed(1).replace('.', ',') + '<small> / dzień</small></div><div class="d4-s">' + left + ' sesji · ' + daysLeft + ' dni · start 25,6</div></div>'
+    + '<div class="d4-p"><div class="d4-lb">▸ Dziś</div><div class="n">' + (P.k === 'd0' ? d0done + '<small> / 36</small>' : today + '<small> / ' + (P.k === 'day' ? t3Quota(P.i) : 26) + '</small>') + '</div><div class="d4-s">' + (P.k === 'd0' ? 'dzień 0 · plan poniżej' : (P.k === 'day' ? 'norma dnia' : 'norma 26 · ostatni dzień 21')) + '</div></div>'
+    + '<div class="d4-p"><div class="d4-lb">▸ Bilans / zgodność</div><div class="n" style="color:' + (done - norm < 0 ? 'var(--red)' : 'var(--green)') + '">' + (done - norm >= 0 ? '+' : '') + (done - norm) + '</div><div class="d4-s">względem normy · zgodność ' + (zg == null ? '—' : zg + '%') + '</div></div></div>';
+  h += '<div class="t3-leg"><span><i class="t3c ok"></i>z wejściem · zgodnie</span><span><i class="t3c wait"></i>bez wejścia · zgodnie</span><span><i class="t3c bad"></i>złamana zasada</span><span><i class="t3c"></i>kliknij kratkę, by ocenić</span></div>';
+  // tablica
+  let b = '<div class="d4-p t3-board"><div class="d4-lb">▸ TABLICA · D0 = 36 · D1–D13 = 333 (2 rzędy po 13)</div>';
+  { const a = R.s.D0 || []; let c = '';
+    ses.forEach(function (x, k) { const v = a[k] || ''; const isNow = curS && curS.n === x.n;
+      c += '<i class="t3c ' + v + (isNow ? ' now' : '') + (x.mk ? ' m' + ({ '✦': 'h', '⚡': 'z', '◆': 'f' })[x.mk] : '') + (P.k === 'd0' && x.e < mNow && !v ? ' miss' : '') + '" title="S' + x.n + ' · ' + t3Fm(x.s) + '–' + t3Fm(x.e) + ' · ' + x.d + ' min" onclick="t3Tap(\'D0\',' + k + ')">' + (x.mk || '') + '</i>'; });
+    for (let k = 36; k < 39; k++) c += '<i class="t3x"></i>';
+    b += '<div class="t3-row d0' + (P.k === 'd0' ? ' today' : '') + '"><div class="t3-dl"><b>D0</b><span>CZ 31.12</span><em>SYLWESTER</em></div><div class="t3-cells">' + c + '</div><div class="t3-nn">' + d0done + '/36</div></div>'; }
+  const DN = ['ND', 'PN', 'WT', 'ŚR', 'CZ', 'PT', 'SB'];
+  t3Days().forEach(function (iso, i) { const q = t3Quota(i), a = R.s[iso] || [], d = new Date(iso + 'T12:00:00'), we = d.getDay() % 6 === 0;
+    const past = P.k === 'done' || (P.k === 'day' && i < P.i); let c = '';
+    for (let k = 0; k < 26; k++) { if (k >= q) { c += '<i class="t3x"></i>'; continue; } const v = a[k] || '';
+      c += '<i class="t3c ' + v + (past && !v ? ' miss' : '') + '" onclick="t3Tap(\'' + iso + '\',' + k + ')"></i>'; }
+    b += '<div class="t3-row' + (P.k === 'day' && P.i === i ? ' today' : '') + (we ? ' we' : '') + '"><div class="t3-dl"><b>D' + (i + 1) + '</b><span>' + DN[d.getDay()] + ' ' + (i + 1) + '.01</span></div><div class="t3-cells">' + c + '</div><div class="t3-nn">' + t3Count(a).n + '/' + q + '</div></div>'; });
+  b += '</div>';
+  // plan dnia 0 — styl Execution Blocks
+  let pl = '<div class="t3-plh"><span>PLAN DNIA 0 · 31.12 · EXECUTION BLOCKS</span><i>36 sesji · 18 h 32 min · 3:33 → 3:39</i></div>';
+  t3D0Blocks().forEach(function (bl) {
+    const cfg = T3_TYPE[bl.type] || T3_TYPE.trading;
+    const act = mNow >= bl.s && mNow < bl.e, past = mNow >= bl.e;
+    const doneN = bl.tasks.filter((t, i) => R.tk[bl.id + '_' + i]).length, tot = bl.tasks.length, full = tot && doneN === tot;
+    const open = _t3Open[bl.id] != null ? _t3Open[bl.id] : act;
+    pl += '<div class="plan-block-card ' + (full ? 'bc-done' : act ? 'bc-active' : 'bc-future') + ' t3-' + bl.type + '" style="--pbc-accent:' + cfg[1] + '">'
+      + '<div class="pbc-head" onclick="t3Toggle(\'' + bl.id + '\')"><button class="pbc-check-btn ' + (full ? 'checked' : '') + '">' + (full ? '✓' : '○') + '</button>'
+      + '<div class="pbc-icon">' + cfg[0] + '</div><div class="pbc-info"><div class="pbc-title">' + bl.title + '</div><div class="pbc-meta"><span class="pbc-time">' + t3Fm(bl.s) + ' – ' + t3Fm(bl.e) + '</span>' + (bl.sess ? '<span class="pbc-sess">' + bl.sess + '</span>' : '') + '</div></div>'
+      + '<div class="pbc-badges"><span style="font-family:\'Share Tech Mono\',monospace;font-size:9px;letter-spacing:1px;color:' + (full ? 'var(--green)' : 'var(--dim2)') + '">' + doneN + '/' + tot + '</span>' + (full ? '<span class="pbc-badge-done">done</span>' : act ? '<span class="pbc-badge-active">active</span>' : '') + '</div>'
+      + '<div class="pbc-chevron ' + (open ? 'open' : '') + '">▾</div></div>'
+      + '<div class="pbc-body ' + (open ? 'open' : '') + '"><div class="pbc-body-inner">' + (bl.focus ? '<div class="pbc-focus">' + bl.focus + '</div>' : '') + '<div class="pbc-tasks">'
+      + bl.tasks.map(function (t, i) { const on = !!R.tk[bl.id + '_' + i];
+          return '<div class="pbc-task" style="cursor:pointer" onclick="t3Task(\'' + bl.id + '\',' + i + ')"><div class="pbc-task-time' + (on ? ' st-done' : '') + '">' + t.t + '</div>'
+            + '<div class="pbc-task-content" style="display:flex;align-items:flex-start;gap:8px"><span class="pbc-check-btn' + (on ? ' checked' : '') + '" style="flex-shrink:0;min-width:22px;min-height:22px;font-size:12px;' + (on ? '' : 'color:var(--red);') + '">' + (on ? '✓' : '✗') + '</span>'
+            + '<div style="' + (on ? 'opacity:.45;text-decoration:line-through' : '') + '"><div class="pbc-task-label">' + t.l + '</div></div></div></div>'; }).join('')
+      + '</div></div></div></div>';
+  });
+  pl += '<div class="d4-p t3-next"><div class="d4-lb" style="color:var(--cyan)">▸ PLAN DNI 1–13 · do ułożenia</div><div class="d4-s">Norma 26 sesji dziennie (13.01 — 21). Plan godzinowy dni 1–13 dojdzie w kolejnej wersji.</div></div>';
+  const ms = [[111, '⅓ drogi'], [167, 'połowa'], [222, '⅔ drogi'], [333, 'META · 13.01']];
+  const side = '<div class="d4-p t3-ms"><div class="d4-lb" style="color:var(--gold)">★ KAMIENIE</div><div class="t3-m' + (d0done >= 36 ? ' hit' : '') + '"><b>36</b><span>dzień 0 ✓ (osobno)</span></div>'
+    + ms.map(m => '<div class="t3-m' + (done >= m[0] ? ' hit' : '') + '"><b>' + m[0] + '</b><span>' + m[1] + '</span></div>').join('') + '</div>';
+  root.innerHTML = h + '<div class="t3-main"><div>' + b + '</div><div>' + side + '</div></div><div class="t3-plan">' + pl + '</div>';
+}
+window.t3Render = t3Render; window.t3Tap = t3Tap; window.t3Task = t3Task; window.t3Toggle = t3Toggle;
+setInterval(function () { if (typeof _currentView !== 'undefined' && _currentView === 'test333') t3Render(); }, 30000);
+</script>
+<style>
+/* ══ V305 · TEST 333 ══ */
+.t3-ban{display:grid;grid-template-columns:1.2fr 1fr .9fr;gap:14px;align-items:center;margin:0 0 14px;padding:16px 18px;border:1px solid rgba(255,200,0,.55);border-radius:10px;background:radial-gradient(120% 140% at 0% 0%,rgba(255,200,0,.14),transparent 55%),linear-gradient(180deg,#14110a,#0a0c10);box-shadow:0 0 30px rgba(255,200,0,.12)}
+.t3-k{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2.5px;color:var(--gold)}
+.t3-t{font-family:'Orbitron',monospace;font-size:34px;letter-spacing:3px;color:#ffe27a;text-shadow:0 0 18px rgba(255,200,0,.45);margin:4px 0}.t3-t small{font-size:13px;color:var(--gold)}
+.t3-s{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--dim);letter-spacing:1px}
+.t3-n{font-family:'Orbitron',monospace;color:#fff}.t3-n b{font-size:24px}.t3-n i{font-style:normal;font-size:11px;color:var(--dim);margin:0 6px 0 2px}
+.t3-cs{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:1.5px;margin-top:4px}
+.t3-d0{border:1px solid rgba(255,226,122,.6);border-radius:8px;padding:10px;text-align:center;background:rgba(255,200,0,.07)}
+.t3-d0.live{border-color:#ffe27a;box-shadow:0 0 18px rgba(255,200,0,.35);background:rgba(255,200,0,.12)}.t3-d0.ok{border-color:var(--green)}
+.t3-d0 em{display:block;font-style:normal;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--gold)}
+.t3-d0 b{display:block;font-family:'Orbitron',monospace;font-size:22px;color:#ffe27a}.t3-d0 span{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--dim);letter-spacing:1.5px}
+.t3-d0 u{display:block;text-decoration:none;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan);margin-top:4px}
+.t3-hero{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.t3-hero .n{font-family:'Orbitron',monospace;font-size:24px;color:#fff;margin:6px 0}.t3-hero .n small{font-size:12px;color:var(--dim)}
+.t3-big .n{font-size:38px}
+.t3-bar{position:relative;height:8px;background:rgba(255,255,255,.06);border-radius:4px;margin:6px 0}.t3-bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#00e87a,#ffe27a);border-radius:4px}.t3-bar u{position:absolute;top:-3px;width:1px;height:14px;background:var(--dim)}
+.t3-leg{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 10px;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--dim)}.t3-leg span{display:flex;align-items:center;gap:6px}.t3-leg .t3c{width:16px;display:inline-block}
+.t3-main{display:grid;grid-template-columns:1fr 240px;gap:12px;align-items:start}
+.t3-row{display:grid;grid-template-columns:64px 1fr 44px;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px dashed rgba(255,255,255,.05)}
+.t3-row.we{background:rgba(170,120,255,.04)}.t3-row.today{outline:1px solid rgba(255,200,0,.6);border-radius:6px;background:rgba(255,200,0,.05)}
+.t3-row.d0{border:1px solid rgba(255,200,0,.5);border-radius:8px;background:rgba(255,200,0,.05);margin-bottom:8px}
+.t3-dl b{display:block;font-family:'Orbitron',monospace;font-size:12px;color:#ffe27a}.t3-dl span{font-family:'Share Tech Mono',monospace;font-size:8.5px;color:var(--dim)}.t3-dl em{display:block;font-style:normal;font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:1.5px;color:var(--gold)}
+.t3-row.we .t3-dl span{color:var(--violet,#aa78ff)}
+.t3-cells{display:grid;grid-template-columns:repeat(13,1fr);gap:3px}
+.t3c,.t3x{height:14px;border-radius:2px;border:1px solid rgba(255,255,255,.14);transform:skewX(-12deg);font-style:normal;font-size:8px;line-height:12px;text-align:center;color:rgba(255,226,122,.75);cursor:pointer}
+.t3x{border-color:transparent;cursor:default}
+.t3c.mh{border-color:rgba(255,226,122,.55)}.t3c.mz{border-color:rgba(255,58,92,.5);color:#ff9aac}.t3c.mf{border-color:rgba(170,120,255,.6);color:#d6c2ff}
+.t3c.ok{background:var(--green);border-color:var(--green);box-shadow:0 0 6px rgba(0,232,122,.35);color:#032}
+.t3c.wait{background:rgba(0,212,255,.25);border-color:var(--cyan)}
+.t3c.bad{background:var(--red);border-color:var(--red);color:#fff}
+.t3c.miss{background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 2px,transparent 2px 4px)}
+.t3c.now{border:2px solid #ffe27a;box-shadow:0 0 10px rgba(255,200,0,.6)}
+.t3-nn{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);text-align:right}
+.t3-m{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.06);font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim)}
+.t3-m b{font-family:'Orbitron',monospace;font-size:14px;color:var(--dim2);min-width:40px}.t3-m.hit b{color:#ffe27a;text-shadow:0 0 10px rgba(255,200,0,.5)}
+.t3-plan{margin-top:16px}
+.t3-plh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:6px 0 10px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--green)}.t3-plh i{font-style:normal;letter-spacing:1px;color:var(--dim)}
+.t3-plan .plan-block-card{margin-bottom:10px}
+.t3-plan .t3-holy{box-shadow:0 0 18px rgba(255,226,122,.18)}
+.t3-ptabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.t3-ptabs span{cursor:pointer;padding:6px 12px;border:1px solid #233140;border-radius:6px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--dim2)}.t3-ptabs span.on{border-color:var(--green);color:var(--green);background:rgba(0,232,122,.08)}
+@media(max-width:900px){.t3-ban{grid-template-columns:1fr}.t3-hero{grid-template-columns:1fr 1fr}.t3-main{grid-template-columns:1fr}.t3-row{grid-template-columns:52px 1fr 38px}}
+</style>
+<script>
+/* ══ V306 · TEST 333 — TABLICA (WARIANT A) + KARTA SESJI ══
+   zwinięty dzień = linia kropek · dziś rozwija się sam (złoto) · klik rozwija (niebieski)
+   D0 rozwinięty = oś czasu 3:33 → 3:39 · klik w sesję = KARTA SESJI (ocena, pozycje,
+   Session Log, notatka). Notatki: t333.n['D0_10'] itd. */
+let _t3Exp = {}, _t3Sel = null;
+function t3Get(day) { const R = t3Load(); return R.s[day] || []; }
+function t3Set(day, k, v) { const R = t3Load(); const len = t3DayN(day);
+  const a = (R.s[day] || []).slice(); while (a.length < len) a.push(''); a[k] = v; R.s[day] = a;
+  t3SyncTk(R, day, k, v);
+  t3Save(R); t3Render(); }
+function t3TodayKey() { const P = t3Phase(); return P.k === 'd0' ? 'D0' : (P.k === 'day' ? P.iso : null); }
+function t3IsOpen(day) { if (_t3Exp[day] != null) return _t3Exp[day]; return day === t3TodayKey(); }
+function t3Exp(day) { _t3Exp[day] = !t3IsOpen(day); if (!_t3Exp[day] && _t3Sel && _t3Sel.day === day) _t3Sel = null; t3Render(); }
+function t3Pick(day, k) { _t3Sel = (_t3Sel && _t3Sel.day === day && _t3Sel.k === k) ? null : { day: day, k: k }; _t3Exp[day] = true; t3Render();
+  if (_t3Sel && window.innerWidth < 900) setTimeout(function () { const c = document.getElementById('t3Card'); if (c) c.scrollTop = 0; }, 30); }
+function t3Close() { _t3Sel = null; t3Render(); }
+function t3Note(day, k, v) { const R = t3Load(); R.n = R.n || {}; const key = day + '_' + k; if (v && v.trim()) R.n[key] = v; else delete R.n[key]; t3Save(R); }
+// sesje Session Log w dniach testu
+function t3SessN() { try { const P = t3Phase(); if (P.k === 'd0') return 36; if (P.k === 'day') return t3Quota(P.i); } catch (e) {} return 13; }
+function t3D0Base() { return new Date(T3.D0 + 'T00:00:00').getTime(); }
+function t3AllTrades() { const o = []; try { (typeof trades !== 'undefined' ? trades : []).forEach(t => o.push(t)); (dcLoad('archive', []) || []).forEach(d => (d.trades || []).forEach(t => o.push(Object.assign({ _day: d.date }, t)))); } catch (e) {} return o; }
+function t3TradeTs(t) { if (t.openedAt) return +t.openedAt; const d = t.date || t._day; if (d && t.time) return new Date(d + 'T' + (t.time.length === 4 ? '0' + t.time : t.time) + ':00').getTime(); return null; }
+function t3SessTrades(day, k) {
+  const out = [];
+  const TS = t3TimedSess(day);
+  if (TS) { const x = TS[k], base = t3DayBase(day), a = base + x.s * 60000, b = base + x.e * 60000;
+    t3AllTrades().forEach(t => { const ts = t3TradeTs(t); if (ts != null && ts >= a && ts < b) out.push({ t: t, open: false }); });
+    try { (typeof opzPositions !== 'undefined' ? opzPositions : []).forEach(p => { const ts = p.openedAt ? +p.openedAt : null; if (ts != null && ts >= a && ts < b) out.push({ t: p, open: true }); }); } catch (e) {}
+  }
+  return out;
+}
+function t3DayTrades(iso) { return t3AllTrades().filter(t => (t.date || t._day) === iso && !t.paper); }
+function t3SessSL(day, k) { const n = k + 1;
+  return (typeof slAll === 'function' ? slAll() : []).filter(function (e) {
+    if (!e || +e.sess !== n) return false; const ts = (e.id > 1e12 ? e.id : null), h = ts ? new Date(ts).getHours() : 12;
+    if (day === 'D0') return e.date === T3.D0 || (e.date === '2027-01-01' && h < 4);
+    if (ts) { const W = t3DayWin(day); return ts >= W[0] && ts < W[1]; }
+    return e.date === day; }); }
+function t3NewSL(n) { try { navTo('sessionlog', document.querySelector('.sb-item[onclick*=sessionlog]')); setTimeout(function () { slOpenModal(); if (_slDraft) { _slDraft.sess = n; slRenderModal(); } }, 120); } catch (e) {} }
+const T3_STL = { ok: '✓ z wejściem · zgodnie', wait: '○ bez wejścia · zgodnie', bad: '✗ złamana zasada' };
+function t3CardHtml(R) {
+  if (!_t3Sel) return '';
+  const day = _t3Sel.day, k = _t3Sel.k, isD0 = day === 'D0', TS = t3TimedSess(day);
+  const len = t3DayN(day);
+  const v = (R.s[day] || [])[k] || '';
+  let head, sub;
+  if (TS) { const x = TS[k]; head = 'S' + x.n + (x.mk ? ' <i>' + x.mk + '</i>' : '');
+    sub = t3Fm(x.s) + ' – ' + t3Fm(x.e) + ' · ' + x.d + ' min' + (x.mk === '✦' ? ' · <b>ŚWIĘTA TRÓJKA ' + (x.n - 10) + '/3</b>' : x.mk === '⚡' ? ' · <b>13-MINUTÓWKA</b>' : x.mk === '◆' ? ' · <b>23-MINUTÓWKA</b>' : x.mk === '★' ? ' · <b>ETAP ★★★ · ' + Math.ceil(x.n / 3) + '/3</b>' : ''); }
+  else { const di = t3Days().indexOf(day); head = 'S' + (k + 1); sub = 'D' + (di + 1) + ' · ' + (di + 1) + '.01 · godziny tego dnia — do ułożenia'; }
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  let h = '<div class="t3-card" id="t3Card"><div class="t3-ch"><div><div class="t3-ck">▸ KARTA SESJI · ' + (isD0 ? 'DZIEŃ 0 · 31.12' : 'D' + (t3Days().indexOf(day) + 1) + ' · ' + day.slice(8) + '.01') + '</div><div class="t3-cn">' + head + '</div><div class="t3-cm">' + sub + '</div></div><span class="t3-cx" onclick="t3Close()">✕</span></div>';
+  h += '<div class="t3-sec"><div class="t3-sl">OCENA SESJI</div><div class="t3-rate">'
+    + ['ok', 'wait', 'bad'].map(s => '<span class="' + s + (v === s ? ' on' : '') + '" onclick="t3Set(\'' + day + '\',' + k + ',\'' + (v === s ? '' : s) + '\')">' + T3_STL[s].replace(' · ', '<br>') + '</span>').join('') + '</div></div>';
+  // pozycje
+  const P = TS ? t3SessTrades(day, k) : [];
+  const fmtP = function (o) { const t = o.t, pnl = parseFloat(t.pnl);
+    return '<div class="t3-pos ' + (o.open ? 'op' : (pnl >= 0 ? 'w' : 'l')) + '"><div><b>' + esc(t.token) + '</b> <em>' + esc(t.dir || '') + '</em>' + (t.qty > 0 ? ' · QTY ' + (typeof opzQtyFmt === 'function' ? opzQtyFmt(t.qty) : t.qty) : '') + (t.sl != null ? ' · 🔒 SL ' + t.sl : '') + (t.slBroken ? ' · <s>⚠ SL ZŁAMANY</s>' : '') + '</div>'
+      + '<div class="r">' + (o.open ? 'otwarta' : (pnl >= 0 ? '+' : '') + (isFinite(pnl) ? pnl.toFixed(2) : '—') + '$') + '</div>'
+      + '<small>' + (t.openedAt ? 'otwarta ' + new Date(+t.openedAt).toTimeString().slice(0, 5) : '') + (t.time && !o.open ? ' · zamknięta ' + esc(t.time) : '') + (t.rr ? ' · ' + esc(t.rr) : '') + (t.label ? ' · ' + esc(t.label) : '') + '</small></div>'; };
+  if (TS) h += '<div class="t3-sec"><div class="t3-sl">POZYCJE W TEJ SESJI · ' + P.length + '</div>' + (P.length ? P.map(fmtP).join('') : '<div class="t3-none">brak pozycji otwartych w tej sesji</div>') + '</div>';
+  else { const DT = t3DayTrades(day); h += '<div class="t3-sec"><div class="t3-sl">POZYCJE TEGO DNIA · ' + DT.length + '</div>' + (DT.length ? DT.slice(0, 8).map(t => fmtP({ t: t })).join('') : '<div class="t3-none">brak pozycji tego dnia</div>') + '<div class="t3-none">przypisanie do sesji — po ułożeniu godzin tego dnia</div></div>'; }
+  // Session Log
+  const E = t3SessSL(day, k);
+  h += '<div class="t3-sec"><div class="t3-sl">SESSION LOG · ' + E.length + ' WPIS' + (E.length === 1 ? '' : (E.length > 1 && E.length < 5 ? 'Y' : 'ÓW')) + '</div>';
+  E.slice(0, 4).forEach(function (e) {
+    const as = (typeof slAssetsOf === 'function' ? slAssetsOf(e) : []);
+    const top = esc((e.types || []).join(', ') || 'Wpis') + ' · ' + as.map(a => esc(a.instrument) + ' ' + (typeof slFramesOf === 'function' ? slFramesOf(a).map(f => esc(f.tf)).join(' ') : '')).join(' · ');
+    const marks = []; as.forEach(a => (typeof slFramesOf === 'function' ? slFramesOf(a) : []).forEach(f => (f.marks || []).forEach(m => { const c = (typeof slMCnt === 'function' ? slMCnt(f, m) : 1); marks.push(esc(m) + (c > 1 ? ' ×' + c : '')); })));
+    const shots = (typeof tfShotsOf === 'function' ? tfShotsOf(e) : []);
+    h += '<div class="t3-sle"><b>' + top + '</b>' + (marks.length ? '<div class="t3-chips">' + Array.from(new Set(marks)).slice(0, 12).map(m => '<span>' + m + '</span>').join('') + '</div>' : '')
+      + (shots.length ? '<div class="t3-thumbs">' + shots.slice(0, 3).map((x, i) => '<i onclick="tfCompare(\'' + e.id + '\',' + i + ')"><img class="shot-lazy" data-sid="' + esc(x.sid) + '"><u>' + esc(x.ins) + ' · ' + esc(x.tf) + '</u></i>').join('') + '<i class="cmp" onclick="tfCompare(\'' + e.id + '\')">⊞ porównaj</i></div>' : '')
+      + (e.note ? '<div class="t3-q">„' + esc(e.note) + '”</div>' : '') + '</div>'; });
+  if (!E.length) h += '<div class="t3-none">brak wpisu z tej sesji</div>';
+  h += '</div>';
+  const note = (R.n || {})[day + '_' + k] || '';
+  h += '<div class="t3-sec"><div class="t3-sl">NOTATKA / LEKCJA Z SESJI</div><textarea placeholder="co z tej sesji zostaje…" onchange="t3Note(\'' + day + '\',' + k + ',this.value)">' + esc(note) + '</textarea></div>';
+  h += '<div class="t3-btns"><span class="' + (k > 0 ? '' : 'off') + '" onclick="' + (k > 0 ? 't3Pick(\'' + day + '\',' + (k - 1) + ')' : '') + '">‹ S' + k + '</span><span class="g" onclick="t3NewSL(' + (k + 1) + ')">+ wpis do Session Log</span><span class="' + (k < len - 1 ? '' : 'off') + '" onclick="' + (k < len - 1 ? 't3Pick(\'' + day + '\',' + (k + 1) + ')' : '') + '">S' + (k + 2) + ' ›</span></div></div>';
+  return h;
+}
+function t3Board(R, P) {
+  const ses = t3D0Sessions(), mNow = P.k === 'd0' ? P.m : -1, today = t3TodayKey();
+  const tag = d => t3IsOpen(d) ? (d === today ? '<span class="t3-tg t">DZIŚ</span>' : '<span class="t3-tg o">ROZWINIĘTY</span>') : (d === today ? '<span class="t3-tg t">DZIŚ</span>' : '');
+  const sel = (d, k) => _t3Sel && _t3Sel.day === d && _t3Sel.k === k ? ' sel' : '';
+  let b = '<div class="d4-p t3-board"><div class="t3-hint"><span>▸ zwinięte = kropki · klik rozwija</span><span><b>▾ złota ramka</b> = dziś</span><span><i>▾ niebieska ramka</i> = rozwinięty kliknięciem</span><span>klik w sesję = <b>karta sesji</b></span></div>';
+  // D0
+  { const a = R.s.D0 || [], cnt = t3Count(a).n, op = t3IsOpen('D0'), cur = mNow >= 0 ? ses.find(x => mNow >= x.s && mNow < x.e) : null;
+    let mid;
+    if (!op) mid = '<div class="t3-dots d36">' + ses.map((x, k) => '<i class="' + (a[k] || '') + (P.k !== 'pre' && P.k !== 'd0' && !a[k] ? ' miss' : (P.k === 'd0' && x.e < mNow && !a[k] ? ' miss' : '')) + ' ' + ({ '✦': 'mh', '⚡': 'mz', '◆': 'mf' }[x.mk] || '') + '"></i>').join('') + '</div>';
+    else mid = '<div class="t3-sub">' + (cur ? 'TERAZ: S' + cur.n + (cur.mk ? ' ' + cur.mk : '') + ' · ' + t3Fm(cur.s) + '–' + t3Fm(cur.e) : '36 sesji · 3:33 → 3:39 · ✦ Święta Trójka · ⚡ 13 min · ◆ 23 min') + '</div>';
+    b += '<div class="t3-r' + (op ? ' open' + ('D0' === today ? '' : ' click') : '') + '"><div class="t3-rh" onclick="t3Exp(\'D0\')"><span class="t3-chev">▸</span><div class="t3-rl"><b>D0' + tag('D0') + '</b><small>CZ 31.12 · SYLWESTER</small></div>' + mid
+      + '<div><div class="t3-pb"><u style="width:' + (cnt / 36 * 100).toFixed(0) + '%"></u></div><div class="t3-pn">' + cnt + ' / 36</div></div></div>';
+    if (op) { const base = 3 * 60 + 33, span = ses[35].e - base, X = m => ((m - base) / span * 100);
+      let tl = '<div class="t3-tl">';
+      for (let hh = 4; hh <= 27; hh++) tl += '<span class="hr" style="left:' + X(hh * 60).toFixed(2) + '%"></span><span class="hl" style="left:' + (X(hh * 60) + .2).toFixed(2) + '%">' + (hh % 24) + '</span>';
+      ses.forEach(function (x, k) { const v = a[k] || ''; const miss = P.k === 'd0' ? (x.e < mNow && !v) : (P.k !== 'pre' && !v);
+        tl += '<i class="' + v + (miss ? ' miss' : '') + ' ' + ({ '✦': 'mh', '⚡': 'mz', '◆': 'mf' }[x.mk] || '') + (cur && cur.n === x.n ? ' now' : '') + sel('D0', k) + '" style="left:' + X(x.s).toFixed(2) + '%;width:' + (X(x.e) - X(x.s) - .15).toFixed(2) + '%" title="S' + x.n + ' · ' + t3Fm(x.s) + '–' + t3Fm(x.e) + '" onclick="t3Pick(\'D0\',' + k + ')">' + (x.mk || x.n) + '</i>'; });
+      tl += '<span class="mid" style="left:' + X(1440).toFixed(2) + '%"></span><span class="midl" style="left:' + (X(1440) + .4).toFixed(2) + '%">🎆 0:00</span>';
+      if (mNow >= base && mNow <= ses[35].e) tl += '<span class="nowl" style="left:' + X(mNow).toFixed(2) + '%"></span>';
+      tl += '</div>';
+      b += '<div class="t3-body"><div class="t3-tlw" id="t3Tlw">' + tl + '</div></div></div>'; }
+    else b += '</div>';
+  }
+  const DN = ['ND', 'PN', 'WT', 'ŚR', 'CZ', 'PT', 'SB'];
+  t3Days().forEach(function (iso, i) {
+    const q = t3Quota(i), a = R.s[iso] || [], d = new Date(iso + 'T12:00:00'), we = d.getDay() % 6 === 0, op = t3IsOpen(iso);
+    const past = P.k === 'done' || (P.k === 'day' && i < P.i), c = t3Count(a), isNow = P.k === 'day' && P.i === i;
+    const TS = t3TimedSess(iso), dm = isNow ? P.m : -1, curT = TS && dm >= 0 ? TS.find(x => dm >= x.s && dm < x.e) : null;
+    const nextK = isNow ? (TS ? (curT ? curT.n - 1 : -1) : (function () { for (let k = 0; k < q; k++) if (!a[k]) return k; return -1; })()) : -1;
+    const mkc = k => TS && TS[k] ? ({ '✦': ' mh', '⚡': ' mz', '◆': ' mf', '★': ' ms' }[TS[k].mk] || '') : '';
+    const missK = k => !a[k] && (past || (TS && isNow && TS[k] && TS[k].e < dm));
+    let mid;
+    if (!op) { let dd = ''; const W = Math.max(26, q); for (let k = 0; k < W; k++) dd += k < q ? '<i class="' + (a[k] || '') + (missK(k) ? ' miss' : '') + mkc(k) + '"></i>' : '<i class="x"></i>'; mid = '<div class="t3-dots" style="grid-template-columns:repeat(' + W + ',1fr);gap:' + (W > 26 ? 2 : 3) + 'px">' + dd + '</div>'; }
+    else if (TS) mid = '<div class="t3-sub">' + (curT ? 'TERAZ: S' + curT.n + (curT.mk ? ' ' + curT.mk : '') + ' · ' + t3Fm(curT.s) + '–' + t3Fm(curT.e) : q + (q % 10 >= 2 && q % 10 <= 4 && (q < 10 || q > 20) ? ' sesje' : ' sesji') + ' · ' + t3Fm(T3_CFG[iso].wake) + ' → ' + t3Fm(TS[TS.length - 1].e) + (T3_CFG[iso].tag ? ' · ★★★ ostatni etap · 33 · 23 · 13' : ' · ✦ Święta Trójka' + (TS.some(x => x.mk === '⚡') ? ' · ⚡ 13 min' : '') + (TS.some(x => x.mk === '◆') ? ' · ◆ 23 min' : ''))) + '</div>';
+    else mid = '<div class="t3-sub">' + (isNow ? 'norma ' + q + (nextK >= 0 ? ' · następna: S' + (nextK + 1) : ' · norma zrobiona ✓') : c.ok + ' ✓ · ' + c.wait + ' niebieskich · ' + c.bad + ' złamanych' + (past ? ' · ' + (q - c.n) + ' pominiętych' : '')) + '</div>';
+    b += '<div class="t3-r' + (op ? ' open' + (iso === today ? '' : ' click') : '') + (we ? ' we' : '') + '"><div class="t3-rh" onclick="t3Exp(\'' + iso + '\')"><span class="t3-chev">▸</span><div class="t3-rl"><b>D' + (i + 1) + (T3_CFG[iso] && T3_CFG[iso].tag ? ' <i style="color:#ffd23f;font-style:normal">' + T3_CFG[iso].tag + '</i>' : '') + tag(iso) + '</b><small>' + DN[d.getDay()] + ' ' + (i + 1) + '.01</small></div>' + mid
+      + '<div><div class="t3-pb"><u style="width:' + Math.min(100, c.n / q * 100).toFixed(0) + '%"></u></div><div class="t3-pn">' + c.n + ' / ' + q + '</div></div></div>';
+    if (op && TS) { const base = T3_CFG[iso].wake, span = TS[TS.length - 1].e - base, X = m => ((m - base) / span * 100);
+      let tl = '<div class="t3-tl">';
+      for (let hh = Math.ceil(base / 60); hh * 60 <= TS[TS.length - 1].e; hh++) tl += '<span class="hr" style="left:' + X(hh * 60).toFixed(2) + '%"></span><span class="hl" style="left:' + (X(hh * 60) + .2).toFixed(2) + '%">' + (hh % 24) + '</span>';
+      TS.forEach(function (x, k) { const v = a[k] || '';
+        tl += '<i class="' + v + (missK(k) ? ' miss' : '') + mkc(k) + (curT && curT.n === x.n ? ' now' : '') + sel(iso, k) + '" style="left:' + X(x.s).toFixed(2) + '%;width:' + (X(x.e) - X(x.s) - .15).toFixed(2) + '%" title="S' + x.n + ' · ' + t3Fm(x.s) + '–' + t3Fm(x.e) + '" onclick="t3Pick(\'' + iso + '\',' + k + ')">' + (x.mk || x.n) + '</i>'; });
+      if (TS[TS.length - 1].e > 1440) tl += '<span class="mid" style="left:' + X(1440).toFixed(2) + '%"></span><span class="midl" style="left:' + (X(1440) + .4).toFixed(2) + '%">0:00 · ' + (i + 2) + '.01</span>';
+      if (dm >= base && dm <= TS[TS.length - 1].e) tl += '<span class="nowl" style="left:' + X(dm).toFixed(2) + '%"></span>';
+      tl += '</div>';
+      b += '<div class="t3-body"><div class="t3-tlw">' + tl + '</div></div></div>'; }
+    else if (op) { let t = ''; for (let k = 0; k < q; k++) { const v = a[k] || ''; t += '<i class="' + v + (past && !v ? ' miss' : '') + (k === nextK ? ' now' : '') + sel(iso, k) + '" onclick="t3Pick(\'' + iso + '\',' + k + ')">S' + (k + 1) + '</i>'; }
+      b += '<div class="t3-body"><div class="t3-tiles">' + t + '</div></div></div>'; }
+    else b += '</div>';
+  });
+  return b + '</div>';
+}
+t3Render = window.t3Render = function () {
+  const root = document.getElementById('t3Root'); if (!root) return;
+  const R = t3Load(), ST = t3Stats(R), P = t3Phase(), now = new Date();
+  const ses = t3D0Sessions(), mNow = P.k === 'd0' ? P.m : -1, curS = mNow >= 0 ? ses.find(x => mNow >= x.s && mNow < x.e) : null;
+  let cd = '', cs = '';
+  if (P.k === 'pre') { const ms = new Date(T3.START) - now; cd = '<b>' + Math.floor(ms / 864e5) + '</b><i>d</i> <b>' + Math.floor(ms % 864e5 / 36e5) + '</b><i>h</i> <b>' + Math.floor(ms % 36e5 / 6e4) + '</b><i>min</i>'; cs = 'do DNIA 0 · CZ 31.12 · pobudka 3:33'; }
+  else if (P.k === 'd0') { cd = '<b>DZIEŃ 0</b>'; cs = curS ? 'TERAZ: S' + curS.n + (curS.mk ? ' ' + curS.mk : '') + ' · ' + t3Fm(curS.s) + '–' + t3Fm(curS.e) : 'przerwa / rytuał'; }
+  else if (P.k === 'day') { const TS = t3TimedSess(P.iso), cur = TS ? TS.find(x => P.m >= x.s && P.m < x.e) : null;
+    cd = '<b>DZIEŃ ' + (P.i + 1) + (T3_CFG[P.iso].tag ? ' ' + T3_CFG[P.iso].tag : '') + '</b><i> / 4</i>'; cs = cur ? 'TERAZ: S' + cur.n + (cur.mk ? ' ' + cur.mk : '') + ' · ' + t3Fm(cur.s) + '–' + t3Fm(cur.e) : (TS ? (P.m < T3_CFG[P.iso].wake ? 'sen · pobudka ' + t3Fm(T3_CFG[P.iso].wake) : 'przerwa / rytuał · cel dnia ' + t3Quota(P.i)) : 'cel dnia ' + t3Quota(P.i)); }
+  else { cd = '<b>KONIEC</b>'; cs = 'Event zakończony'; }
+  const d0done = ST.d0.n;
+  let h = '<div class="t3-ban"><div><div class="t3-k">★ SYLWESTROWY EVENT · 31.12 → 4.01 · 5 DNI</div><div class="t3-t">114 <small>/ 5 DNI</small></div><div class="t3-s">D0 31.12 · 36 → D1 1.01 · 23 → D2 2.01 · 13 → D3 3.01 · 33 → D4 4.01 · ★★★ 9</div></div>'
+    + '<div><div class="t3-n">' + cd + '</div><div class="t3-cs">' + cs + '</div></div>'
+    + '<div class="t3-d0' + (P.k === 'd0' ? ' live' : '') + (d0done >= T3.D0N ? ' ok' : '') + '"><em>DZIEŃ 0</em><b>31.12</b><span>CZ · SYLWESTER</span><u>' + d0done + ' / 36</u></div></div>';
+  const done = ST.t.n, ev = d0done + done, left = T3.EV - ev;
+  const daysLeft = P.k === 'pre' || P.k === 'd0' ? 5 : (P.k === 'day' ? 4 - P.i : 0);
+  let norm = 0; if (P.k === 'day') { norm = T3.D0N; for (let i = 0; i < P.i; i++) norm += t3Quota(i); } else if (P.k === 'done') norm = T3.EV;
+  const today = P.k === 'day' ? t3Count(R.s[P.iso]).n : 0, todayQ = P.k === 'day' ? t3Quota(P.i) : T3.D0N;
+  const judged = ST.t.ok + ST.t.wait + ST.t.bad + ST.d0.ok + ST.d0.wait + ST.d0.bad, zg = judged ? Math.round((ST.t.ok + ST.t.wait + ST.d0.ok + ST.d0.wait) / judged * 100) : null;
+  const pc = n => (n / T3.EV * 100).toFixed(1) + '%';
+  h += '<div class="t3-hero"><div class="d4-p t3-big"><div class="d4-lb">▸ Sesje eventu</div><div class="n">' + ev + '<small> / 114</small></div><div class="t3-bar"><i style="width:' + pc(ev) + '"></i><u style="left:' + pc(36) + '"></u><u style="left:' + pc(59) + '"></u><u style="left:' + pc(72) + '"></u><u style="left:' + pc(105) + '"></u></div><div class="d4-s">D0 36 · D1 +23 = 59 · D2 +13 = 72 · D3 +33 = 105 · D4 ★★★ +9 = 114</div></div>'
+    + '<div class="d4-p"><div class="d4-lb">▸ Zostało</div><div class="n" style="color:var(--cyan)">' + left + '<small> sesji</small></div><div class="d4-s">' + daysLeft + ' ' + (daysLeft === 1 ? 'dzień' : 'dni') + ' eventu</div></div>'
+    + '<div class="d4-p"><div class="d4-lb">▸ Dziś</div><div class="n">' + (P.k === 'd0' || P.k === 'pre' ? d0done : today) + '<small> / ' + todayQ + '</small></div><div class="d4-s">' + (P.k === 'day' ? 'D' + (P.i + 1) + ' · norma dnia' : 'dzień 0 · plan poniżej') + '</div></div>'
+    + '<div class="d4-p"><div class="d4-lb">▸ Bilans / zgodność</div><div class="n" style="color:' + (ev - norm < 0 ? 'var(--red)' : 'var(--green)') + '">' + (ev - norm >= 0 ? '+' : '') + (ev - norm) + '</div><div class="d4-s">względem normy · zgodność ' + (zg == null ? '—' : zg + '%') + '</div></div></div>';
+  h += '<div class="t3-leg"><span><i class="lg ok"></i>z wejściem · zgodnie</span><span><i class="lg wait"></i>bez wejścia · zgodnie</span><span><i class="lg bad"></i>złamana zasada</span><span><i class="lg miss"></i>pominięta</span></div>';
+  const ms = [[36, 'D0 · Sylwester'], [59, 'D1 · Nowy Rok'], [72, 'D2 · 2.01'], [105, 'D3 · 3.01'], [114, 'META ★★★ · 4.01']];
+  const side = '<div class="d4-p t3-ms"><div class="d4-lb" style="color:var(--gold)">★ KAMIENIE</div>' + ms.map(m => '<div class="t3-m' + (ev >= m[0] ? ' hit' : '') + '"><b>' + m[0] + '</b><span>' + m[1] + '</span></div>').join('') + '</div>';
+  // plan dnia 0 (z v305) — wycinamy z poprzedniej funkcji przez osobny renderer
+  const keepScroll = window.scrollY;
+  root.innerHTML = h + '<div class="t3-main"><div>' + t3Board(R, P) + '</div><div class="t3-side">' + (_t3Sel ? t3CardHtml(R) : '') + side + '</div></div><div class="t3-plan" id="t3Plan"></div>'
+    + (_t3Sel ? '<div class="t3-scrim" onclick="t3Close()"></div>' : '');
+  try { t3PlanRender(R, P); } catch (e) {}
+  // telefon: karta sesji jako arkusz na dole — przeniesiona do <body>, bo panel ma transform
+  try { let ov = document.getElementById('t3Ov'); if (ov) ov.remove();
+    if (_t3Sel && window.innerWidth < 900) { const c = root.querySelector('#t3Card'), sc = root.querySelector('.t3-scrim');
+      ov = document.createElement('div'); ov.id = 't3Ov'; if (sc) ov.appendChild(sc); if (c) ov.appendChild(c); document.body.appendChild(ov); try { dcShotHydrate(ov); } catch (e) {} } } catch (e) {}
+  try { dcShotHydrate(root); } catch (e) {}
+  try { root.querySelectorAll('.t3-tlw').forEach(function (w) { if (w.scrollWidth > w.clientWidth) { const n = w.querySelector('.sel,.now,.nowl'); if (n) w.scrollLeft = Math.max(0, n.offsetLeft - w.clientWidth / 2); } }); } catch (e) {}
+  window.scrollTo(0, keepScroll);
+};
+// plan dnia 0 w stylu Execution Blocks (ten sam co w v305)
+let _t3PlanDay = null;
+function t3PlanDay(d) { _t3PlanDay = d; t3Render(); }
+function t3PlanRender(R, P) {
+  const el = document.getElementById('t3Plan'); if (!el) return;
+  const ds = t3Days(), day = _t3PlanDay || (P.k === 'day' ? P.iso : (P.k === 'done' ? ds[ds.length - 1] : 'D0'));
+  const mNow = day === 'D0' ? (P.k === 'd0' ? P.m : -1) : (P.k === 'day' && P.iso === day ? P.m : -1);
+  let pl = '<div class="t3-ptabs">' + ['D0'].concat(ds).map(function (d, i) { return '<span class="' + (day === d ? 'on' : '') + '" onclick="t3PlanDay(\'' + d + '\')">D' + i + ' · ' + (i === 0 ? '31.12' : i + '.01') + (T3_CFG[d] && T3_CFG[d].tag ? ' ' + T3_CFG[d].tag : '') + '</span>'; }).join('') + '</div>';
+  { const S = t3TimedSess(day), di = day === 'D0' ? 0 : ds.indexOf(day) + 1, tot = S.reduce((a, x) => a + x.d, 0), w = day === 'D0' ? 3 * 60 + 33 : T3_CFG[day].wake, n = S.length;
+    pl += '<div class="t3-plh"><span>PLAN DNIA ' + di + ' · ' + (di === 0 ? '31.12' : di + '.01') + ' · EXECUTION BLOCKS</span><i>' + n + ' ' + (n % 10 >= 2 && n % 10 <= 4 && (n < 10 || n > 20) ? 'sesje' : 'sesji') + ' · ' + Math.floor(tot / 60) + ' h ' + (tot % 60) + ' min · ' + t3Fm(w) + ' → ' + t3Fm(S[n - 1].e) + '</i></div>'; }
+  t3TimedBlocks(day).forEach(function (bl) {
+    const cfg = T3_TYPE[bl.type] || T3_TYPE.trading, act = mNow >= bl.s && mNow < bl.e;
+    const doneN = bl.tasks.filter((t, i) => R.tk[bl.id + '_' + i]).length, tot = bl.tasks.length, full = tot && doneN === tot;
+    const open = _t3Open[bl.id] != null ? _t3Open[bl.id] : act;
+    pl += '<div class="plan-block-card ' + (full ? 'bc-done' : act ? 'bc-active' : 'bc-future') + ' t3-' + bl.type + '" style="--pbc-accent:' + cfg[1] + '">'
+      + '<div class="pbc-head" onclick="t3Toggle(\'' + bl.id + '\')"><button class="pbc-check-btn ' + (full ? 'checked' : '') + '">' + (full ? '✓' : '○') + '</button>'
+      + '<div class="pbc-icon">' + cfg[0] + '</div><div class="pbc-info"><div class="pbc-title">' + bl.title + '</div><div class="pbc-meta"><span class="pbc-time">' + t3Fm(bl.s) + ' – ' + t3Fm(bl.e) + '</span>' + (bl.sess ? '<span class="pbc-sess">' + bl.sess + '</span>' : '') + '</div></div>'
+      + '<div class="pbc-badges"><span style="font-family:\'Share Tech Mono\',monospace;font-size:9px;letter-spacing:1px;color:' + (full ? 'var(--green)' : 'var(--dim2)') + '">' + doneN + '/' + tot + '</span>' + (full ? '<span class="pbc-badge-done">done</span>' : act ? '<span class="pbc-badge-active">active</span>' : '') + '</div>'
+      + '<div class="pbc-chevron ' + (open ? 'open' : '') + '">▾</div></div>'
+      + '<div class="pbc-body ' + (open ? 'open' : '') + '"><div class="pbc-body-inner">' + (bl.focus ? '<div class="pbc-focus">' + bl.focus + '</div>' : '') + '<div class="pbc-tasks">'
+      + bl.tasks.map(function (t, i) { const on = !!R.tk[bl.id + '_' + i];
+          return '<div class="pbc-task" style="cursor:pointer" onclick="t3Task(\'' + bl.id + '\',' + i + ')"><div class="pbc-task-time' + (on ? ' st-done' : '') + '">' + t.t + '</div>'
+            + '<div class="pbc-task-content" style="display:flex;align-items:flex-start;gap:8px"><span class="pbc-check-btn' + (on ? ' checked' : '') + '" style="flex-shrink:0;min-width:22px;min-height:22px;font-size:12px;' + (on ? '' : 'color:var(--red);') + '">' + (on ? '✓' : '✗') + '</span>'
+            + '<div style="' + (on ? 'opacity:.45;text-decoration:line-through' : '') + '"><div class="pbc-task-label">' + t.l + '</div></div></div></div>'; }).join('')
+      + '</div></div></div></div>';
+  });
+  el.innerHTML = pl;
+}
+window.t3PlanDay = t3PlanDay;
+window.t3Exp = t3Exp; window.t3Pick = t3Pick; window.t3Close = t3Close; window.t3Set = t3Set; window.t3Note = t3Note; window.t3NewSL = t3NewSL; window.t3SessN = t3SessN;
+</script>
+<script>
+/* ══ V309 · BRAMKA STARTU SYLWESTROWEGO EVENTU ══
+   31.12 kafel świeci — klik → „Czy masz na koncie handlowym 430 $?”.
+   TAK → event otwarty, poziom bez zmian. NIE → ile brakuje: każde rozpoczęte 100 $ = −1 poziom.
+   Bieżące podejście zamyka się w historii jako ⬇ BRAMKA EVENTU (pozycje zostają),
+   na niższym poziomie startuje nowe podejście (lvlNextAtt). Do potwierdzenia tablica eventu jest zablokowana.
+   Zapis: t333.gate = { at, ok, short, from, to } */
+const T3G = { MIN: 430, DAY: '2026-12-31' };
+function t3GateGet() { try { const x = dcLoad('t333', null) || {}; return x.gate || null; } catch (e) { return null; } }
+function t3GateOk() { return !!t3GateGet(); }
+function t3GateLive() { return t3IsoNow() >= T3G.DAY; }
+// cel spadku o k poziomów (C1-L01 = podłoga; L01 wyższego cyklu → ostatni poziom poprzedniego)
+function t3GateTarget(cycle, i, k) { let c = cycle, j = i;
+  for (let s = 0; s < k; s++) { if (j > 0) j--; else { const ci = LVL_CYC.indexOf(c); if (ci > 0) { c = LVL_CYC[ci - 1]; j = levelsData[c].length - 1; } } }
+  return { c: c, i: j }; }
+function t3GateCur() { try { if (!activeState || !activeState.cycle) return null; const i = lvlIdx(activeState.cycle, activeState.level); if (i < 0) return null;
+  const lvl = levelsData[activeState.cycle][i], A = lvlCurAtt(activeState.cycle, lvl.n), tr = getTradesForLevel(activeState.cycle, lvl.n, A) || [];
+  return { c: activeState.cycle, i: i, lbl: cycleLabel(activeState.cycle, lvl), att: A, n: tr.length, pos: lvl.pos || 13 }; } catch (e) { return null; } }
+function t3GateApply(k) {
+  if (_t3GPrev) { const c = t3GateCur(), T = c && k ? t3GateTarget(c.c, c.i, k) : null;
+    const msg = k === 0 ? '👁 PODGLĄD · TAK → event otwarty, ' + (c ? c.lbl + ' bez zmian' : 'poziom bez zmian')
+      : '👁 PODGLĄD · −' + k + ' poz. → ' + (c ? c.lbl + ' #' + c.att + ' → ' + cycleLabel(T.c, levelsData[T.c][T.i]) + ' #' + lvlNextAtt(T.c, T.i) : 'brak aktywnego poziomu');
+    if (typeof dcToast === 'function') dcToast(msg + ' · nic nie zapisano', 'toast-gold'); t3GateClose(); return; }
+  const cur = t3GateCur(), rec = { at: Date.now(), ok: k === 0, short: k, from: cur ? { lbl: cur.lbl, att: cur.att, n: cur.n } : null, to: null };
+  if (k > 0 && cur) {
+    const lvl = levelsData[cur.c][cur.i], key = getLevelKey(cur.c, cur.i), st = levelState[key] || {}, A = st.att || cur.att;
+    const G = lvlGates(cur.c, cur.i) || { n: cur.n, pnl: 0, wr: 0, metWr: false, metPnl: false };
+    const T = t3GateTarget(cur.c, cur.i, k), toLbl = cycleLabel(T.c, levelsData[T.c][T.i]);
+    const miss = ['BRAMKA EVENTU 31.12: brak ' + (k > 3 ? 'ponad 300' : k === 1 ? 'do 100' : ((k - 1) * 100) + '–' + (k * 100)) + ' $ do 430 $ → −' + k + ' poz.'];
+    const tr = getTradesForLevel(cur.c, lvl.n, A) || [];
+    const hr = { att: A, from: (tr[0] && (tr[0].date || tr[0]._day)) || null, to: Date.now(), n: G.n, pnl: +(+G.pnl || 0).toFixed(2), wr: G.wr, metWr: G.metWr, metPnl: G.metPnl, met: 0,
+      why: st.why || null, at: Date.now(), result: 'down', gate: k, toLvl: toLbl };
+    const hist = (st.hist || []).concat([hr]);
+    const same = T.c === cur.c && T.i === cur.i;
+    levelState[key] = { state: same ? 'active' : 'locked', completedAt: null, att: A, hist: hist, why: st.why || null };
+    // poziomy pomiędzy (już zaliczone) trzeba przejść jeszcze raz
+    if (!same) { let c = cur.c, j = cur.i; for (let s = 0; s < k; s++) { const t = t3GateTarget(c, j, 1); if (t.c === c && t.i === j) break; c = t.c; j = t.i; if (c === T.c && j === T.i) break; const kk = getLevelKey(c, j), sx = levelState[kk] || {}; levelState[kk] = Object.assign({}, sx, { state: 'locked' }); } }
+    lvlActivate(T.c, T.i, lvlNextAtt(T.c, T.i), { kind: 'down', from: cur.lbl, fromAtt: A, miss: miss, gate: k });
+    rec.to = { lbl: toLbl, att: activeState.att };
+    dcSave('levelState', levelState); dcSave('activeState', activeState);
+    LVL_CYC.forEach(function (c) { try { buildLevels(c); buildPathway(c); } catch (e) {} });
+    try { updateActiveStateBars(); } catch (e) {}
+  } else if (cur) rec.to = { lbl: cur.lbl, att: cur.att };
+  const x = dcLoad('t333', null) || {}; x.gate = rec; dcSave('t333', x);
+  if (typeof dcToast === 'function') dcToast(k === 0 ? '✓ BRAMKA ZALICZONA · 430 $ · Sylwestrowy Event otwarty' : '⬇ BRAMKA EVENTU · −' + k + ' poz. → ' + (rec.to ? rec.to.lbl + ', podejście #' + rec.to.att : '') + ' · event otwarty', k === 0 ? 'toast-green' : 'toast-red');
+  t3GateClose(); t3Render();
+}
+let _t3GK = 1, _t3GPrev = false;
+// V310: 👁 podgląd bramki — działa każdego dnia, nic nie zapisuje
+function t3GatePeek() { _t3GPrev = true; _t3GK = 1; t3GateOpen(); }
+function t3GateOpen(step) {
+  if (!t3GateLive() && !_t3GPrev) { if (typeof dcToast === 'function') dcToast('🔒 Bramka otworzy się 31.12', 'toast-gold'); return; }
+  let ov = document.getElementById('t3Gate'); if (!ov) { ov = document.createElement('div'); ov.id = 't3Gate'; document.body.appendChild(ov); }
+  const cur = t3GateCur(), lvlTxt = cur ? cur.lbl + ' · podejście #' + cur.att + ' · ' + cur.n + '/' + cur.pos + ' pozycji' : 'brak aktywnego poziomu';
+  let h = '<div class="t3g-scrim" onclick="t3GateClose()"></div><div class="t3g-m' + (_t3GPrev ? ' prev' : '') + '">' + (_t3GPrev ? '<div class="t3g-pv">👁 PODGLĄD · nic nie zostanie zapisane · poziom się nie zmieni</div>' : '');
+  if (step !== 'no') {
+    h += '<div class="t3g-k">BRAMKA STARTU · SYLWESTROWY EVENT</div><div class="t3g-h">Czy masz na koncie handlowym</div><div class="t3g-big">430 $</div>'
+      + '<div class="t3g-note">Więcej nie wchodzi — nadwyżkę przenieś na spot przed startem.<br>Aktywny poziom: <b>' + lvlTxt + '</b></div>'
+      + '<div class="t3g-btns"><span class="y" onclick="t3GateApply(0)">✓ TAK — START</span><span class="n" onclick="t3GateOpen(\'no\')">✗ NIE</span></div>';
+  } else {
+    const opts = [[1, 'do 100 $', '330–429 $'], [2, '100–200 $', '230–329 $'], [3, '200–300 $', '130–229 $'], [4, 'ponad 300 $', 'poniżej 130 $']];
+    const T = cur ? t3GateTarget(cur.c, cur.i, _t3GK) : null, toLbl = T ? cycleLabel(T.c, levelsData[T.c][T.i]) : '—', nAtt = T ? lvlNextAtt(T.c, T.i) : null;
+    const same = T && cur && T.c === cur.c && T.i === cur.i;
+    h += '<div class="t3g-k">KARA BRAMKI · każde rozpoczęte 100 $ = −1 poziom</div><div class="t3g-h">Ile brakuje do 430 $?</div>'
+      + opts.map(o => '<div class="t3g-o' + (o[0] === _t3GK ? ' sel' : '') + '" onclick="_t3GK=' + o[0] + ';t3GateOpen(\'no\')"><span>' + o[1] + ' <i>(' + o[2] + ')</i></span><b>−' + o[0] + ' ' + (o[0] === 1 ? 'poziom' : 'poziomy') + '</b></div>').join('')
+      + '<div class="t3g-res">' + (cur ? '⬇ ' + cur.lbl + ' #' + cur.att + ' zamknięte · <b>BRAMKA EVENTU</b> (' + cur.n + '/' + cur.pos + ' pozycji zostaje w historii)<br>→ start eventu na <b>' + toLbl + ' · podejście #' + nAtt + '</b>' + (same ? '<br><small>niżej nie ma — powtarzasz poziom od nowego podejścia</small>' : '') : 'brak aktywnego poziomu — zapisze się tylko wynik bramki') + '</div>'
+      + '<div class="t3g-btns"><span class="n" onclick="t3GateOpen()">‹ wróć</span><span class="r" onclick="t3GateApply(_t3GK)">POTWIERDŹ I OTWÓRZ</span></div>';
+  }
+  ov.innerHTML = h + '</div>';
+}
+function t3GateClose() { _t3GPrev = false; const ov = document.getElementById('t3Gate'); if (ov) ov.remove(); }
+function t3GateNag() { if (typeof dcToast === 'function') dcToast('🔒 Najpierw otwórz event — bramka 430 $' + (t3GateLive() ? '' : ' (od 31.12)'), 'toast-gold'); const g = document.querySelector('.t3g-tile'); if (g) { g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); } }
+// blokada tablicy do potwierdzenia bramki
+['t3Tap', 't3Set', 't3Task', 't3Pick'].forEach(function (nm) { const o = window[nm]; if (typeof o !== 'function') return;
+  const f = function () { if (!t3GateOk()) return t3GateNag(); return o.apply(this, arguments); };
+  window[nm] = f; try { eval(nm + ' = f'); } catch (e) {} });
+(function () { const base = window.t3Render;
+  t3Render = window.t3Render = function () { base.apply(this, arguments);
+    const root = document.getElementById('t3Root'); if (!root) return; const g = t3GateGet(); let h;
+    const fmt = ts => { const d = new Date(ts); return d.getDate() + '.' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+    if (g) h = '<div class="t3g-done ' + (g.ok ? 'ok' : 'bad') + '">' + (g.ok ? '✓ BRAMKA ZALICZONA · ' + fmt(g.at) + ' · 430 $ · ' + (g.to ? g.to.lbl + ' bez zmian' : 'event otwarty')
+      : '⬇ BRAMKA EVENTU · ' + fmt(g.at) + ' · brakowało ' + (g.short > 3 ? 'ponad 300' : g.short === 1 ? 'do 100' : ((g.short - 1) * 100) + '–' + (g.short * 100)) + ' $ · −' + g.short + ' poz.' + (g.from && g.to ? ' · ' + g.from.lbl + ' #' + g.from.att + ' → ' + g.to.lbl + ' #' + g.to.att : '')) + '<span class="t3g-eye sm" title="podgląd bramki" onclick="t3GatePeek()">👁</span></div>';
+    else h = '<div class="t3g-tile' + (t3GateLive() ? ' live' : '') + '" onclick="t3GateOpen()"><div class="ic">🔒</div><div><div class="t3g-k">★ SYLWESTROWY EVENT · BRAMKA STARTU · 31.12</div><div class="t3g-tt">OTWÓRZ EVENT</div><div class="t3g-s">warunek: 430 $ na koncie handlowym · nadwyżka idzie na spot</div></div><div class="go">' + (t3GateLive() ? 'OTWÓRZ ▸' : 'od 31.12') + '</div><span class="t3g-eye" title="podgląd bramki — nic nie zapisuje" onclick="event.stopPropagation();t3GatePeek()">👁</span></div>'
+      + '<div class="t3g-lock">🔒 kratki D0–D4 i plan dnia odblokują się po potwierdzeniu bramki</div>';
+    root.insertAdjacentHTML('afterbegin', h); };
+})();
+window.t3GateOpen = t3GateOpen; window.t3GatePeek = t3GatePeek; window.t3GateApply = t3GateApply; window.t3GateClose = t3GateClose;
+</script>
+<style>
+/* ══ V309 · BRAMKA EVENTU ══ */
+.t3g-tile{display:flex;align-items:center;gap:16px;margin:0 0 6px;padding:16px 18px;border:1px solid rgba(255,226,122,.35);border-radius:12px;background:#0d0c08;cursor:pointer;opacity:.6}
+.t3g-tile.live{opacity:1;border-color:#ffe27a;background:radial-gradient(120% 160% at 0% 0%,rgba(255,200,0,.22),transparent 60%),#0d0c08;animation:t3gPulse 1.8s ease-in-out infinite}
+@keyframes t3gPulse{0%,100%{box-shadow:0 0 0 1px rgba(255,226,122,.3),0 0 18px rgba(255,200,0,.25)}50%{box-shadow:0 0 0 1px rgba(255,226,122,.7),0 0 42px rgba(255,200,0,.6)}}
+.t3g-tile.shake{animation:t3gShake .4s}@keyframes t3gShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.t3g-tile .ic{font-size:30px;filter:drop-shadow(0 0 8px #ffd23f)}
+.t3g-k{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2.5px;color:var(--gold)}
+.t3g-tt{font-family:'Orbitron',monospace;font-size:20px;letter-spacing:3px;color:#ffe27a;text-shadow:0 0 12px rgba(255,200,0,.6);margin:3px 0}
+.t3g-s{font-family:'Share Tech Mono',monospace;font-size:10px;color:#c8b47a}
+.t3g-tile .go{margin-left:auto;padding:11px 16px;border-radius:8px;background:#ffd23f;color:#1a1400;font-family:'Share Tech Mono',monospace;font-weight:700;letter-spacing:2px;font-size:11px;white-space:nowrap}
+.t3g-eye{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;border:1px solid rgba(0,200,240,.5);background:rgba(0,200,240,.08);font-size:18px;cursor:pointer;opacity:1}
+.t3g-tile:not(.live){opacity:1}.t3g-tile:not(.live)>div,.t3g-tile:not(.live) .go{opacity:.6}
+@media(max-width:700px){.t3g-tile{flex-wrap:wrap;gap:12px}.t3g-tile>div:nth-child(2){flex:1 1 calc(100% - 60px);min-width:0}.t3g-tile .go{margin-left:0;flex:1;text-align:center}.t3g-tt{font-size:17px}}
+.t3g-eye.sm{display:inline-flex;width:26px;height:22px;font-size:13px;margin-left:10px;vertical-align:middle}
+.t3g-done{display:flex;align-items:center;justify-content:space-between}
+#t3Gate .t3g-m.prev{border-color:var(--cyan);box-shadow:0 0 30px rgba(0,200,240,.25)}
+.t3g-pv{margin:-4px 0 10px;padding:6px 10px;border-radius:6px;background:rgba(0,200,240,.1);border:1px dashed var(--cyan);font-family:'Share Tech Mono',monospace;font-size:9.5px;letter-spacing:1px;color:#8feaff}
+.t3g-tile:not(.live) .go{background:transparent;border:1px solid #5a4a1a;color:#8a7a4a}
+.t3g-lock{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--dim2);letter-spacing:1px;margin:0 0 12px}
+.t3g-done{margin:0 0 12px;padding:10px 14px;border-radius:8px;font-family:'Share Tech Mono',monospace;font-size:10.5px;letter-spacing:1px}
+.t3g-done.ok{border:1px solid var(--green);background:rgba(0,232,122,.07);color:#7fffc0}.t3g-done.bad{border:1px solid var(--red);background:rgba(255,58,92,.08);color:#ffc2cd}
+#t3Gate .t3g-scrim{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99990}
+#t3Gate .t3g-m{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 24px));max-height:90vh;overflow:auto;z-index:99991;background:#0a0d14;border:1px solid rgba(255,226,122,.55);border-radius:12px;padding:18px;box-shadow:0 10px 50px rgba(0,0,0,.7)}
+.t3g-h{font-family:'Orbitron',monospace;font-size:14px;letter-spacing:1.5px;color:#fff;margin:8px 0}
+.t3g-big{font-family:'Orbitron',monospace;font-size:40px;color:#ffe27a;text-align:center;margin:8px 0;text-shadow:0 0 16px rgba(255,200,0,.5)}
+.t3g-note{font-family:'Share Tech Mono',monospace;font-size:10px;line-height:1.6;color:#8fa0b0;border-left:2px solid var(--gold);padding-left:10px;margin:10px 0}.t3g-note b{color:#fff;font-weight:400}
+.t3g-btns{display:flex;gap:10px;margin-top:14px}.t3g-btns span{flex:1;text-align:center;padding:12px;border-radius:8px;font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:2px;font-weight:700;cursor:pointer}
+.t3g-btns .y{background:#00e87a;color:#032}.t3g-btns .n{border:1px solid #ff3a5c;color:#ff9aac}.t3g-btns .r{background:#ff3a5c;color:#fff}
+.t3g-o{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #233140;border-radius:8px;margin:6px 0;font-family:'Share Tech Mono',monospace;font-size:11px;color:#c8dcf0;cursor:pointer}.t3g-o i{color:#5a6a8a}.t3g-o b{color:#ff6b84;white-space:nowrap}
+.t3g-o.sel{border-color:#ff3a5c;background:rgba(255,58,92,.08)}
+.t3g-res{margin-top:10px;padding:10px;border-radius:8px;background:rgba(255,58,92,.1);border:1px solid rgba(255,58,92,.5);font-family:'Share Tech Mono',monospace;font-size:10.5px;color:#ffc2cd;line-height:1.6}.t3g-res small{color:#8fa0b0}
+</style>
+<style>
+/* ══ V306 · TABLICA A + KARTA SESJI ══ */
+.t3-hint{display:flex;flex-wrap:wrap;gap:14px;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--dim2);margin-bottom:8px}.t3-hint b{color:#ffe27a;font-weight:400}.t3-hint i{font-style:normal;color:var(--cyan)}
+.t3-leg .lg{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #233140}.lg.ok{background:var(--green);border-color:var(--green)}.lg.wait{background:#00d4ff55;border-color:var(--cyan)}.lg.bad{background:var(--red);border-color:var(--red)}.lg.miss{background:repeating-linear-gradient(45deg,#2a3440 0 2px,transparent 2px 4px)}
+.t3-r{border-radius:8px;margin-bottom:3px}
+.t3-rh{display:grid;grid-template-columns:16px 86px 1fr 96px;gap:10px;align-items:center;padding:7px 6px;cursor:pointer}
+.t3-r:not(.open) .t3-rh:hover{background:rgba(255,255,255,.035);border-radius:8px}
+.t3-chev{font-size:11px;color:var(--dim2);transition:transform .2s}.t3-r.open .t3-chev{transform:rotate(90deg);color:#ffe27a}.t3-r.open.click .t3-chev{color:var(--cyan)}
+.t3-rl b{font-family:'Orbitron',monospace;font-size:12px;color:#ffe27a;white-space:nowrap}.t3-rl small{display:block;font-family:'Share Tech Mono',monospace;font-size:8.5px;color:var(--dim)}.t3-r.we .t3-rl small{color:var(--violet,#aa78ff)}
+.t3-tg{font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:1.2px;padding:1px 6px;border-radius:8px;margin-left:6px;vertical-align:2px}.t3-tg.t{background:#ffe27a;color:#111}.t3-tg.o{border:1px solid var(--cyan);color:var(--cyan)}
+.t3-r.open{background:rgba(255,200,0,.05);outline:1px solid rgba(255,200,0,.55);box-shadow:0 0 16px rgba(255,200,0,.1);margin:6px 0}
+.t3-r.open.click{background:rgba(0,212,255,.04);outline-color:rgba(0,212,255,.5);box-shadow:0 0 16px rgba(0,212,255,.08)}
+.t3-dots{display:grid;grid-template-columns:repeat(26,1fr);gap:3px}.t3-dots.d36{grid-template-columns:repeat(36,1fr);gap:2px}
+.t3-dots i{aspect-ratio:1;border-radius:50%;border:1px solid #233140;max-height:12px}.t3-dots i.x{border-color:transparent}
+.t3-dots i.ok{background:var(--green);border-color:var(--green);box-shadow:0 0 5px rgba(0,232,122,.45)}.t3-dots i.wait{background:#00d4ff55;border-color:var(--cyan)}.t3-dots i.bad{background:var(--red);border-color:var(--red)}.t3-dots i.miss{background:repeating-linear-gradient(45deg,#2a3440 0 2px,transparent 2px 4px)}
+.t3-dots i.ms{border-color:rgba(255,210,63,.8)}.t3-tl i.ms{border-color:#ffd23f;color:#ffd23f;background:rgba(255,210,63,.1)}.t3-tl i.ok.ms{color:#032}
+.t3-dots i.mh{border-color:rgba(255,226,122,.6)}.t3-dots i.mz{border-color:rgba(255,58,92,.6)}.t3-dots i.mf{border-color:rgba(170,120,255,.7)}
+.t3-sub{font-family:'Share Tech Mono',monospace;font-size:10px;color:#9ab}
+.t3-pb{height:6px;background:#121b24;border-radius:3px;overflow:hidden}.t3-pb u{display:block;height:100%;background:linear-gradient(90deg,#00e87a,#ffe27a)}.t3-pn{font-family:'Share Tech Mono',monospace;font-size:10px;color:#9ab;margin-top:3px;text-align:right}
+.t3-body{padding:2px 8px 10px 30px}
+.t3-tl{position:relative;height:72px;border-radius:8px;background:#060a0e;border:1px solid #1a2631;overflow:hidden}
+.t3-tl i{position:absolute;top:16px;height:34px;border-radius:4px;border:1px solid rgba(0,232,122,.45);background:rgba(0,232,122,.1);font-style:normal;font-family:'Share Tech Mono',monospace;font-size:8px;color:#7fffc0;text-align:center;line-height:34px;overflow:hidden;cursor:pointer}
+.t3-tl i.ok{background:var(--green);color:#032}.t3-tl i.bad{background:var(--red);border-color:var(--red);color:#fff}.t3-tl i.wait{background:#00d4ff55;border-color:var(--cyan);color:#fff}.t3-tl i.miss{background:repeating-linear-gradient(45deg,#1a242e 0 3px,transparent 3px 6px);color:#4c5b6a}
+.t3-tl i.mh{border-color:#ffe27a;color:#ffe27a}.t3-tl i.mz{border-color:var(--red);color:#ff9aac}.t3-tl i.mf{border-color:#aa78ff;color:#d6c2ff}
+.t3-tl i.ok.mh{color:#032}.t3-tl i.now{outline:2px solid #ffe27a;box-shadow:0 0 14px rgba(255,200,0,.7)}.t3-tl i.sel{outline:2px solid var(--cyan);box-shadow:0 0 16px rgba(0,212,255,.8);z-index:2}
+.t3-tl .hr{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.06)}.t3-tl .hl{position:absolute;bottom:2px;font-family:'Share Tech Mono',monospace;font-size:8px;color:#4c5b6a}
+.t3-tl .mid{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(#ff5fa2,#ffe27a)}.t3-tl .midl{position:absolute;top:2px;font-family:'Share Tech Mono',monospace;font-size:8px;color:#ffe27a}
+.t3-tl .nowl{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #fff}
+.t3-tiles{display:grid;grid-template-columns:repeat(13,1fr);gap:5px}
+.t3-tiles i{height:36px;border-radius:6px;border:1px solid #233140;background:#0a1118;font-style:normal;font-family:'Share Tech Mono',monospace;display:flex;align-items:center;justify-content:center;font-size:10px;color:#8fa0b0;cursor:pointer}
+.t3-tiles i.ok{background:#00e87a22;border-color:var(--green);color:#7fffc0}.t3-tiles i.wait{background:#00d4ff22;border-color:var(--cyan);color:#8feaff}.t3-tiles i.bad{background:#ff3a5c33;border-color:var(--red);color:#ffb1bf}.t3-tiles i.miss{background:repeating-linear-gradient(45deg,#16202a 0 3px,transparent 3px 6px);color:#4c5b6a}
+.t3-tiles i.now{border:2px solid #ffe27a;box-shadow:0 0 10px rgba(255,200,0,.55);color:#ffe27a}.t3-tiles i.sel{outline:2px solid var(--cyan);box-shadow:0 0 14px rgba(0,212,255,.7)}
+.t3-main{grid-template-columns:1fr 360px}
+.t3-side{display:flex;flex-direction:column;gap:12px;position:sticky;top:80px}
+.t3-card{border:1px solid rgba(0,212,255,.55);border-radius:12px;background:linear-gradient(180deg,#0b1620,#070b10);box-shadow:0 0 24px rgba(0,212,255,.12);padding:14px;max-height:calc(100vh - 110px);overflow:auto}
+.t3-ch{display:flex;justify-content:space-between;align-items:flex-start}.t3-ck{font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:2px;color:var(--cyan)}.t3-cx{color:var(--dim);cursor:pointer;font-size:16px;padding:2px 6px}
+.t3-cn{font-family:'Orbitron',monospace;font-size:28px;color:#ffe27a;letter-spacing:2px;margin:4px 0;text-shadow:0 0 14px rgba(255,200,0,.4)}.t3-cn i{font-style:normal}
+.t3-cm{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:#9ab;letter-spacing:1px}.t3-cm b{color:#ffe27a;font-weight:400}
+.t3-sec{margin-top:12px;border-top:1px dashed #1d2a36;padding-top:9px}.t3-sl{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--dim2);margin-bottom:6px}
+.t3-rate{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.t3-rate span{border:1px solid #233140;border-radius:8px;padding:7px 4px;text-align:center;font-family:'Share Tech Mono',monospace;font-size:8.5px;color:#9ab;cursor:pointer;line-height:1.4}
+.t3-rate span.ok{border-color:rgba(0,232,122,.4)}.t3-rate span.wait{border-color:rgba(0,212,255,.4)}.t3-rate span.bad{border-color:rgba(255,58,92,.4)}
+.t3-rate span.ok.on{background:#00e87a22;border-color:var(--green);color:#7fffc0;box-shadow:0 0 10px rgba(0,232,122,.25)}.t3-rate span.wait.on{background:#00d4ff22;border-color:var(--cyan);color:#8feaff}.t3-rate span.bad.on{background:#ff3a5c33;border-color:var(--red);color:#ffb1bf}
+.t3-pos{display:grid;grid-template-columns:1fr auto;gap:3px;padding:7px 9px;border:1px solid #1d2a36;border-left:3px solid var(--green);border-radius:6px;margin-bottom:5px;font-family:'Share Tech Mono',monospace;font-size:9.5px;color:#9ab}
+.t3-pos.l{border-left-color:var(--red)}.t3-pos.op{border-left-color:var(--gold)}.t3-pos b{font-family:'Orbitron',monospace;font-size:11px;color:#fff}.t3-pos em{font-style:normal;color:var(--red)}.t3-pos s{text-decoration:none;color:var(--red)}
+.t3-pos .r{font-family:'Orbitron',monospace;font-size:12px;color:var(--green);text-align:right}.t3-pos.l .r{color:var(--red)}.t3-pos.op .r{color:var(--gold)}.t3-pos small{grid-column:1/3;color:var(--dim2);font-size:8.5px}
+.t3-none{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--dim2);margin:2px 0}
+.t3-sle{border:1px solid #1d2a36;border-radius:6px;padding:7px 9px;font-family:'Share Tech Mono',monospace;font-size:9.5px;color:#9ab;margin-bottom:5px}.t3-sle b{color:#ffe27a;font-weight:400}
+.t3-chips span{display:inline-block;font-size:8.5px;padding:2px 6px;border-radius:9px;border:1px solid rgba(160,175,255,.45);color:#cfd6ff;margin:3px 3px 0 0}
+.t3-thumbs{display:flex;gap:5px;margin-top:6px}.t3-thumbs i{position:relative;width:72px;height:46px;border-radius:5px;border:1px solid #233140;overflow:hidden;cursor:pointer;font-style:normal;background:#0a1218}
+.t3-thumbs i img{width:100%;height:100%;object-fit:cover}.t3-thumbs i u{position:absolute;left:2px;bottom:2px;text-decoration:none;font-size:7.5px;color:var(--cyan);background:rgba(5,8,10,.8);padding:0 3px;border-radius:2px}
+.t3-thumbs i.cmp{display:flex;align-items:center;justify-content:center;font-size:8.5px;color:var(--cyan)}
+.t3-q{margin-top:5px;color:var(--dim)}
+.t3-card textarea{width:100%;box-sizing:border-box;min-height:52px;background:#060a0e;border:1px solid #1d2a36;border-radius:6px;color:#cfe;font-family:'Share Tech Mono',monospace;font-size:10px;padding:7px;resize:vertical}
+.t3-btns{display:flex;gap:5px;margin-top:10px}.t3-btns span{flex:1;text-align:center;border:1px solid #233140;border-radius:8px;padding:8px 4px;font-family:'Share Tech Mono',monospace;font-size:9px;color:#9ab;cursor:pointer}.t3-btns span.g{border-color:#ffe27a;color:#ffe27a}.t3-btns span.off{opacity:.3;pointer-events:none}
+.t3-scrim{display:none}
+.t3-main>div,.t3-board,.t3-r,.t3-body,.t3-rh>*{min-width:0}
+#t3Ov .t3-card{position:fixed;left:8px;right:8px;bottom:8px;z-index:99991;max-height:78vh}
+#t3Ov .t3-scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99990}
+@media(max-width:900px){
+  .t3-main{grid-template-columns:1fr}.t3-side{position:static}
+  .t3-card{position:fixed;left:8px;right:8px;bottom:8px;z-index:9000;max-height:78vh}
+  .t3-scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:8999}
+  .t3-rh{grid-template-columns:14px 64px 1fr 62px;gap:6px}
+  .t3-body{padding-left:6px}.t3-tiles{gap:3px}.t3-tiles i{height:30px;font-size:8.5px}
+  .t3-tlw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}.t3-tl{min-width:1150px;height:66px}.t3-tl i{height:30px;font-size:8px;line-height:30px}
+  .t3-dots{gap:2px}.t3-dots.d36{gap:1px}
+}
 </style>
 </body>
 </html>
