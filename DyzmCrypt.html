@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v310 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v311 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v310 · EXECUTION OS</div>
+    <div class="splash-ver">v311 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v310</div>
+      <div class="sb-logo-sub">EXECUTION OS · v311</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -7549,11 +7549,11 @@ body.os-lockdown #workspace::before {
         </span>
         <span class="sb-label">Sylwestrowy Event</span>
       </div>
-      <div class="sb-item" onclick="navTo('droga',this)" data-tooltip="Droga 280" data-tier="secondary" data-rail="1">
+      <div class="sb-item" onclick="navTo('droga',this)" data-tooltip="Droga 117" data-tier="secondary" data-rail="1">
         <span class="sb-icon">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="3.4" height="3.4" fill="currentColor"/><rect x="6.3" y="1.5" width="3.4" height="3.4" fill="currentColor"/><rect x="11.1" y="1.5" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="1.5" y="6.3" width="3.4" height="3.4" fill="currentColor"/><rect x="6.3" y="6.3" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="11.1" y="6.3" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="1.5" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="6.3" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/><rect x="11.1" y="11.1" width="3.4" height="3.4" stroke="currentColor" stroke-width="1"/></svg>
         </span>
-        <span class="sb-label">Droga 280</span>
+        <span class="sb-label">Droga 117</span>
       </div>
 
       <div class="sb-item" onclick="navTo('analityka',this)" data-tooltip="Analityka" data-tier="secondary">
@@ -8083,7 +8083,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v310';
+window.DC_VERSION = 'v311';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -17170,7 +17170,7 @@ body.dc-phone #panel-bieganie .rn-rq{font-size:9px;padding:4px 9px;}
   </div>
 </div>
 
-<!-- V293 · DROGA 280 — start 10.12 od sesji 7 (14:13): 7 + 21 dni × 13 = 280 -->
+<!-- V311 · DROGA 117 — restart od L01: 21.12 → 29.12 · 9 dni × 13 = 117 · 30.12 wolne · 31.12 Sylwestrowy Event -->
 <div class="panel tier-secondary" id="panel-test333">
   <div class="ph">
     <div class="ph-icon" style="color:#ffe27a">★</div>
@@ -17186,8 +17186,8 @@ body.dc-phone #panel-bieganie .rn-rq{font-size:9px;padding:4px 9px;}
   <div class="ph">
     <div class="ph-icon">▦</div>
     <div>
-      <div class="ph-title">Droga 280</div>
-      <div class="ph-sub">START 10.12 · 14:13 (SESJA 7) · 7 DNI W TYGODNIU · 13 SESJI DZIENNIE · → 31.12</div>
+      <div class="ph-title">Droga 117</div>
+      <div class="ph-sub">OD NOWA · L01 · START PN 21.12 · TYDZIEŃ 3 + 4 · 13 SESJI DZIENNIE · → 29.12 · 30.12 WOLNE · 31.12 EVENT</div>
     </div>
   </div>
   <div id="d4Root"></div>
@@ -24404,7 +24404,7 @@ function navTo(panelId, btn) {
     start:'DASHBOARD', plan:'EXECUTION', journal:'DZIENNIK',
     sesje:'SESSIONS', ryzyko:'RISK ENGINE', nadwyzka:'CALCULATOR', sessionlog:'SESSION LOG', bieganie:'BIEGANIE',
     progresja:'PROGRESSION', analiza:'AT TOOLS', ai:'PROTOCOL',
-    insights:'PATTERN MEMORY', medytacja:'MEDITATION', pozycje:'OPEN POSITIONS', droga:'DROGA 280', test333:'SYLWESTROWY EVENT'
+    insights:'PATTERN MEMORY', medytacja:'MEDITATION', pozycje:'OPEN POSITIONS', droga:'DROGA 117', test333:'SYLWESTROWY EVENT'
   };
   const titleEl = document.getElementById('topbarTitle');
   if (titleEl) titleEl.textContent = titles[panelId] || panelId.toUpperCase();
@@ -37977,9 +37977,10 @@ window.csPairsHtml = csPairsHtml; window.csCompare = csCompare;
 //  🕯 medytacja, 🏃 bieg), mapa złamań, raport tygodnia, pasek na Dashboardzie.
 //  Dane własne: road364 = { r: oceny, w: powody, n: notatki sesji, l: lekcje tygodni }
 // ══════════════════════════════════════════════════════════════
-const D4_START = '2026-12-10', D4_START_K = 6, D4_END = '2026-12-31', D4_N = 13;
+const D4_START = '2026-12-21', D4_START_K = 0, D4_END = '2026-12-29', D4_N = 13;   // V311: restart od L01 — tydzień 3 (21–27.12) + tydzień 4 (28–29.12), 30.12 wolne, 31.12 Sylwestrowy Event
 const D4_DN = ['ND', 'PN', 'WT', 'ŚR', 'CZ', 'PT', 'SB'];
-const D4_TOT = (13 - D4_START_K) + 21 * 13;   // V293: 280 sesji (10.12 od S7 → 31.12)
+const D4_TOT = 9 * 13;   // V311: 117 sesji (21.12 → 29.12)
+const D4_WK0 = 3;       // V311: tygodnie numerowane jak w grudniu — 3 i 4
 function d4WkN(wk) { let n = 0; wk.forEach(function (d) { d.tiles.forEach(function (t) { if (t.st !== 'off') n++; }); }); return n; }
 const D4_WHY = [['emo', 'wejście z emocji'], ['sl', 'przesunięty SL'], ['odr', 'odrabianie'], ['plan', 'ponad plan'], ['inne', 'inne']];
 const D4_GOOD = { ok: 1, wait: 1 }, D4_JUDGED = { ok: 1, wait: 1, bad: 1, miss: 1 };
@@ -38138,7 +38139,7 @@ function d4Report(W, R, today) {
   const c = d4Stats(ts), last = wk[wk.length - 1].iso, done = today > last || (today === last && new Date().getHours() >= 18);
   const f0 = d4Fmt(wk[0].iso), f1 = d4Fmt(last);
   let h = '<div class="d4-wtabs">' + W.map(function (_, i) { return '<button class="' + (i === wi ? 'on' : '') + '" onclick="d4SetWeek(' + i + ')">T' + (i + 1) + '</button>'; }).join('') + '</div>';
-  h += '<div class="d4-q" style="margin-top:10px">TYDZIEŃ ' + (wi + 1) + '<small>' + f0.dm + ' – ' + f1.dm + ' · ' + d4WkN(wk) + ' sesji · ' + (done ? 'ZAMKNIĘTY' : wk[0].iso > today ? 'PRZED TOBĄ' : 'W TOKU') + '</small></div>';
+  h += '<div class="d4-q" style="margin-top:10px">TYDZIEŃ ' + (wi + D4_WK0) + '<small>' + f0.dm + ' – ' + f1.dm + ' · ' + d4WkN(wk) + ' sesji · ' + (done ? 'ZAMKNIĘTY' : wk[0].iso > today ? 'PRZED TOBĄ' : 'W TOKU') + '</small></div>';
   if (!c.judged && !c.play) return h + '<div class="d4-mute">Brak ocenionych sesji w tym tygodniu.</div>';
   const dd = wk.map(function (d) { return { d: d, c: d4Stats(d.tiles) }; }).filter(function (x) { return x.c.judged; });
   const best = dd.slice().sort(function (a, b) { return b.c.pct - a.c.pct || b.c.good - a.c.good; })[0], worst = dd.slice().sort(function (a, b) { return a.c.pct - b.c.pct || b.c.bad - a.c.bad; })[0];
@@ -38178,11 +38179,11 @@ function d4Render() {
       + '<br>dziś ' + tc.good + ' w zasadach · ' + tc.bad + ' złamanych</div>';
   } else if (today < D4_START) {
     const dd = Math.round((new Date(D4_START + 'T12:00:00') - new Date(today + 'T12:00:00')) / 864e5);
-    todayHtml = '<div class="v">' + dd + '<small> ' + (dd === 1 ? 'dzień' : 'dni') + '</small></div><div class="d4-s">do startu<br>pierwsza sesja: cz 10.12 · 14:13</div>';
+    todayHtml = '<div class="v">' + dd + '<small> ' + (dd === 1 ? 'dzień' : 'dni') + '</small></div><div class="d4-s">do startu<br>pierwsza sesja: pn 21.12 · S1</div>';
   } else todayHtml = '<div class="v">—</div><div class="d4-s">dziś nie jest dzień handlowy</div>';
   let tag;
   if (di >= 0) { const f = d4Fmt(today); tag = 'DZIEŃ ' + (di + 1) + ' / ' + G.length + ' · ' + f.dn + ' ' + f.dm; }
-  else if (today < D4_START) tag = 'START · CZ 10.12 · 14:13';
+  else if (today < D4_START) tag = 'START · PN 21.12 · S1';
   else if (today > D4_END) tag = 'DROGA ZAKOŃCZONA';
   else tag = 'PRZERWA · ' + (G.length - daysLeft) + ' / ' + G.length + ' DNI ZA TOBĄ';
   let h = '<div class="d4-top"><span class="d4-tag">' + tag + '</span></div>';
@@ -38192,7 +38193,7 @@ function d4Render() {
     + '<div class="d4-s">' + behind + ' sesji za Tobą · ' + c.ok + ' z wejściem · ' + c.wait + ' bez wejścia · połowa drogi = ' + Math.round(D4_TOT / 2) + '</div></div>'
     + '<div class="d4-p d4-kp" style="--c:var(--cyan)"><div class="d4-lb">▸ Zgodność</div><div class="v">' + (c.pct == null ? '—' : c.pct + '<small>%</small>') + '</div><div class="d4-s">sesje w zasadach / sesje ocenione<br>cel: ≥ 90%</div></div>'
     + '<div class="d4-p d4-kp" style="--c:var(--gold)"><div class="d4-lb">▸ Dziś</div>' + todayHtml + '</div>'
-    + '<div class="d4-p d4-kp" style="--c:var(--violet)"><div class="d4-lb">▸ Zostało</div><div class="v">' + left + '<small> sesji</small></div><div class="d4-s">' + daysLeft + ' dni gry<br>po dzisiejszym, do 31.12</div></div></div>';
+    + '<div class="d4-p d4-kp" style="--c:var(--violet)"><div class="d4-lb">▸ Zostało</div><div class="v">' + left + '<small> sesji</small></div><div class="d4-s">' + daysLeft + ' dni gry<br>po dzisiejszym, do 29.12 · 30.12 wolne</div></div></div>';
   h += '<div class="d4-leg">' + [['ok', 'WEJŚCIE ZGODNIE', c.ok], ['wait', 'BEZ WEJŚCIA · ZGODNIE', c.wait], ['bad', 'ZŁAMANA ZASADA', c.bad], ['miss', 'OPUSZCZONA', c.miss], ['now', 'TERAZ', ''], ['fut', 'PRZED TOBĄ', c.fut]]
     .map(function (x) { return '<span><i class="d4t ' + d4Cls(x[0]) + '"></i>' + x[1] + (x[2] !== '' ? ' <b>' + x[2] + '</b>' : '') + '</span>'; }).join('')
     + (c.play ? '<span class="warn"><i class="d4t d4-play"></i>DO OCENY <b>' + c.play + '</b></span>' : '')
@@ -38204,7 +38205,7 @@ function d4Render() {
     const ts = []; wk.forEach(function (d) { d.tiles.forEach(function (t) { ts.push(t); }); });
     const wc = d4Stats(ts), a = d4Fmt(wk[0].iso), b = d4Fmt(wk[wk.length - 1].iso);
     const em = wc.judged ? '<em style="color:' + (wc.pct >= 90 ? 'var(--green)' : wc.pct >= 80 ? 'var(--gold)' : 'var(--red)') + '">' + wc.good + ' / ' + d4WkN(wk) + ' · ' + wc.pct + '%</em>' : '<em style="color:var(--dim2)">0 / ' + d4WkN(wk) + '</em>';
-    board += '<div class="d4-wk"><div class="d4-wkh"><b>TYDZIEŃ ' + (wi + 1) + '</b><span>' + a.dm + ' – ' + b.dm + ' · ' + d4WkN(wk) + ' sesji</span>' + em + '</div>';
+    board += '<div class="d4-wk"><div class="d4-wkh"><b>TYDZIEŃ ' + (wi + D4_WK0) + '</b><span>' + a.dm + ' – ' + b.dm + ' · ' + d4WkN(wk) + ' sesji</span>' + em + '</div>';
     wk.forEach(function (d) {
       const f = d4Fmt(d.iso), dc = d4Stats(d.tiles), p2 = d.tiles.filter(function (t) { return t.st !== 'fut' && t.st !== 'now' && t.st !== 'off'; }).length;
       const clean = dc.judged === 13 - dc.off && dc.good === dc.judged && dc.judged > 0;
@@ -38223,7 +38224,7 @@ function d4Render() {
   const bars = '<div class="d4-bars">' + per.map(function (v) { return v == null ? '<i class="na" style="height:6%"></i>' : '<i class="' + (v === mn || v < 80 ? 'lo' : '') + '" style="height:' + Math.max(6, v) + '%" title="' + v + '%"></i>'; }).join('') + '</div>'
     + '<div class="d4-bn">' + per.map(function (_, k) { return '<span>' + (k + 1) + '</span>'; }).join('') + '</div>'
     + '<div class="d4-s">' + (mn == null ? 'pojawi się po pierwszych ocenach' : '% sesji w zasadach wg numeru sesji · najsłabsza: <b style="color:#ff8da0">sesja ' + (per.indexOf(mn) + 1) + ' · ' + mn + '%</b>') + '</div>';
-  const ms = [[46, 'tydzień 1 · 13.12'], [137, 'tydzień 2 · 20.12'], [140, 'połowa drogi'], [228, 'tydzień 3 · 27.12'], [280, 'META · 31.12']]
+  const ms = [[13, 'pierwszy dzień · 21.12'], [59, 'połowa drogi'], [91, 'tydzień 3 · 27.12'], [117, 'META · 29.12']]
     .map(function (x) { return '<div class="' + (c.good >= x[0] ? 'on' : '') + '"><i></i><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
   h += '<div class="d4-main"><div class="d4-p" style="--c:var(--green)"><div class="d4-lb">▸ Tablica · każda kratka to jedna sesja</div>' + board + '</div>'
     + '<div class="d4-side"><div class="d4-p d4-pop" id="d4Card"><div class="d4-lb">▸ Karta sesji</div>' + d4Card(G, R, PL) + '</div>'
@@ -38263,9 +38264,9 @@ function d4Dash() {
   const el = document.getElementById('dbD4'); if (!el) return;
   const G = d4Grid(), today = d4Today(), all = []; G.forEach(function (d) { d.tiles.forEach(function (t) { all.push(t); }); });
   const c = d4Stats(all), di = G.findIndex(function (d) { return d.iso === today; });
-  let h = '<div class="db-d4h"><span>DROGA 280</span><b>' + c.good + '<small>/' + D4_TOT + '</small></b>' + (c.pct != null ? '<em>' + c.pct + '%</em>' : '') + '</div>';
+  let h = '<div class="db-d4h"><span>DROGA 117</span><b>' + c.good + '<small>/' + D4_TOT + '</small></b>' + (c.pct != null ? '<em>' + c.pct + '%</em>' : '') + '</div>';
   if (di >= 0) h += '<div class="db-d4t">' + G[di].tiles.map(function (t) { return '<i class="' + d4Cls(t.st) + '"></i>'; }).join('') + '</div>';
-  else h += '<div class="db-d4s">' + (today < D4_START ? 'start · cz 10.12 · 14:13' : today > D4_END ? 'droga zakończona' : 'przerwa') + '</div>';
+  else h += '<div class="db-d4s">' + (today < D4_START ? 'start · pn 21.12' : today > D4_END ? 'droga zakończona' : 'przerwa') + '</div>';
   if (el.innerHTML !== h) el.innerHTML = h;
 }
 (function () {
@@ -39381,12 +39382,12 @@ window.t3Exp = t3Exp; window.t3Pick = t3Pick; window.t3Close = t3Close; window.t
 </script>
 <script>
 /* ══ V309 · BRAMKA STARTU SYLWESTROWEGO EVENTU ══
-   31.12 kafel świeci — klik → „Czy masz na koncie handlowym 430 $?”.
+   31.12 kafel świeci — klik → „Czy masz na koncie handlowym 330 $?”.
    TAK → event otwarty, poziom bez zmian. NIE → ile brakuje: każde rozpoczęte 100 $ = −1 poziom.
    Bieżące podejście zamyka się w historii jako ⬇ BRAMKA EVENTU (pozycje zostają),
    na niższym poziomie startuje nowe podejście (lvlNextAtt). Do potwierdzenia tablica eventu jest zablokowana.
    Zapis: t333.gate = { at, ok, short, from, to } */
-const T3G = { MIN: 430, DAY: '2026-12-31' };
+const T3G = { MIN: 330, DAY: '2026-12-31' };
 function t3GateGet() { try { const x = dcLoad('t333', null) || {}; return x.gate || null; } catch (e) { return null; } }
 function t3GateOk() { return !!t3GateGet(); }
 function t3GateLive() { return t3IsoNow() >= T3G.DAY; }
@@ -39407,7 +39408,7 @@ function t3GateApply(k) {
     const lvl = levelsData[cur.c][cur.i], key = getLevelKey(cur.c, cur.i), st = levelState[key] || {}, A = st.att || cur.att;
     const G = lvlGates(cur.c, cur.i) || { n: cur.n, pnl: 0, wr: 0, metWr: false, metPnl: false };
     const T = t3GateTarget(cur.c, cur.i, k), toLbl = cycleLabel(T.c, levelsData[T.c][T.i]);
-    const miss = ['BRAMKA EVENTU 31.12: brak ' + (k > 3 ? 'ponad 300' : k === 1 ? 'do 100' : ((k - 1) * 100) + '–' + (k * 100)) + ' $ do 430 $ → −' + k + ' poz.'];
+    const miss = ['BRAMKA EVENTU 31.12: brak ' + (k > 3 ? 'ponad 300' : k === 1 ? 'do 100' : ((k - 1) * 100) + '–' + (k * 100)) + ' $ do 330 $ → −' + k + ' poz.'];
     const tr = getTradesForLevel(cur.c, lvl.n, A) || [];
     const hr = { att: A, from: (tr[0] && (tr[0].date || tr[0]._day)) || null, to: Date.now(), n: G.n, pnl: +(+G.pnl || 0).toFixed(2), wr: G.wr, metWr: G.metWr, metPnl: G.metPnl, met: 0,
       why: st.why || null, at: Date.now(), result: 'down', gate: k, toLvl: toLbl };
@@ -39423,7 +39424,7 @@ function t3GateApply(k) {
     try { updateActiveStateBars(); } catch (e) {}
   } else if (cur) rec.to = { lbl: cur.lbl, att: cur.att };
   const x = dcLoad('t333', null) || {}; x.gate = rec; dcSave('t333', x);
-  if (typeof dcToast === 'function') dcToast(k === 0 ? '✓ BRAMKA ZALICZONA · 430 $ · Sylwestrowy Event otwarty' : '⬇ BRAMKA EVENTU · −' + k + ' poz. → ' + (rec.to ? rec.to.lbl + ', podejście #' + rec.to.att : '') + ' · event otwarty', k === 0 ? 'toast-green' : 'toast-red');
+  if (typeof dcToast === 'function') dcToast(k === 0 ? '✓ BRAMKA ZALICZONA · 330 $ · Sylwestrowy Event otwarty' : '⬇ BRAMKA EVENTU · −' + k + ' poz. → ' + (rec.to ? rec.to.lbl + ', podejście #' + rec.to.att : '') + ' · event otwarty', k === 0 ? 'toast-green' : 'toast-red');
   t3GateClose(); t3Render();
 }
 let _t3GK = 1, _t3GPrev = false;
@@ -39435,14 +39436,14 @@ function t3GateOpen(step) {
   const cur = t3GateCur(), lvlTxt = cur ? cur.lbl + ' · podejście #' + cur.att + ' · ' + cur.n + '/' + cur.pos + ' pozycji' : 'brak aktywnego poziomu';
   let h = '<div class="t3g-scrim" onclick="t3GateClose()"></div><div class="t3g-m' + (_t3GPrev ? ' prev' : '') + '">' + (_t3GPrev ? '<div class="t3g-pv">👁 PODGLĄD · nic nie zostanie zapisane · poziom się nie zmieni</div>' : '');
   if (step !== 'no') {
-    h += '<div class="t3g-k">BRAMKA STARTU · SYLWESTROWY EVENT</div><div class="t3g-h">Czy masz na koncie handlowym</div><div class="t3g-big">430 $</div>'
+    h += '<div class="t3g-k">BRAMKA STARTU · SYLWESTROWY EVENT</div><div class="t3g-h">Czy masz na koncie handlowym</div><div class="t3g-big">330 $</div>'
       + '<div class="t3g-note">Więcej nie wchodzi — nadwyżkę przenieś na spot przed startem.<br>Aktywny poziom: <b>' + lvlTxt + '</b></div>'
       + '<div class="t3g-btns"><span class="y" onclick="t3GateApply(0)">✓ TAK — START</span><span class="n" onclick="t3GateOpen(\'no\')">✗ NIE</span></div>';
   } else {
-    const opts = [[1, 'do 100 $', '330–429 $'], [2, '100–200 $', '230–329 $'], [3, '200–300 $', '130–229 $'], [4, 'ponad 300 $', 'poniżej 130 $']];
+    const opts = [[1, 'do 100 $', '230–329 $'], [2, '100–200 $', '130–229 $'], [3, '200–300 $', '30–129 $'], [4, 'ponad 300 $', 'poniżej 30 $']];
     const T = cur ? t3GateTarget(cur.c, cur.i, _t3GK) : null, toLbl = T ? cycleLabel(T.c, levelsData[T.c][T.i]) : '—', nAtt = T ? lvlNextAtt(T.c, T.i) : null;
     const same = T && cur && T.c === cur.c && T.i === cur.i;
-    h += '<div class="t3g-k">KARA BRAMKI · każde rozpoczęte 100 $ = −1 poziom</div><div class="t3g-h">Ile brakuje do 430 $?</div>'
+    h += '<div class="t3g-k">KARA BRAMKI · każde rozpoczęte 100 $ = −1 poziom</div><div class="t3g-h">Ile brakuje do 330 $?</div>'
       + opts.map(o => '<div class="t3g-o' + (o[0] === _t3GK ? ' sel' : '') + '" onclick="_t3GK=' + o[0] + ';t3GateOpen(\'no\')"><span>' + o[1] + ' <i>(' + o[2] + ')</i></span><b>−' + o[0] + ' ' + (o[0] === 1 ? 'poziom' : 'poziomy') + '</b></div>').join('')
       + '<div class="t3g-res">' + (cur ? '⬇ ' + cur.lbl + ' #' + cur.att + ' zamknięte · <b>BRAMKA EVENTU</b> (' + cur.n + '/' + cur.pos + ' pozycji zostaje w historii)<br>→ start eventu na <b>' + toLbl + ' · podejście #' + nAtt + '</b>' + (same ? '<br><small>niżej nie ma — powtarzasz poziom od nowego podejścia</small>' : '') : 'brak aktywnego poziomu — zapisze się tylko wynik bramki') + '</div>'
       + '<div class="t3g-btns"><span class="n" onclick="t3GateOpen()">‹ wróć</span><span class="r" onclick="t3GateApply(_t3GK)">POTWIERDŹ I OTWÓRZ</span></div>';
@@ -39450,7 +39451,7 @@ function t3GateOpen(step) {
   ov.innerHTML = h + '</div>';
 }
 function t3GateClose() { _t3GPrev = false; const ov = document.getElementById('t3Gate'); if (ov) ov.remove(); }
-function t3GateNag() { if (typeof dcToast === 'function') dcToast('🔒 Najpierw otwórz event — bramka 430 $' + (t3GateLive() ? '' : ' (od 31.12)'), 'toast-gold'); const g = document.querySelector('.t3g-tile'); if (g) { g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); } }
+function t3GateNag() { if (typeof dcToast === 'function') dcToast('🔒 Najpierw otwórz event — bramka 330 $' + (t3GateLive() ? '' : ' (od 31.12)'), 'toast-gold'); const g = document.querySelector('.t3g-tile'); if (g) { g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); } }
 // blokada tablicy do potwierdzenia bramki
 ['t3Tap', 't3Set', 't3Task', 't3Pick'].forEach(function (nm) { const o = window[nm]; if (typeof o !== 'function') return;
   const f = function () { if (!t3GateOk()) return t3GateNag(); return o.apply(this, arguments); };
@@ -39459,9 +39460,9 @@ function t3GateNag() { if (typeof dcToast === 'function') dcToast('🔒 Najpierw
   t3Render = window.t3Render = function () { base.apply(this, arguments);
     const root = document.getElementById('t3Root'); if (!root) return; const g = t3GateGet(); let h;
     const fmt = ts => { const d = new Date(ts); return d.getDate() + '.' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
-    if (g) h = '<div class="t3g-done ' + (g.ok ? 'ok' : 'bad') + '">' + (g.ok ? '✓ BRAMKA ZALICZONA · ' + fmt(g.at) + ' · 430 $ · ' + (g.to ? g.to.lbl + ' bez zmian' : 'event otwarty')
+    if (g) h = '<div class="t3g-done ' + (g.ok ? 'ok' : 'bad') + '">' + (g.ok ? '✓ BRAMKA ZALICZONA · ' + fmt(g.at) + ' · 330 $ · ' + (g.to ? g.to.lbl + ' bez zmian' : 'event otwarty')
       : '⬇ BRAMKA EVENTU · ' + fmt(g.at) + ' · brakowało ' + (g.short > 3 ? 'ponad 300' : g.short === 1 ? 'do 100' : ((g.short - 1) * 100) + '–' + (g.short * 100)) + ' $ · −' + g.short + ' poz.' + (g.from && g.to ? ' · ' + g.from.lbl + ' #' + g.from.att + ' → ' + g.to.lbl + ' #' + g.to.att : '')) + '<span class="t3g-eye sm" title="podgląd bramki" onclick="t3GatePeek()">👁</span></div>';
-    else h = '<div class="t3g-tile' + (t3GateLive() ? ' live' : '') + '" onclick="t3GateOpen()"><div class="ic">🔒</div><div><div class="t3g-k">★ SYLWESTROWY EVENT · BRAMKA STARTU · 31.12</div><div class="t3g-tt">OTWÓRZ EVENT</div><div class="t3g-s">warunek: 430 $ na koncie handlowym · nadwyżka idzie na spot</div></div><div class="go">' + (t3GateLive() ? 'OTWÓRZ ▸' : 'od 31.12') + '</div><span class="t3g-eye" title="podgląd bramki — nic nie zapisuje" onclick="event.stopPropagation();t3GatePeek()">👁</span></div>'
+    else h = '<div class="t3g-tile' + (t3GateLive() ? ' live' : '') + '" onclick="t3GateOpen()"><div class="ic">🔒</div><div><div class="t3g-k">★ SYLWESTROWY EVENT · BRAMKA STARTU · 31.12</div><div class="t3g-tt">OTWÓRZ EVENT</div><div class="t3g-s">warunek: 330 $ na koncie handlowym · nadwyżka idzie na spot</div></div><div class="go">' + (t3GateLive() ? 'OTWÓRZ ▸' : 'od 31.12') + '</div><span class="t3g-eye" title="podgląd bramki — nic nie zapisuje" onclick="event.stopPropagation();t3GatePeek()">👁</span></div>'
       + '<div class="t3g-lock">🔒 kratki D0–D4 i plan dnia odblokują się po potwierdzeniu bramki</div>';
     root.insertAdjacentHTML('afterbegin', h); };
 })();
