@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYZMCRYPT v311 — Tactical Execution Cockpit</title>
+<title>DYZMCRYPT v315 — Tactical Execution Cockpit</title>
 <!-- V201: wymuszenie świeżości. GitHub Pages serwuje HTML z cache do ~10 min,
      przez co po wgraniu długo widać starą wersję. Te trzy nagłówki każą
      przeglądarce sprawdzać serwer przy każdym wejściu. -->
@@ -7179,7 +7179,7 @@ body.os-lockdown #workspace::before {
     <!-- BRAND TEXT -->
     <div class="splash-brand">DYZMCRYPT</div>
     <div class="splash-tagline">TACTICAL EXECUTION COCKPIT</div>
-    <div class="splash-ver">v311 · EXECUTION OS</div>
+    <div class="splash-ver">v315 · EXECUTION OS</div>
 
     <!-- PROGRESS BAR -->
     <div class="splash-progress-wrap">
@@ -7439,7 +7439,7 @@ body.os-lockdown #workspace::before {
     </div>
     <div class="sb-logo-text">
       <div class="sb-logo-name">DYZMCRYPT</div>
-      <div class="sb-logo-sub">EXECUTION OS · v311</div>
+      <div class="sb-logo-sub">EXECUTION OS · v315</div>
     </div>
     <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggleBtn">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 2L3.5 5L6.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -8083,7 +8083,7 @@ window.dcDayStr = dcDayStr;
 // Wpisz w konsoli: DC_VERSION  → dostaniesz wersję pliku, który REALNIE działa.
 // Jeśli splash pokazuje inną liczbę niż ta, znaczy że przeglądarka albo
 // GitHub Pages serwuje starszą kopię (a nie że kod jest zły).
-window.DC_VERSION = 'v311';
+window.DC_VERSION = 'v315';
 console.log('%c DYZMCRYPT ' + window.DC_VERSION + ' ', 'background:#00e87a;color:#04121a;font-weight:700;padding:2px 6px;border-radius:3px');
 
 // ══ V176: UKŁAD EKRANU — iPad / Telefon / Auto ══
@@ -19996,7 +19996,7 @@ function atTick() {
   if (_atSlot === slot.key && timerRunning) return; // już prowadzimy
   if (_atSlot !== slot.key) {
     // nowa sesja z planu — wystartuj z realnie pozostałym czasem
-    const leftSec = Math.max(1, Math.min(TOTAL, (slot.end - nowMin()) * 60 - new Date().getSeconds()));
+    const leftSec = Math.max(1, Math.min(slot.ev ? (slot.end - slot.start) * 60 : TOTAL, (slot.end - (slot.ev ? Math.floor(t3EvCtx().m) : nowMin())) * 60 - new Date().getSeconds()));   // V312: sesje eventu 13/23/33/47 min
     _atSlot = slot.key;
     clearInterval(timerInterval);
     timerSecs = leftSec;
@@ -32131,7 +32131,7 @@ function ssRefresh() {
       if (badge.textContent !== tx) badge.textContent = tx;
       badge.className = cl;
     }
-    const mode = document.getElementById('st2ModeLabel'); if (mode) mode.textContent = 'D' + n + '×' + mins;
+    const mode = document.getElementById('st2ModeLabel'); if (mode) mode.textContent = P.mode === 'ev' ? '★ EVENT · ' + (t3EvCtx().lbl) : 'D' + n + '×' + mins;
     const rail = document.getElementById('sessionTrack'); if (rail) rail.style.setProperty('--ssn', String(n));
     box.setAttribute('data-slot', curX ? curX.st : 'none');
   } else {
@@ -32153,7 +32153,7 @@ function ssRefresh() {
   }
 
   // prawa strona: co teraz w planie (lustro karty bocznej)
-  const pl = String((document.getElementById('rpCurrentBlock') || {}).textContent || '—').trim();
+  const pl = ((typeof t3EvPlanTxt === 'function') && t3EvPlanTxt()) || String((document.getElementById('rpCurrentBlock') || {}).textContent || '—').trim();
   const parts = pl.split(/\s+[—–-]\s+/);
   ssSet('ssPlan', parts[0] || '—'); ssSet('ssPlanSub', parts.slice(1).join(' — ') || ' ');
 
@@ -38940,7 +38940,7 @@ window.vcOpen = vcOpen; window.vcToggle = vcToggle; window.vcReset = vcReset; wi
    DNI 1–13 (1.01–13.01): cel 333 sesje (norma 26/dzień, ostatni 21).
    Dane: klucz 't333' (chmura) = { s:{'D0':[...36], '2027-01-01':[...26] }, tk:{ 'blk_i': '1' } }
    stan kratki: '' | 'ok' (z wejściem zgodnie) | 'wait' (bez wejścia zgodnie) | 'bad' (złamana) */
-const T3 = { D0: '2026-12-31', START: '2026-12-31T03:33:00', DAYS: 13, GOAL: 333, D0N: 36 };
+const T3 = { D0: '2026-12-31', START: '2026-12-31T09:33:00', DAYS: 13, GOAL: 333, D0N: 36 };
 function t3Pad(n) { return String(n).padStart(2, '0'); }
 function t3Fm(m) { m = ((m % 1440) + 1440) % 1440; return Math.floor(m / 60) + ':' + t3Pad(m % 60); }
 function t3Load() { const x = (typeof dcLoad === 'function' ? dcLoad('t333', null) : null) || {}; return { s: x.s || {}, tk: x.tk || {}, n: x.n || {}, gate: x.gate || null }; }   // V309: notatki i bramka nie giną przy zapisie
@@ -38950,7 +38950,8 @@ const T3_DUR = { 10: 47, 30: 13, 31: 13, 32: 13, 34: 23, 35: 23, 36: 23 };
 const T3_MK = { 11: '✦', 12: '✦', 13: '✦', 30: '⚡', 31: '⚡', 32: '⚡', 34: '◆', 35: '◆', 36: '◆' };
 function t3Breaks() { const b = { 1: 3, 2: 4, 3: 13, 4: 3, 5: 6, 6: 13, 7: 3, 8: 4, 9: 23, 10: 14, 11: 6, 12: 6, 13: 33 };
   for (let i = 14; i <= 36; i++) { const p = (i - 14) % 3; b[i] = p === 0 ? 3 : (p === 1 ? 4 : 13); } return b; }
-function t3D0Sessions() { const B = t3Breaks(), out = []; let t = 4 * 60 + 33;
+const T3_W0 = 9 * 60 + 33;   // V315: pobudka D0 9:33 (S1 10:33)
+function t3D0Sessions() { const B = t3Breaks(), out = []; let t = (T3_W0 + 60);
   for (let i = 1; i <= 36; i++) { const d = T3_DUR[i] || 33; out.push({ n: i, s: t, e: t + d, d: d, mk: T3_MK[i] || '', br: i < 36 ? B[i] : 0 }); t += d + (i < 36 ? B[i] : 0); }
   return out; }
 function t3D0Blocks() {
@@ -38962,16 +38963,16 @@ function t3D0Blocks() {
     ['s10', [10], 'S10 — SESJA 47 MIN', 'Najdłuższa sesja dnia. Pełne skupienie.', 'long'],
     ['holy', [11, 12, 13], '✦ ŚWIĘTA TRÓJKA — S11 + S12 + S13', 'Serce dnia 0. Przerwy po 6 min, po S13 — 33 min.', 'holy'],
     ['b5', [14, 15, 16], 'BLOK — S14 + S15 + S16', 'Popołudnie.', 'trading'],
-    ['b6', [17, 18, 19], 'BLOK — S17 + S18 + S19', 'Popołudnie.', 'trading'],
-    ['b7', [20, 21, 22], 'BLOK — S20 + S21 + S22', 'Wieczór.', 'trading'],
+    ['b6', [17, 18, 19], 'BLOK — S17 + S18 + S19', 'Wieczór.', 'trading'],
+    ['b7', [20, 21, 22], 'BLOK 2027 — S20🎆 + S21 + S22', '🎆 Północ w przerwie po S19 (23:52–0:05) — S20 to pierwsza sesja 2027.', 'trading'],
     ['b8', [23, 24, 25], 'BLOK — S23 + S24 + S25', 'Wieczór.', 'trading'],
-    ['b9', [26, 27, 28], 'BLOK — S26 + S27 + S28', 'Ostatni blok 2026 roku.', 'trading'],
-    ['mid', [], '🎆 PÓŁNOC — przerwa 13 min', 'Wejście w 2027. Bez ekranu.', 'midnight'],
-    ['b10', [29, 30, 31], 'BLOK 2027 — S29 + S30⚡ + S31⚡', 'Pierwsza sesja nowego roku + dwie 13-minutówki.', 'trading'],
+    ['b9', [26, 27, 28], 'BLOK — S26 + S27 + S28', 'Noc.', 'trading'],
+    ['mid', [], '☕ PRZERWA — 13 min', 'Przerwa przed nocnym finiszem. Bez ekranu.', 'midnight'],
+    ['b10', [29, 30, 31], 'BLOK — S29 + S30⚡ + S31⚡', '33 + dwie 13-minutówki.', 'trading'],
     ['b11', [32, 33, 34], 'BLOK — S32⚡ + S33 + S34◆', '13 · 33 · 23.', 'trading'],
     ['fin', [35, 36], '◆ FINAŁ — S35 + S36', 'Dwie 23-minutówki. Koniec dnia 0.', 'final']];
-  const out = [{ id: 'rit', type: 'morning', s: 3 * 60 + 33, e: 4 * 60 + 33, title: 'PORANEK — Activation', sess: '', focus: 'Przygotowanie ciała i umysłu do dnia 0.',
-    tasks: [{ t: '3:33–3:46', l: 'Szok pobudzeniowy' }, { t: '3:46–3:59', l: 'Rozciąganie' }, { t: '3:59–4:13', l: 'Trening brzucha' }, { t: '4:13–4:33', l: 'Śniadanie / herbata + suplementy' }] }];
+  const out = [{ id: 'rit', type: 'morning', s: T3_W0, e: (T3_W0 + 60), title: 'PORANEK — Activation', sess: '', focus: 'Przygotowanie ciała i umysłu do dnia 0.',
+    tasks: [{ t: t3Fm(T3_W0) + '–' + t3Fm(T3_W0 + 13), l: 'Szok pobudzeniowy' }, { t: t3Fm(T3_W0 + 13) + '–' + t3Fm(T3_W0 + 26), l: 'Rozciąganie' }, { t: t3Fm(T3_W0 + 26) + '–' + t3Fm(T3_W0 + 40), l: 'Trening brzucha' }, { t: t3Fm(T3_W0 + 40) + '–' + t3Fm(T3_W0 + 60), l: 'Śniadanie / herbata + suplementy' }] }];
   grp.forEach(function (g) {
     if (g[0] === 'mid') { const a = S[27].e; out.push({ id: 'mid', type: 'midnight', s: a, e: a + 13, title: g[2], sess: '', focus: g[3], tasks: [{ t: rng(a, a + 13), l: 'Przerwa sylwestrowa' }] }); return; }
     const tasks = [];
@@ -38988,15 +38989,15 @@ T3.DAYS = 4; T3.EV = 114; T3.GOAL = 78;
 const T3_Q = [23, 13, 33, 9];
 function t3Br(over) { const B = t3Breaks(); Object.keys(over || {}).forEach(k => B[k] = over[k]); return B; }
 const T3_CFG = {
-  '2027-01-01': { d: 1, wake: 9 * 60 + 39, N: 23, dur: { 10: 47, 22: 13, 23: 23 }, mk: { 11: '✦', 12: '✦', 13: '✦', 22: '⚡', 23: '◆' }, br: {},
+  '2027-01-01': { d: 1, wake: 15 * 60 + 39, N: 23, dur: { 10: 47, 22: 13, 23: 23 }, mk: { 11: '✦', 12: '✦', 13: '✦', 22: '⚡', 23: '◆' }, br: {},
     note: 'Pobudka 6 h po końcu dnia 0.',
-    grp: [['b1', [1, 2, 3], 'BLOK 1 — S1 + S2 + S3', 'Start dnia 1. Spokojne wejście — obserwuj, nie gonij.', 'trading'], ['b2', [4, 5, 6], 'BLOK 2 — S4 + S5 + S6', 'Po S5 dłuższa mikroprzerwa — 6 min.', 'trading'], ['b3', [7, 8, 9], 'BLOK 3 — S7 + S8 + S9', 'Po S9 przerwa 23 min.', 'trading'], ['s10', [10], 'S10 — SESJA 47 MIN', 'Najdłuższa sesja dnia. Pełne skupienie.', 'long'], ['holy', [11, 12, 13], '✦ ŚWIĘTA TRÓJKA — S11 + S12 + S13', 'Serce dnia 1. Przerwy po 6 min, po S13 — 33 min.', 'holy'], ['b5', [14, 15, 16], 'BLOK — S14 + S15 + S16', 'Wieczór.', 'trading'], ['b6', [17, 18, 19], 'BLOK — S17 + S18 + S19', 'Ostatni blok przed północą. Północ w przerwie po S19.', 'trading'], ['fin', [20, 21, 22, 23], '◆ FINAŁ — S20 + S21 + S22⚡ + S23◆', '33 · 33 · 13 · 23. Koniec dnia 1.', 'final']] },
-  '2027-01-02': { d: 2, wake: 8 * 60 + 33, N: 13, dur: { 10: 47, 12: 23, 13: 13 }, mk: { 11: '✦', 12: '✦', 13: '✦' }, br: { 11: 13, 12: 13 },
+    grp: [['b1', [1, 2, 3], 'BLOK 1 — S1 + S2 + S3', 'Start dnia 1. Spokojne wejście — obserwuj, nie gonij.', 'trading'], ['b2', [4, 5, 6], 'BLOK 2 — S4 + S5 + S6', 'Po S5 dłuższa mikroprzerwa — 6 min.', 'trading'], ['b3', [7, 8, 9], 'BLOK 3 — S7 + S8 + S9', 'Po S9 przerwa 23 min.', 'trading'], ['s10', [10], 'S10 — SESJA 47 MIN', 'Najdłuższa sesja dnia. Pełne skupienie.', 'long'], ['holy', [11, 12, 13], '✦ ŚWIĘTA TRÓJKA — S11 + S12 + S13', 'Serce dnia 1. Przerwy po 6 min, po S13 — 33 min.', 'holy'], ['b5', [14, 15, 16], 'BLOK — S14 + S15 + S16', 'Północ w trakcie S15.', 'trading'], ['b6', [17, 18, 19], 'BLOK — S17 + S18 + S19', 'Noc.', 'trading'], ['fin', [20, 21, 22, 23], '◆ FINAŁ — S20 + S21 + S22⚡ + S23◆', '33 · 33 · 13 · 23. Koniec dnia 1.', 'final']] },
+  '2027-01-02': { d: 2, wake: 14 * 60 + 33, N: 13, dur: { 10: 47, 12: 23, 13: 13 }, mk: { 11: '✦', 12: '✦', 13: '✦' }, br: { 11: 13, 12: 13 },
     note: 'Pobudka 6 h 20 min po końcu dnia 1.',
     grp: [['b1', [1, 2, 3], 'BLOK 1 — S1 + S2 + S3', 'Start dnia 2.', 'trading'], ['b2', [4, 5, 6], 'BLOK 2 — S4 + S5 + S6', 'Po S5 mikroprzerwa 6 min.', 'trading'], ['b3', [7, 8, 9], 'BLOK 3 — S7 + S8 + S9', 'Po S9 przerwa 23 min.', 'trading'], ['s10', [10], 'S10 — SESJA 47 MIN', 'Najdłuższa sesja dnia.', 'long'], ['holy', [11, 12, 13], '✦ ŚWIĘTA TRÓJKA — S11 + S12 + S13', '33 · 23 · 13. Po S11 i S12 przerwy po 13 min. Koniec dnia 2.', 'holy']] },
   '2027-01-03': { d: 3, wake: 6 * 60 + 33, N: 33, dur: { 10: 47, 30: 13, 31: 13, 32: 23 }, mk: { 11: '✦', 12: '✦', 13: '✦', 30: '⚡', 31: '⚡', 32: '◆' }, br: {},
-    note: 'Pobudka po 12 h odpoczynku.',
-    grp: [['b1', [1, 2, 3], 'BLOK 1 — S1 + S2 + S3', 'Start dnia 3.', 'trading'], ['b2', [4, 5, 6], 'BLOK 2 — S4 + S5 + S6', 'Po S5 mikroprzerwa 6 min.', 'trading'], ['b3', [7, 8, 9], 'BLOK 3 — S7 + S8 + S9', 'Po S9 przerwa 23 min.', 'trading'], ['s10', [10], 'S10 — SESJA 47 MIN', 'Najdłuższa sesja dnia.', 'long'], ['holy', [11, 12, 13], '✦ ŚWIĘTA TRÓJKA — S11 + S12 + S13', 'Serce dnia 3. Po S13 — 33 min.', 'holy'], ['b5', [14, 15, 16], 'BLOK — S14 + S15 + S16', 'Popołudnie.', 'trading'], ['b6', [17, 18, 19], 'BLOK — S17 + S18 + S19', 'Wieczór.', 'trading'], ['b7', [20, 21, 22], 'BLOK — S20 + S21 + S22', 'Wieczór.', 'trading'], ['b8', [23, 24, 25], 'BLOK — S23 + S24 + S25', 'Północ w trakcie S24.', 'trading'], ['b9', [26, 27, 28], 'BLOK — S26 + S27 + S28', 'Noc.', 'trading'], ['b10', [29, 30, 31], 'BLOK — S29 + S30⚡ + S31⚡', '33 · 13 · 13.', 'trading'], ['fin', [32, 33], '◆ FINAŁ — S32◆ + S33', '23 · 33. Koniec dnia 3.', 'final']] },
+    note: 'Pobudka po 6 h 15 min snu.',
+    grp: [['b1', [1, 2, 3], 'BLOK 1 — S1 + S2 + S3', 'Start dnia 3.', 'trading'], ['b2', [4, 5, 6], 'BLOK 2 — S4 + S5 + S6', 'Po S5 mikroprzerwa 6 min.', 'trading'], ['b3', [7, 8, 9], 'BLOK 3 — S7 + S8 + S9', 'Po S9 przerwa 23 min.', 'trading'], ['s10', [10], 'S10 — SESJA 47 MIN', 'Najdłuższa sesja dnia.', 'long'], ['holy', [11, 12, 13], '✦ ŚWIĘTA TRÓJKA — S11 + S12 + S13', 'Serce dnia 3. Po S13 — 33 min.', 'holy'], ['b5', [14, 15, 16], 'BLOK — S14 + S15 + S16', 'Popołudnie.', 'trading'], ['b6', [17, 18, 19], 'BLOK — S17 + S18 + S19', 'Wieczór.', 'trading'], ['b7', [20, 21, 22], 'BLOK 2027 — S20🎆 + S21 + S22', '🎆 Północ w przerwie po S19 (23:52–0:05) — S20 to pierwsza sesja 2027.', 'trading'], ['b8', [23, 24, 25], 'BLOK — S23 + S24 + S25', 'Północ w trakcie S24.', 'trading'], ['b9', [26, 27, 28], 'BLOK — S26 + S27 + S28', 'Noc.', 'trading'], ['b10', [29, 30, 31], 'BLOK — S29 + S30⚡ + S31⚡', '33 · 13 · 13.', 'trading'], ['fin', [32, 33], '◆ FINAŁ — S32◆ + S33', '23 · 33. Koniec dnia 3.', 'final']] },
   '2027-01-04': { d: 4, wake: 13 * 60, N: 9, dur: { 1: 33, 2: 23, 3: 13, 4: 33, 5: 23, 6: 13, 7: 33, 8: 23, 9: 13 }, mk: { 1: '★', 2: '★', 3: '★', 4: '★', 5: '★', 6: '★', 7: '★', 8: '★', 9: '★' }, br: { 1: 3, 2: 4, 3: 13, 4: 3, 5: 4, 6: 13, 7: 3, 8: 4 },
     note: 'Ostatni etap ★★★. Pobudka 13:00.', tag: '★★★',
     grp: [['e1', [1, 2, 3], '★ ETAP 1 — S1 + S2 + S3', '33 · 23 · 13.', 'star'], ['e2', [4, 5, 6], '★★ ETAP 2 — S4 + S5 + S6', '33 · 23 · 13.', 'star'], ['e3', [7, 8, 9], '★★★ ETAP 3 — S7 + S8 + S9', '33 · 23 · 13. Koniec Sylwestrowego Eventu.', 'star']] }
@@ -39033,7 +39034,7 @@ function t3Quota(i) { return T3_Q[i] || 0; }
 function t3IsoNow() { const n = new Date(); return n.getFullYear() + '-' + t3Pad(n.getMonth() + 1) + '-' + t3Pad(n.getDate()); }
 // dzień testu: do 3:59 1.01 trwa jeszcze dzień 0
 function t3Phase() { const n = new Date(), m = t3D0Min(n);
-  if (m < 3 * 60 + 33) return { k: 'pre' };
+  if (m < T3_W0) return { k: 'pre' };
   if (m < t3DayEndAbs('D0')) return { k: 'd0', m: m };
   // V308: dzień trwa od końca poprzedniego dnia do końca własnej ostatniej sesji (D3 kończy się 5:20 4.01)
   const ds = t3Days();
@@ -39068,7 +39069,7 @@ function t3Render() {
   const curS = mNow >= 0 ? ses.find(x => mNow >= x.s && mNow < x.e) : null;
   // banner
   let cd = '', cs = '';
-  if (P.k === 'pre') { const ms = new Date(T3.START) - now; cd = '<b>' + Math.floor(ms / 864e5) + '</b><i>d</i> <b>' + Math.floor(ms % 864e5 / 36e5) + '</b><i>h</i> <b>' + Math.floor(ms % 36e5 / 6e4) + '</b><i>min</i>'; cs = 'do DNIA 0 · CZ 31.12 · pobudka 3:33'; }
+  if (P.k === 'pre') { const ms = new Date(T3.START) - now; cd = '<b>' + Math.floor(ms / 864e5) + '</b><i>d</i> <b>' + Math.floor(ms % 864e5 / 36e5) + '</b><i>h</i> <b>' + Math.floor(ms % 36e5 / 6e4) + '</b><i>min</i>'; cs = 'do DNIA 0 · CZ 31.12 · pobudka 9:33'; }
   else if (P.k === 'd0') { cd = '<b>DZIEŃ 0</b>'; cs = curS ? 'TERAZ: S' + curS.n + (curS.mk ? ' ' + curS.mk : '') + ' · ' + t3Fm(curS.s) + '–' + t3Fm(curS.e) : 'przerwa / rytuał'; }
   else if (P.k === 'day') { cd = '<b>DZIEŃ ' + (P.i + 1) + '</b><i> / 13</i>'; cs = 'TEST TRWA · cel dnia ' + t3Quota(P.i); }
   else { cd = '<b>KONIEC</b>'; cs = 'Test 333 zakończony'; }
@@ -39107,7 +39108,7 @@ function t3Render() {
     b += '<div class="t3-row' + (P.k === 'day' && P.i === i ? ' today' : '') + (we ? ' we' : '') + '"><div class="t3-dl"><b>D' + (i + 1) + '</b><span>' + DN[d.getDay()] + ' ' + (i + 1) + '.01</span></div><div class="t3-cells">' + c + '</div><div class="t3-nn">' + t3Count(a).n + '/' + q + '</div></div>'; });
   b += '</div>';
   // plan dnia 0 — styl Execution Blocks
-  let pl = '<div class="t3-plh"><span>PLAN DNIA 0 · 31.12 · EXECUTION BLOCKS</span><i>36 sesji · 18 h 32 min · 3:33 → 3:39</i></div>';
+  let pl = '<div class="t3-plh"><span>PLAN DNIA 0 · 31.12 · EXECUTION BLOCKS</span><i>36 sesji · 18 h 32 min · 9:33 → 9:39</i></div>';
   t3D0Blocks().forEach(function (bl) {
     const cfg = T3_TYPE[bl.type] || T3_TYPE.trading;
     const act = mNow >= bl.s && mNow < bl.e, past = mNow >= bl.e;
@@ -39180,7 +39181,7 @@ setInterval(function () { if (typeof _currentView !== 'undefined' && _currentVie
 <script>
 /* ══ V306 · TEST 333 — TABLICA (WARIANT A) + KARTA SESJI ══
    zwinięty dzień = linia kropek · dziś rozwija się sam (złoto) · klik rozwija (niebieski)
-   D0 rozwinięty = oś czasu 3:33 → 3:39 · klik w sesję = KARTA SESJI (ocena, pozycje,
+   D0 rozwinięty = oś czasu 9:33 → 9:39 · klik w sesję = KARTA SESJI (ocena, pozycje,
    Session Log, notatka). Notatki: t333.n['D0_10'] itd. */
 let _t3Exp = {}, _t3Sel = null;
 function t3Get(day) { const R = t3Load(); return R.s[day] || []; }
@@ -39266,10 +39267,10 @@ function t3Board(R, P) {
   { const a = R.s.D0 || [], cnt = t3Count(a).n, op = t3IsOpen('D0'), cur = mNow >= 0 ? ses.find(x => mNow >= x.s && mNow < x.e) : null;
     let mid;
     if (!op) mid = '<div class="t3-dots d36">' + ses.map((x, k) => '<i class="' + (a[k] || '') + (P.k !== 'pre' && P.k !== 'd0' && !a[k] ? ' miss' : (P.k === 'd0' && x.e < mNow && !a[k] ? ' miss' : '')) + ' ' + ({ '✦': 'mh', '⚡': 'mz', '◆': 'mf' }[x.mk] || '') + '"></i>').join('') + '</div>';
-    else mid = '<div class="t3-sub">' + (cur ? 'TERAZ: S' + cur.n + (cur.mk ? ' ' + cur.mk : '') + ' · ' + t3Fm(cur.s) + '–' + t3Fm(cur.e) : '36 sesji · 3:33 → 3:39 · ✦ Święta Trójka · ⚡ 13 min · ◆ 23 min') + '</div>';
+    else mid = '<div class="t3-sub">' + (cur ? 'TERAZ: S' + cur.n + (cur.mk ? ' ' + cur.mk : '') + ' · ' + t3Fm(cur.s) + '–' + t3Fm(cur.e) : '36 sesji · 9:33 → 9:39 · ✦ Święta Trójka · ⚡ 13 min · ◆ 23 min') + '</div>';
     b += '<div class="t3-r' + (op ? ' open' + ('D0' === today ? '' : ' click') : '') + '"><div class="t3-rh" onclick="t3Exp(\'D0\')"><span class="t3-chev">▸</span><div class="t3-rl"><b>D0' + tag('D0') + '</b><small>CZ 31.12 · SYLWESTER</small></div>' + mid
       + '<div><div class="t3-pb"><u style="width:' + (cnt / 36 * 100).toFixed(0) + '%"></u></div><div class="t3-pn">' + cnt + ' / 36</div></div></div>';
-    if (op) { const base = 3 * 60 + 33, span = ses[35].e - base, X = m => ((m - base) / span * 100);
+    if (op) { const base = T3_W0, span = ses[35].e - base, X = m => ((m - base) / span * 100);
       let tl = '<div class="t3-tl">';
       for (let hh = 4; hh <= 27; hh++) tl += '<span class="hr" style="left:' + X(hh * 60).toFixed(2) + '%"></span><span class="hl" style="left:' + (X(hh * 60) + .2).toFixed(2) + '%">' + (hh % 24) + '</span>';
       ses.forEach(function (x, k) { const v = a[k] || ''; const miss = P.k === 'd0' ? (x.e < mNow && !v) : (P.k !== 'pre' && !v);
@@ -39314,7 +39315,7 @@ t3Render = window.t3Render = function () {
   const R = t3Load(), ST = t3Stats(R), P = t3Phase(), now = new Date();
   const ses = t3D0Sessions(), mNow = P.k === 'd0' ? P.m : -1, curS = mNow >= 0 ? ses.find(x => mNow >= x.s && mNow < x.e) : null;
   let cd = '', cs = '';
-  if (P.k === 'pre') { const ms = new Date(T3.START) - now; cd = '<b>' + Math.floor(ms / 864e5) + '</b><i>d</i> <b>' + Math.floor(ms % 864e5 / 36e5) + '</b><i>h</i> <b>' + Math.floor(ms % 36e5 / 6e4) + '</b><i>min</i>'; cs = 'do DNIA 0 · CZ 31.12 · pobudka 3:33'; }
+  if (P.k === 'pre') { const ms = new Date(T3.START) - now; cd = '<b>' + Math.floor(ms / 864e5) + '</b><i>d</i> <b>' + Math.floor(ms % 864e5 / 36e5) + '</b><i>h</i> <b>' + Math.floor(ms % 36e5 / 6e4) + '</b><i>min</i>'; cs = 'do DNIA 0 · CZ 31.12 · pobudka 9:33'; }
   else if (P.k === 'd0') { cd = '<b>DZIEŃ 0</b>'; cs = curS ? 'TERAZ: S' + curS.n + (curS.mk ? ' ' + curS.mk : '') + ' · ' + t3Fm(curS.s) + '–' + t3Fm(curS.e) : 'przerwa / rytuał'; }
   else if (P.k === 'day') { const TS = t3TimedSess(P.iso), cur = TS ? TS.find(x => P.m >= x.s && P.m < x.e) : null;
     cd = '<b>DZIEŃ ' + (P.i + 1) + (T3_CFG[P.iso].tag ? ' ' + T3_CFG[P.iso].tag : '') + '</b><i> / 4</i>'; cs = cur ? 'TERAZ: S' + cur.n + (cur.mk ? ' ' + cur.mk : '') + ' · ' + t3Fm(cur.s) + '–' + t3Fm(cur.e) : (TS ? (P.m < T3_CFG[P.iso].wake ? 'sen · pobudka ' + t3Fm(T3_CFG[P.iso].wake) : 'przerwa / rytuał · cel dnia ' + t3Quota(P.i)) : 'cel dnia ' + t3Quota(P.i)); }
@@ -39357,7 +39358,7 @@ function t3PlanRender(R, P) {
   const ds = t3Days(), day = _t3PlanDay || (P.k === 'day' ? P.iso : (P.k === 'done' ? ds[ds.length - 1] : 'D0'));
   const mNow = day === 'D0' ? (P.k === 'd0' ? P.m : -1) : (P.k === 'day' && P.iso === day ? P.m : -1);
   let pl = '<div class="t3-ptabs">' + ['D0'].concat(ds).map(function (d, i) { return '<span class="' + (day === d ? 'on' : '') + '" onclick="t3PlanDay(\'' + d + '\')">D' + i + ' · ' + (i === 0 ? '31.12' : i + '.01') + (T3_CFG[d] && T3_CFG[d].tag ? ' ' + T3_CFG[d].tag : '') + '</span>'; }).join('') + '</div>';
-  { const S = t3TimedSess(day), di = day === 'D0' ? 0 : ds.indexOf(day) + 1, tot = S.reduce((a, x) => a + x.d, 0), w = day === 'D0' ? 3 * 60 + 33 : T3_CFG[day].wake, n = S.length;
+  { const S = t3TimedSess(day), di = day === 'D0' ? 0 : ds.indexOf(day) + 1, tot = S.reduce((a, x) => a + x.d, 0), w = day === 'D0' ? T3_W0 : T3_CFG[day].wake, n = S.length;
     pl += '<div class="t3-plh"><span>PLAN DNIA ' + di + ' · ' + (di === 0 ? '31.12' : di + '.01') + ' · EXECUTION BLOCKS</span><i>' + n + ' ' + (n % 10 >= 2 && n % 10 <= 4 && (n < 10 || n > 20) ? 'sesje' : 'sesji') + ' · ' + Math.floor(tot / 60) + ' h ' + (tot % 60) + ' min · ' + t3Fm(w) + ' → ' + t3Fm(S[n - 1].e) + '</i></div>'; }
   t3TimedBlocks(day).forEach(function (bl) {
     const cfg = T3_TYPE[bl.type] || T3_TYPE.trading, act = mNow >= bl.s && mNow < bl.e;
@@ -39382,15 +39383,15 @@ window.t3Exp = t3Exp; window.t3Pick = t3Pick; window.t3Close = t3Close; window.t
 </script>
 <script>
 /* ══ V309 · BRAMKA STARTU SYLWESTROWEGO EVENTU ══
-   31.12 kafel świeci — klik → „Czy masz na koncie handlowym 330 $?”.
+   31.12 kafel świeci — klik → „Czy masz na koncie handlowym 313 $?”.
    TAK → event otwarty, poziom bez zmian. NIE → ile brakuje: każde rozpoczęte 100 $ = −1 poziom.
    Bieżące podejście zamyka się w historii jako ⬇ BRAMKA EVENTU (pozycje zostają),
    na niższym poziomie startuje nowe podejście (lvlNextAtt). Do potwierdzenia tablica eventu jest zablokowana.
    Zapis: t333.gate = { at, ok, short, from, to } */
-const T3G = { MIN: 330, DAY: '2026-12-31' };
+const T3G = { MIN: 313, DAY: '2026-12-31' };
 function t3GateGet() { try { const x = dcLoad('t333', null) || {}; return x.gate || null; } catch (e) { return null; } }
 function t3GateOk() { return !!t3GateGet(); }
-function t3GateLive() { return t3IsoNow() >= T3G.DAY; }
+function t3GateLive() { return t3D0Min(new Date()) >= T3_W0; }   // V312: bramka odpala się 31.12 o 9:33 (pobudka D0)
 // cel spadku o k poziomów (C1-L01 = podłoga; L01 wyższego cyklu → ostatni poziom poprzedniego)
 function t3GateTarget(cycle, i, k) { let c = cycle, j = i;
   for (let s = 0; s < k; s++) { if (j > 0) j--; else { const ci = LVL_CYC.indexOf(c); if (ci > 0) { c = LVL_CYC[ci - 1]; j = levelsData[c].length - 1; } } }
@@ -39399,8 +39400,9 @@ function t3GateCur() { try { if (!activeState || !activeState.cycle) return null
   const lvl = levelsData[activeState.cycle][i], A = lvlCurAtt(activeState.cycle, lvl.n), tr = getTradesForLevel(activeState.cycle, lvl.n, A) || [];
   return { c: activeState.cycle, i: i, lbl: cycleLabel(activeState.cycle, lvl), att: A, n: tr.length, pos: lvl.pos || 13 }; } catch (e) { return null; } }
 function t3GateApply(k) {
+  k = 0;   // V312: bez kar poziomów
   if (_t3GPrev) { const c = t3GateCur(), T = c && k ? t3GateTarget(c.c, c.i, k) : null;
-    const msg = k === 0 ? '👁 PODGLĄD · TAK → event otwarty, ' + (c ? c.lbl + ' bez zmian' : 'poziom bez zmian')
+    const msg = k === 0 ? '👁 PODGLĄD · TAK → start eventu, Dashboard w trybie eventu'
       : '👁 PODGLĄD · −' + k + ' poz. → ' + (c ? c.lbl + ' #' + c.att + ' → ' + cycleLabel(T.c, levelsData[T.c][T.i]) + ' #' + lvlNextAtt(T.c, T.i) : 'brak aktywnego poziomu');
     if (typeof dcToast === 'function') dcToast(msg + ' · nic nie zapisano', 'toast-gold'); t3GateClose(); return; }
   const cur = t3GateCur(), rec = { at: Date.now(), ok: k === 0, short: k, from: cur ? { lbl: cur.lbl, att: cur.att, n: cur.n } : null, to: null };
@@ -39408,7 +39410,7 @@ function t3GateApply(k) {
     const lvl = levelsData[cur.c][cur.i], key = getLevelKey(cur.c, cur.i), st = levelState[key] || {}, A = st.att || cur.att;
     const G = lvlGates(cur.c, cur.i) || { n: cur.n, pnl: 0, wr: 0, metWr: false, metPnl: false };
     const T = t3GateTarget(cur.c, cur.i, k), toLbl = cycleLabel(T.c, levelsData[T.c][T.i]);
-    const miss = ['BRAMKA EVENTU 31.12: brak ' + (k > 3 ? 'ponad 300' : k === 1 ? 'do 100' : ((k - 1) * 100) + '–' + (k * 100)) + ' $ do 330 $ → −' + k + ' poz.'];
+    const miss = ['BRAMKA EVENTU 31.12: brak ' + (k > 3 ? 'ponad 300' : k === 1 ? 'do 100' : ((k - 1) * 100) + '–' + (k * 100)) + ' $ do 313 $ → −' + k + ' poz.'];
     const tr = getTradesForLevel(cur.c, lvl.n, A) || [];
     const hr = { att: A, from: (tr[0] && (tr[0].date || tr[0]._day)) || null, to: Date.now(), n: G.n, pnl: +(+G.pnl || 0).toFixed(2), wr: G.wr, metWr: G.metWr, metPnl: G.metPnl, met: 0,
       why: st.why || null, at: Date.now(), result: 'down', gate: k, toLvl: toLbl };
@@ -39424,34 +39426,31 @@ function t3GateApply(k) {
     try { updateActiveStateBars(); } catch (e) {}
   } else if (cur) rec.to = { lbl: cur.lbl, att: cur.att };
   const x = dcLoad('t333', null) || {}; x.gate = rec; dcSave('t333', x);
-  if (typeof dcToast === 'function') dcToast(k === 0 ? '✓ BRAMKA ZALICZONA · 330 $ · Sylwestrowy Event otwarty' : '⬇ BRAMKA EVENTU · −' + k + ' poz. → ' + (rec.to ? rec.to.lbl + ', podejście #' + rec.to.att : '') + ' · event otwarty', k === 0 ? 'toast-green' : 'toast-red');
+  if (typeof dcToast === 'function') dcToast(k === 0 ? '★ SYLWESTROWY EVENT WYSTARTOWAŁ · min. 313 $ ✓' : '⬇ BRAMKA EVENTU · −' + k + ' poz. → ' + (rec.to ? rec.to.lbl + ', podejście #' + rec.to.att : '') + ' · event otwarty', k === 0 ? 'toast-green' : 'toast-red');
   t3GateClose(); t3Render();
 }
 let _t3GK = 1, _t3GPrev = false;
 // V310: 👁 podgląd bramki — działa każdego dnia, nic nie zapisuje
 function t3GatePeek() { _t3GPrev = true; _t3GK = 1; t3GateOpen(); }
 function t3GateOpen(step) {
-  if (!t3GateLive() && !_t3GPrev) { if (typeof dcToast === 'function') dcToast('🔒 Bramka otworzy się 31.12', 'toast-gold'); return; }
+  if (!t3GateLive() && !_t3GPrev) { if (typeof dcToast === 'function') dcToast('🔒 Bramka otworzy się 31.12 o 9:33', 'toast-gold'); return; }
   let ov = document.getElementById('t3Gate'); if (!ov) { ov = document.createElement('div'); ov.id = 't3Gate'; document.body.appendChild(ov); }
   const cur = t3GateCur(), lvlTxt = cur ? cur.lbl + ' · podejście #' + cur.att + ' · ' + cur.n + '/' + cur.pos + ' pozycji' : 'brak aktywnego poziomu';
   let h = '<div class="t3g-scrim" onclick="t3GateClose()"></div><div class="t3g-m' + (_t3GPrev ? ' prev' : '') + '">' + (_t3GPrev ? '<div class="t3g-pv">👁 PODGLĄD · nic nie zostanie zapisane · poziom się nie zmieni</div>' : '');
+  // V312: start C1 od nowa — bramka sprawdza tylko minimum kapitału, nie zmienia poziomów
   if (step !== 'no') {
-    h += '<div class="t3g-k">BRAMKA STARTU · SYLWESTROWY EVENT</div><div class="t3g-h">Czy masz na koncie handlowym</div><div class="t3g-big">330 $</div>'
-      + '<div class="t3g-note">Więcej nie wchodzi — nadwyżkę przenieś na spot przed startem.<br>Aktywny poziom: <b>' + lvlTxt + '</b></div>'
-      + '<div class="t3g-btns"><span class="y" onclick="t3GateApply(0)">✓ TAK — START</span><span class="n" onclick="t3GateOpen(\'no\')">✗ NIE</span></div>';
+    h += '<div class="t3g-k">BRAMKA STARTU · SYLWESTROWY EVENT</div><div class="t3g-h">Czy masz na koncie handlowym minimum</div><div class="t3g-big">313 $</div>'
+      + '<div class="t3g-note">Start: <b>C1 od nowa</b>' + (cur ? ' · aktywny poziom: <b>' + lvlTxt + '</b>' : '') + '<br>Po TAK startuje Sylwestrowy Event — Dashboard przełącza się na dzień eventowy.</div>'
+      + '<div class="t3g-btns"><span class="y" onclick="t3GateApply(0)">✓ TAK — START EVENTU</span><span class="n" onclick="t3GateOpen(\'no\')">✗ NIE</span></div>';
   } else {
-    const opts = [[1, 'do 100 $', '230–329 $'], [2, '100–200 $', '130–229 $'], [3, '200–300 $', '30–129 $'], [4, 'ponad 300 $', 'poniżej 30 $']];
-    const T = cur ? t3GateTarget(cur.c, cur.i, _t3GK) : null, toLbl = T ? cycleLabel(T.c, levelsData[T.c][T.i]) : '—', nAtt = T ? lvlNextAtt(T.c, T.i) : null;
-    const same = T && cur && T.c === cur.c && T.i === cur.i;
-    h += '<div class="t3g-k">KARA BRAMKI · każde rozpoczęte 100 $ = −1 poziom</div><div class="t3g-h">Ile brakuje do 330 $?</div>'
-      + opts.map(o => '<div class="t3g-o' + (o[0] === _t3GK ? ' sel' : '') + '" onclick="_t3GK=' + o[0] + ';t3GateOpen(\'no\')"><span>' + o[1] + ' <i>(' + o[2] + ')</i></span><b>−' + o[0] + ' ' + (o[0] === 1 ? 'poziom' : 'poziomy') + '</b></div>').join('')
-      + '<div class="t3g-res">' + (cur ? '⬇ ' + cur.lbl + ' #' + cur.att + ' zamknięte · <b>BRAMKA EVENTU</b> (' + cur.n + '/' + cur.pos + ' pozycji zostaje w historii)<br>→ start eventu na <b>' + toLbl + ' · podejście #' + nAtt + '</b>' + (same ? '<br><small>niżej nie ma — powtarzasz poziom od nowego podejścia</small>' : '') : 'brak aktywnego poziomu — zapisze się tylko wynik bramki') + '</div>'
-      + '<div class="t3g-btns"><span class="n" onclick="t3GateOpen()">‹ wróć</span><span class="r" onclick="t3GateApply(_t3GK)">POTWIERDŹ I OTWÓRZ</span></div>';
+    h += '<div class="t3g-k">BRAMKA STARTU · MINIMUM NIESPEŁNIONE</div><div class="t3g-h">Event się nie otwiera</div><div class="t3g-big" style="color:#ff6b84">&lt; 313 $</div>'
+      + '<div class="t3g-res">Minimum na start to <b>313 $</b> na koncie handlowym.<br>Doładuj konto i wróć do bramki — kafel świeci dalej, dopóki nie wciśniesz TAK.</div>'
+      + '<div class="t3g-btns"><span class="n" onclick="t3GateOpen()">‹ wróć</span><span class="r" onclick="t3GateClose()">ZAMKNIJ</span></div>';
   }
   ov.innerHTML = h + '</div>';
 }
 function t3GateClose() { _t3GPrev = false; const ov = document.getElementById('t3Gate'); if (ov) ov.remove(); }
-function t3GateNag() { if (typeof dcToast === 'function') dcToast('🔒 Najpierw otwórz event — bramka 330 $' + (t3GateLive() ? '' : ' (od 31.12)'), 'toast-gold'); const g = document.querySelector('.t3g-tile'); if (g) { g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); } }
+function t3GateNag() { if (typeof dcToast === 'function') dcToast('🔒 Najpierw wystartuj event — bramka min. 313 $' + (t3GateLive() ? '' : ' (od 31.12 · 9:33)'), 'toast-gold'); const g = document.querySelector('.t3g-tile'); if (g) { g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); } }
 // blokada tablicy do potwierdzenia bramki
 ['t3Tap', 't3Set', 't3Task', 't3Pick'].forEach(function (nm) { const o = window[nm]; if (typeof o !== 'function') return;
   const f = function () { if (!t3GateOk()) return t3GateNag(); return o.apply(this, arguments); };
@@ -39460,16 +39459,142 @@ function t3GateNag() { if (typeof dcToast === 'function') dcToast('🔒 Najpierw
   t3Render = window.t3Render = function () { base.apply(this, arguments);
     const root = document.getElementById('t3Root'); if (!root) return; const g = t3GateGet(); let h;
     const fmt = ts => { const d = new Date(ts); return d.getDate() + '.' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
-    if (g) h = '<div class="t3g-done ' + (g.ok ? 'ok' : 'bad') + '">' + (g.ok ? '✓ BRAMKA ZALICZONA · ' + fmt(g.at) + ' · 330 $ · ' + (g.to ? g.to.lbl + ' bez zmian' : 'event otwarty')
+    if (g) h = '<div class="t3g-done ' + (g.ok ? 'ok' : 'bad') + '">' + (g.ok ? '★ EVENT WYSTARTOWAŁ · ' + fmt(g.at) + ' · min. 313 $ ✓' + (g.to ? ' · ' + g.to.lbl : '')
       : '⬇ BRAMKA EVENTU · ' + fmt(g.at) + ' · brakowało ' + (g.short > 3 ? 'ponad 300' : g.short === 1 ? 'do 100' : ((g.short - 1) * 100) + '–' + (g.short * 100)) + ' $ · −' + g.short + ' poz.' + (g.from && g.to ? ' · ' + g.from.lbl + ' #' + g.from.att + ' → ' + g.to.lbl + ' #' + g.to.att : '')) + '<span class="t3g-eye sm" title="podgląd bramki" onclick="t3GatePeek()">👁</span></div>';
-    else h = '<div class="t3g-tile' + (t3GateLive() ? ' live' : '') + '" onclick="t3GateOpen()"><div class="ic">🔒</div><div><div class="t3g-k">★ SYLWESTROWY EVENT · BRAMKA STARTU · 31.12</div><div class="t3g-tt">OTWÓRZ EVENT</div><div class="t3g-s">warunek: 330 $ na koncie handlowym · nadwyżka idzie na spot</div></div><div class="go">' + (t3GateLive() ? 'OTWÓRZ ▸' : 'od 31.12') + '</div><span class="t3g-eye" title="podgląd bramki — nic nie zapisuje" onclick="event.stopPropagation();t3GatePeek()">👁</span></div>'
-      + '<div class="t3g-lock">🔒 kratki D0–D4 i plan dnia odblokują się po potwierdzeniu bramki</div>';
+    else h = '<div class="t3g-tile' + (t3GateLive() ? ' live' : '') + '" onclick="t3GateOpen()"><div class="ic">🔒</div><div><div class="t3g-k">★ SYLWESTROWY EVENT · BRAMKA STARTU · 31.12</div><div class="t3g-tt">START EVENTU</div><div class="t3g-s">warunek: minimum 313 $ na koncie handlowym · start C1 od nowa</div></div><div class="go">' + (t3GateLive() ? 'START ▸' : 'od 31.12 · 9:33') + '</div><span class="t3g-eye" title="podgląd bramki — nic nie zapisuje" onclick="event.stopPropagation();t3GatePeek()">👁</span></div>'
+      + '<div class="t3g-lock">🔒 kratki D0–D4 odblokują się po starcie · plan dnia możesz już oglądać w zakładce PLAN DNIA</div>';
     root.insertAdjacentHTML('afterbegin', h); };
 })();
 window.t3GateOpen = t3GateOpen; window.t3GatePeek = t3GatePeek; window.t3GateApply = t3GateApply; window.t3GateClose = t3GateClose;
+
+/* ══ V312 · TRYB EVENTU — Dashboard, szyna sesji i auto-zegar idą za planem eventu ══
+   Włącza się po starcie z bramki (TAK, min. 313 $) i trwa do końca ostatniej sesji D4 (4.01 18:14).
+   Potem wszystko wraca do zwykłego planu dnia. */
+function t3EvOn() { try { if (!t3GateOk()) return false; const P = t3Phase(); return P.k === 'd0' || P.k === 'day'; } catch (e) { return false; } }
+function t3EvCtx() {
+  const P = t3Phase(), day = P.k === 'd0' ? 'D0' : P.iso, di = day === 'D0' ? 0 : t3Days().indexOf(day) + 1;
+  const TS = t3TimedSess(day), bl = t3TimedBlocks(day), R = t3Load(), m = P.m + new Date().getSeconds() / 60;
+  const slots = [];
+  bl.forEach(function (b) { b.tasks.forEach(function (t, ti) { if (!t.sn) return; const x = TS[t.sn - 1];
+    slots.push({ start: x.s, end: x.e, label: 'Sesja ' + t.sn + ' — ' + x.d + ' min' + (x.mk ? ' ' + x.mk : ''), blockId: b.id, ti: ti, total: b.tasks.length, key: 'ev|' + day + '|' + t.sn, ev: true, n: t.sn, mk: x.mk, d: x.d }); }); });
+  slots.sort((a, b) => a.start - b.start);
+  const cur = TS.find(x => m >= x.s && m < x.e) || null, nxt = TS.find(x => x.s > m) || null;
+  const blkCur = bl.find(b => m >= b.s && m < b.e) || null, blkNext = bl.find(b => b.s > m && (!blkCur || b.id !== blkCur.id)) || null;
+  const a = R.s[day] || [], done = t3Count(a);
+  let ev = t3Count(R.s.D0).n; t3Days().forEach(d => ev += t3Count(R.s[d]).n);
+  const tag = (T3_CFG[day] && T3_CFG[day].tag) || '';
+  return { P: P, day: day, di: di, TS: TS, bl: bl, R: R, m: m, slots: slots, cur: cur, nxt: nxt, blkCur: blkCur, blkNext: blkNext, a: a, done: done, ev: ev,
+    lbl: 'D' + di + (tag ? ' ' + tag : ''), date: di === 0 ? '31.12' : di + '.01' };
+}
+function t3EvPlanTxt() { if (!t3EvOn()) return null; const C = t3EvCtx();
+  if (C.cur) return 'S' + C.cur.n + (C.cur.mk ? ' ' + C.cur.mk : '') + ' — ' + (C.blkCur ? C.blkCur.title : 'sesja') + ' — ' + t3Fm(C.cur.s) + '–' + t3Fm(C.cur.e);
+  if (C.blkCur) return C.blkCur.title + ' — ' + t3Fm(C.blkCur.s) + '–' + t3Fm(C.blkCur.e);
+  return C.nxt ? 'PRZERWA — następna S' + C.nxt.n + ' o ' + t3Fm(C.nxt.s) : 'KONIEC DNIA ' + C.lbl; }
+(function () {
+  const W = function (nm, f) { const o = window[nm]; if (typeof o !== 'function') return; const g = f(o); window[nm] = g; try { eval(nm + ' = g'); } catch (e) {} };
+  W('ssPlan', o => function () { if (t3EvOn()) return { mode: 'ev', blocks: [], slots: t3EvCtx().slots }; return o.apply(this, arguments); });
+  W('ssNowMin', o => function () { return t3EvOn() ? t3EvCtx().m : o.apply(this, arguments); });
+  W('ssTaskState', o => function (mode, sl) { if (mode === 'ev') return t3Load().tk[sl.blockId + '_' + sl.ti] ? '1' : '0'; return o.apply(this, arguments); });
+  W('ssBlockSkip', o => function (mode) { return mode === 'ev' ? false : o.apply(this, arguments); });
+  W('ssPlanSet', o => function (P, sl, want) { if (P && P.mode === 'ev') { const on = !!t3Load().tk[sl.blockId + '_' + sl.ti]; if (on !== !!want) t3Task(sl.blockId, sl.ti); return; } return o.apply(this, arguments); });
+  W('ssMigrate', o => function (P) { if (P && P.mode === 'ev') return; return o.apply(this, arguments); });
+  W('ssTotal', o => function () { if (t3EvOn()) { const C = t3EvCtx(); if (C.cur) return C.cur.d * 60; } return o.apply(this, arguments); });
+  W('atSlots', o => function () { return t3EvOn() ? t3EvCtx().slots : o.apply(this, arguments); });
+  W('atCurrentSlot', o => function () { if (!t3EvOn()) return o.apply(this, arguments); const C = t3EvCtx(); return C.slots.find(x => C.m >= x.start && C.m < x.end) || null; });
+})();
+// ── Dashboard: pasek eventu + bloki TERAZ / NASTĘPNIE + sesje dnia eventu
+function t3EvMs(sec) { sec = Math.max(0, Math.round(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
+function t3EvDash() {
+  const on = t3EvOn(); document.body.classList.toggle('t3ev', on);
+  const start = document.getElementById('panel-start'); if (!start) return;
+  let ban = document.getElementById('t3EvBan');
+  const waiting = !on && !t3GateOk() && t3GateLive() && t3Phase().k !== 'done';
+  if (!on && !waiting) { if (ban) ban.remove(); ['t3EvBlocks', 't3EvSes', 't3EvRail'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); }); return; }
+  if (!ban) { ban = document.createElement('div'); ban.id = 't3EvBan'; start.insertBefore(ban, start.firstElementChild ? start.firstElementChild.nextSibling : null); const fx = start.querySelector('.ph, .v8-hero, .tele-hero'); if (fx && fx.parentNode === start) start.insertBefore(ban, fx); }
+  if (waiting) { const h = '<div class="t3e-wait" onclick="navTo(\'test333\',document.querySelector(\'.sb-item[onclick*=test333]\'));setTimeout(t3GateOpen,300)"><span class="ic">🔒</span><div><b>★ SYLWESTROWY EVENT CZEKA NA START</b><i>wciśnij START · warunek: minimum 313 $ na koncie handlowym</i></div><span class="go">START ▸</span></div>'; if (ban.innerHTML !== h) ban.innerHTML = h; return; }
+  const C = t3EvCtx(), N = C.TS.length, m = C.m;
+  const curLeft = C.cur ? (C.cur.e - m) * 60 : 0, nxtIn = C.nxt ? (C.nxt.s - m) * 60 : 0;
+  const mkc = x => ({ '✦': ' mh', '⚡': ' mz', '◆': ' mf', '★': ' ms' }[x.mk] || '');
+  const dots = C.TS.map((x, k) => '<i class="' + (C.a[k] || '') + mkc(x) + (C.cur && C.cur.n === x.n ? ' now' : '') + (!C.a[k] && x.e < m ? ' miss' : '') + '" title="S' + x.n + ' · ' + t3Fm(x.s) + '–' + t3Fm(x.e) + '"></i>').join('');
+  const nowTxt = C.cur ? '<b>S' + C.cur.n + (C.cur.mk ? ' ' + C.cur.mk : '') + '</b> · ' + t3Fm(C.cur.s) + '–' + t3Fm(C.cur.e) + ' · zostało <b>' + t3EvMs(curLeft) + '</b>'
+    : (C.nxt ? 'przerwa · <b>S' + C.nxt.n + (C.nxt.mk ? ' ' + C.nxt.mk : '') + '</b> za <b>' + t3EvMs(nxtIn) + '</b> · ' + t3Fm(C.nxt.s) : 'dzień ' + C.lbl + ' zamknięty');
+  const bh = '<div class="t3e-ban" onclick="navTo(\'test333\',document.querySelector(\'.sb-item[onclick*=test333]\'))">'
+    + '<div class="t3e-l"><div class="t3e-k">★ SYLWESTROWY EVENT · ' + C.lbl + ' · ' + C.date + '</div><div class="t3e-t">' + (C.blkCur ? C.blkCur.title : (C.nxt ? 'PRZERWA' : 'KONIEC DNIA')) + '</div><div class="t3e-s">' + nowTxt + '</div></div>'
+    + '<div class="t3e-r"><div><em>DZIŚ</em><b>' + C.done.n + '<small>/' + N + '</small></b></div><div><em>EVENT</em><b>' + C.ev + '<small>/114</small></b></div><div class="t3e-go">CENTRUM ▸</div></div>'
+    + '<div class="t3e-dots" style="grid-template-columns:repeat(' + N + ',1fr)">' + dots + '</div></div>';
+  if (ban.innerHTML !== bh) ban.innerHTML = bh;
+  // bloki pod zegarem (zamiast CURRENT / NEXT BLOCK zwykłego planu)
+  const row = document.getElementById('v21BlocksRow');
+  if (row) { let eb = document.getElementById('t3EvBlocks'); if (!eb) { eb = document.createElement('div'); eb.id = 't3EvBlocks'; row.parentNode.insertBefore(eb, row); }
+    const pc = C.cur ? Math.min(100, (m - C.cur.s) / C.cur.d * 100) : 0;
+    const h = '<div class="tele-center-blocks"><div class="tele-block current"><div class="tele-block-tag c"><div class="tele-btag-dot"></div>TERAZ · EVENT ' + C.lbl + '</div><div class="tele-block-name">' + (C.cur ? 'S' + C.cur.n + (C.cur.mk ? ' ' + C.cur.mk : '') + ' · ' + C.cur.d + ' min' : (C.blkCur ? C.blkCur.title : 'PRZERWA')) + '</div><div class="tele-block-time">' + (C.cur ? t3Fm(C.cur.s) + ' → ' + t3Fm(C.cur.e) : (C.blkCur ? t3Fm(C.blkCur.s) + ' → ' + t3Fm(C.blkCur.e) : '—')) + '</div><div class="tele-block-cd">' + (C.cur ? t3EvMs(curLeft) : '—') + '</div><div class="tele-block-prog"><div class="tele-block-prog-fill" style="width:' + pc.toFixed(1) + '%"></div></div></div>'
+      + '<div class="tele-block next"><div class="tele-block-tag n">NASTĘPNIE</div><div class="tele-block-name dim">' + (C.nxt ? 'S' + C.nxt.n + (C.nxt.mk ? ' ' + C.nxt.mk : '') + ' · ' + C.nxt.d + ' min' : 'koniec dnia') + '</div><div class="tele-block-time">' + (C.nxt ? t3Fm(C.nxt.s) + ' → ' + t3Fm(C.nxt.e) : '—') + '</div><div class="tele-block-cd dim">' + (C.nxt ? 'za ' + t3EvMs(nxtIn) : '—') + '</div></div></div>';
+    if (eb.innerHTML !== h) eb.innerHTML = h; }
+  // kafel SESSIONS pod zegarem
+  const sh = document.getElementById('rpSessionsHero');
+  if (sh && sh.parentNode) { let es = document.getElementById('t3EvSes'); if (!es) { es = document.createElement('div'); es.id = 't3EvSes'; sh.parentNode.insertBefore(es, sh); }
+    const h = '<div class="tele-grid-val green">' + C.done.n + ' / ' + N + '</div><div class="t3e-dots sm" style="grid-template-columns:repeat(' + Math.min(N, 18) + ',1fr)">' + dots + '</div><div class="t3e-mini">★ EVENT ' + C.lbl + ' · ' + C.ev + '/114</div>';
+    if (es.innerHTML !== h) es.innerHTML = h; }
+  // prawa karta DZIEŃ LIVE
+  const cb = document.getElementById('rpCurrentBlock');
+  if (cb && cb.parentNode) { let er = document.getElementById('t3EvRail'); if (!er) { er = document.createElement('div'); er.id = 't3EvRail'; cb.parentNode.insertBefore(er, cb); }
+    const bt = C.blkCur ? C.blkCur.title.split(' — ')[0] : '';
+    const h = '<div class="mrc-txt now">' + (C.cur ? 'S' + C.cur.n + (C.cur.mk ? ' ' + C.cur.mk : '') + ' · ' + t3Fm(C.cur.s) + '–' + t3Fm(C.cur.e) + (bt ? '<br><small style="opacity:.7">' + bt + '</small>' : '') : (C.blkCur ? C.blkCur.title : 'PRZERWA')) + '</div><div class="mrc-k" style="margin:10px 0 6px;">Następnie</div><div class="mrc-txt next">' + (C.nxt ? 'S' + C.nxt.n + (C.nxt.mk ? ' ' + C.nxt.mk : '') + ' · ' + t3Fm(C.nxt.s) : 'koniec dnia ' + C.lbl) + '</div>';
+    if (er.innerHTML !== h) er.innerHTML = h; }
+}
+// zegar-pierścień na Dashboardzie: odlicza bieżącą sesję eventu (gdy nie prowadzisz go ręcznie)
+function t3EvOrb() { if (!t3EvOn() || (typeof heroTimer !== 'undefined' && heroTimer.running)) return; const C = t3EvCtx();
+  const d = document.getElementById('heroTimerDisplay'), s2 = document.getElementById('heroTimerSecondary'), ph = document.getElementById('orbPhaseLabel'), f = document.getElementById('orbRingFill');
+  const sec = C.cur ? (C.cur.e - C.m) * 60 : (C.nxt ? (C.nxt.s - C.m) * 60 : 0), tt = t3EvMs(sec);
+  if (ph) ph.textContent = '★ EVENT ' + C.lbl;
+  if (d && d.textContent !== tt) d.textContent = tt;
+  if (s2) s2.textContent = C.cur ? 'S' + C.cur.n + (C.cur.mk ? ' ' + C.cur.mk : '') + ' · ' + C.cur.d + ' MIN' : (C.nxt ? 'PRZERWA · S' + C.nxt.n + ' O ' + t3Fm(C.nxt.s) : 'KONIEC DNIA');
+  if (f && C.cur) f.style.strokeDashoffset = (565.5 * (1 - ((C.cur.e - C.m) / C.cur.d))).toFixed(1); }
+setInterval(function () { try { t3EvDash(); t3EvOrb(); } catch (e) {} }, 1000);
+setTimeout(function () { try { t3EvDash(); } catch (e) {} }, 1200);
+// ── moduł eventu: zakładki CENTRUM DOWODZENIA / PLAN DNIA
+let _t3Tab = 'cmd';
+function t3SetTab(t) { _t3Tab = t; const r = document.getElementById('t3Root'); if (r) { r.classList.toggle('t3-tab-plan', t === 'plan'); r.querySelectorAll('.t3-tabs span').forEach(e => e.classList.toggle('on', e.dataset.t === t)); } }
+(function () { const base = window.t3Render;
+  t3Render = window.t3Render = function () { base.apply(this, arguments);
+    const root = document.getElementById('t3Root'); if (!root) return;
+    const on = t3EvOn();
+    const tabs = '<div class="t3-tabs"><span data-t="cmd" class="' + (_t3Tab === 'cmd' ? 'on' : '') + '" onclick="t3SetTab(\'cmd\')">◉ CENTRUM DOWODZENIA' + (on ? ' <i>LIVE</i>' : '') + '</span><span data-t="plan" class="' + (_t3Tab === 'plan' ? 'on' : '') + '" onclick="t3SetTab(\'plan\')">▦ PLAN DNIA</span></div>';
+    const g = root.querySelector('.t3g-done, .t3g-lock'); if (g) g.insertAdjacentHTML('afterend', tabs); else root.insertAdjacentHTML('afterbegin', tabs);
+    root.classList.toggle('t3-tab-plan', _t3Tab === 'plan');
+    try { t3EvDash(); } catch (e) {} };
+})();
+window.t3SetTab = t3SetTab; window.t3EvDash = t3EvDash;
 </script>
 <style>
 /* ══ V309 · BRAMKA EVENTU ══ */
+/* ══ V312 · ZAKŁADKI MODUŁU + TRYB EVENTU NA DASHBOARDZIE ══ */
+.t3-tabs{display:flex;gap:8px;margin:0 0 12px;border-bottom:1px solid #1c2838;padding-bottom:8px}
+.t3-tabs span{cursor:pointer;padding:9px 14px;border:1px solid #233140;border-radius:8px;font-family:'Share Tech Mono',monospace;font-size:10.5px;letter-spacing:2px;color:var(--dim2)}
+.t3-tabs span.on{border-color:#ffe27a;color:#ffe27a;background:rgba(255,226,122,.08);box-shadow:0 0 14px rgba(255,200,0,.15)}
+.t3-tabs span i{font-style:normal;color:#032;background:var(--green);border-radius:4px;padding:1px 5px;margin-left:6px;font-size:8.5px;letter-spacing:1px}
+#t3Root.t3-tab-plan>*:not(.t3-tabs):not(.t3g-done):not(.t3g-tile):not(.t3g-lock):not(#t3Plan){display:none!important}
+#t3Root:not(.t3-tab-plan)>#t3Plan{display:none!important}
+body.t3ev #v21BlocksRow,body.t3ev #rpSessionsHero,body.t3ev #heroSessionDots,body.t3ev #dbSesTiles,body.t3ev #dbD4,body.t3ev #rpCurrentBlock,body.t3ev #mrNextBlock,body.t3ev #rpCurrentBlock~.mrc-k{display:none!important}
+#t3EvBan{margin:0 0 14px}
+.t3e-ban{cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:10px 16px;padding:14px 16px;border:1px solid #ffe27a;border-radius:12px;background:radial-gradient(120% 160% at 0% 0%,rgba(255,200,0,.18),transparent 60%),#0d0c08;box-shadow:0 0 22px rgba(255,200,0,.25)}
+.t3e-k{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2.5px;color:var(--gold)}
+.t3e-t{font-family:'Orbitron',monospace;font-size:16px;letter-spacing:2px;color:#ffe27a;margin:4px 0}
+.t3e-s{font-family:'Share Tech Mono',monospace;font-size:11px;color:#c8b47a}.t3e-s b{color:#fff;font-weight:400}
+.t3e-r{display:flex;gap:14px;align-items:center}.t3e-r>div{text-align:center}.t3e-r em{display:block;font-style:normal;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--dim2)}
+.t3e-r b{font-family:'Orbitron',monospace;font-size:18px;color:#fff}.t3e-r small{font-size:10px;color:var(--dim2)}
+.t3e-go{padding:9px 12px;border-radius:8px;background:#ffd23f;color:#1a1400;font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px}
+.t3e-dots{grid-column:1/-1;display:grid;gap:3px}.t3e-dots i{height:9px;border-radius:2px;border:1px solid #2a3a50;background:#0b1220}
+.t3e-dots i.ok{background:var(--green);border-color:var(--green)}.t3e-dots i.wait{background:var(--cyan);border-color:var(--cyan)}.t3e-dots i.bad{background:var(--red);border-color:var(--red)}
+.t3e-dots i.miss{background:repeating-linear-gradient(45deg,#1a2230 0 2px,#0b1220 2px 4px)}.t3e-dots i.mh{border-color:rgba(255,226,122,.7)}.t3e-dots i.mz{border-color:rgba(255,58,92,.7)}.t3e-dots i.mf{border-color:rgba(170,120,255,.8)}.t3e-dots i.ms{border-color:#ffd23f}
+.t3e-dots i.now{border-color:#ffe27a;box-shadow:0 0 8px rgba(255,200,0,.8)}
+.t3e-dots.sm{margin:6px auto 0;max-width:260px}.t3e-dots.sm i{height:7px}
+.t3e-mini{font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:2px;color:var(--gold);margin-top:6px}
+.t3e-wait{cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #ffe27a;border-radius:12px;background:#0d0c08;animation:t3gPulse 1.8s ease-in-out infinite}
+.t3e-wait .ic{font-size:26px}.t3e-wait b{display:block;font-family:'Orbitron',monospace;font-size:13px;letter-spacing:2px;color:#ffe27a}.t3e-wait i{font-style:normal;font-family:'Share Tech Mono',monospace;font-size:10px;color:#c8b47a}
+.t3e-wait .go{margin-left:auto;padding:10px 14px;border-radius:8px;background:#ffd23f;color:#1a1400;font-family:'Share Tech Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px}
+@media(max-width:700px){.t3e-ban{grid-template-columns:1fr}.t3e-r{justify-content:space-between}}
+
 .t3g-tile{display:flex;align-items:center;gap:16px;margin:0 0 6px;padding:16px 18px;border:1px solid rgba(255,226,122,.35);border-radius:12px;background:#0d0c08;cursor:pointer;opacity:.6}
 .t3g-tile.live{opacity:1;border-color:#ffe27a;background:radial-gradient(120% 160% at 0% 0%,rgba(255,200,0,.22),transparent 60%),#0d0c08;animation:t3gPulse 1.8s ease-in-out infinite}
 @keyframes t3gPulse{0%,100%{box-shadow:0 0 0 1px rgba(255,226,122,.3),0 0 18px rgba(255,200,0,.25)}50%{box-shadow:0 0 0 1px rgba(255,226,122,.7),0 0 42px rgba(255,200,0,.6)}}
